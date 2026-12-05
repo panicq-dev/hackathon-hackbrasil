@@ -111,6 +111,13 @@ REGRAS OBRIGATÓRIAS PARA CADA QUESTÃO:
 8. Cada questão deve ter no MÍNIMO 3 campos de validação (etapas).
 9. Os IDs dos campos de validação e mapeamento de erros devem ser únicos, sem espaços, em camelCase (ex.: "deltaBhaskara", "valorX1", "resultadoFinal").
 10. GARANTIA DE VALIDAÇÃO EXISTENTE: todo campo em "camposValidacao" DEVE ter exatamente um item correspondente em "mapeamentoDeErros" com o MESMO "id", e nenhum item de "mapeamentoDeErros" pode referenciar um "id" inexistente.
+11. QUESTÃO DIAGNÓSTICA (o erro é uma HIPÓTESE, não um veredito): cada item de "mapeamentoDeErros" DEVE ter um "diagnostico" que investiga se aquele erroProvavel é mesmo a causa.
+   - "diagnostico" = {"hipotese", "pergunta", "respostaCorreta", "seErrar", "seAcertar"}.
+   - "pergunta": curta, direta, SEM contexto, testando SÓ a hipótese (ex.: hipótese "Potenciação" → "Quanto é 2³?"; resposta "8").
+   - "respostaCorreta": um único número ou palavra, fácil de conferir.
+   - "seErrar" (opcional): nó do mesmo formato que aprofunda para uma lacuna MAIS BÁSICA (ex.: Potenciação → "Quanto é 2 × 2 × 2?").
+   - "seAcertar" (opcional): nó do mesmo formato que testa uma causa ALTERNATIVA para o erro (ex.: "Interpretação de Enunciado").
+   - No máximo 2 níveis abaixo da raiz. A "hipotese" de cada nó deve vir da lista canônica.
 
 ESTILOS DE QUESTÃO PARA VARIAR (escolha diferentes para cada questão):
 - Problema de aplicação com dados reais (porcentagem, juros simples/compostos, desconto)
@@ -131,7 +138,7 @@ Lembre-se: questão estilo vestibular = enunciado rico + dados concretos + resol
         },
         {
           role: 'user' as const,
-          content: `${prompt}\n\nResponda SOMENTE com um JSON no formato: {"questoes": [{"id": "string", "enunciado": "string", "camposValidacao": [{"id": "string", "label": "string", "tipo": "texto|numero|alternativa", "respostaCorreta": "string"}], "mapeamentoDeErros": [{"id": "string", "erroProvavel": "string"}]}]}`
+          content: `${prompt}\n\nResponda SOMENTE com um JSON no formato: {"questoes": [{"id": "string", "enunciado": "string", "camposValidacao": [{"id": "string", "label": "string", "tipo": "texto|numero|alternativa", "respostaCorreta": "string"}], "mapeamentoDeErros": [{"id": "string", "erroProvavel": "string", "diagnostico": {"hipotese": "string", "pergunta": "string", "respostaCorreta": "string", "seErrar": {"hipotese": "string", "pergunta": "string", "respostaCorreta": "string"}, "seAcertar": {"hipotese": "string", "pergunta": "string", "respostaCorreta": "string"}}}]}]}`
         }
       ];
       const parametrosGroq = {
@@ -141,7 +148,7 @@ Lembre-se: questão estilo vestibular = enunciado rico + dados concretos + resol
         reasoning_effort: 'low' as const,
         reasoning_format: 'hidden' as const,
         temperature: 0.2,
-        max_completion_tokens: 8192,
+        max_completion_tokens: 16384, // as árvores diagnósticas aumentam bastante o JSON
       };
       const respostaGroq = await clienteGroq.chat.completions.create(parametrosGroq).catch((erro: unknown) => {
         if (!ehErroValidacaoJsonGroq(erro)) throw erro;

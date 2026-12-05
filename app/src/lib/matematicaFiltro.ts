@@ -1,5 +1,6 @@
 import { EstruturaQuestao } from "@/app/src/types";
 import { canonicalizarCausaRaiz, normalizarChaveCausaRaiz } from "./causasRaiz";
+import { sanitizarNoDiagnostico } from "./diagnosticoAdaptativo";
 
 export const MATERIAS_PROIBIDAS = [
   "português",
@@ -64,6 +65,7 @@ export function normalizarQuestoesGeradas(questoes: EstruturaQuestao[]): Estrutu
 
     const idsCampos = new Set(campos.map((c) => c.id));
     const mapaPorCampo = new Map<string, string>();
+    const diagnosticoPorCampo = new Map<string, unknown>();
 
     for (const item of questao.mapeamentoDeErros ?? []) {
       const id = item.id?.trim();
@@ -75,12 +77,14 @@ export function normalizarQuestoesGeradas(questoes: EstruturaQuestao[]): Estrutu
         rotulosUnificados.set(chave, canonica);
       }
       mapaPorCampo.set(id, rotulosUnificados.get(chave) ?? canonica);
+      diagnosticoPorCampo.set(id, item.diagnostico);
     }
 
-    const mapeamentoValidado = campos.map((campo) => ({
-      id: campo.id,
-      erroProvavel: mapaPorCampo.get(campo.id) ?? "Interpretação de Enunciado",
-    }));
+    const mapeamentoValidado = campos.map((campo) => {
+      const erroProvavel = mapaPorCampo.get(campo.id) ?? "Interpretação de Enunciado";
+      const diagnostico = sanitizarNoDiagnostico(diagnosticoPorCampo.get(campo.id), erroProvavel);
+      return diagnostico ? { id: campo.id, erroProvavel, diagnostico } : { id: campo.id, erroProvavel };
+    });
 
     return {
       ...questao,
