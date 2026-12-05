@@ -10,6 +10,7 @@ import {
 } from "@/app/src/lib/causasRaiz";
 import { EstruturaQuestao } from "@/app/src/types";
 import { causasInvestigadas, EstadoDiagnostico } from "@/app/src/lib/diagnosticoAdaptativo";
+import { EntradaHistorico, ItemSessao, reproduzirSessao } from "@/app/src/lib/sessaoAdaptativa";
 
 let tabelaInicializada = false;
 
@@ -266,76 +267,113 @@ export async function listarAvaliacoes(): Promise<{
   }
 }
 
+/** Checagens comuns para o aluno responder: conta ativa, avaliação da turma, ativa e ainda não respondida. */
+async function carregarAvaliacaoParaResponder(
+  avaliacaoId: string
+): Promise<{ alunoId: number; questoes: EstruturaQuestao[] } | { erro: string }> {
+  await garantirTabelaRespostas();
+  const sessao = await exigirSessao("aluno");
+  const alunoId = Number(sessao.id);
+
+  if (!avaliacaoId || typeof avaliacaoId !== "string") {
+    return { erro: "Identificador da avaliação inválido." };
+  }
+
+  const alunoAtivo = await pool.query(
+    `SELECT 1
+       FROM alunos a
+       JOIN turmas t ON t.id = a.turma_id
+      WHERE a.id = $1 AND a.ativo = true AND t.arquivada_em IS NULL
+      LIMIT 1`,
+    [alunoId]
+  );
+  if (alunoAtivo.rowCount === 0) {
+    return { erro: "Sua conta ou turma está inativa." };
+  }
+
+  const avaliacaoRes = await pool.query<{
+    id: string;
+    ativo: boolean;
+    turma_id: string | null;
+    conteudo: { questoes?: EstruturaQuestao[] };
+  }>(
+    `SELECT id, ativo, turma_id, conteudo FROM avaliacoes
+      WHERE id = $1
+        AND (
+          turma_id IS NULL
+          OR TRIM(turma_id) = ''
+          OR LOWER(TRIM(turma_id)) = LOWER($2)
+        )
+      LIMIT 1`,
+    [avaliacaoId, sessao.turmaId ?? ""]
+  );
+
+  if (avaliacaoRes.rowCount === 0) {
+    return { erro: "Avaliação não encontrada." };
+  }
+
+  if (!avaliacaoRes.rows[0].ativo) {
+    return { erro: "Esta avaliação não está mais ativa." };
+  }
+
+  // Regra de negócio: uma vez respondida, nunca pode ser refeita
+  const jaRespondida = await pool.query<{ existe: boolean }>(
+    `SELECT EXISTS(
+       SELECT 1 FROM respostas_avaliacoes
+       WHERE avaliacao_id = $1 AND aluno_id = $2
+     ) AS existe`,
+    [avaliacaoId, alunoId]
+  );
+
+  if (jaRespondida.rows[0].existe) {
+    return { erro: "Você já respondeu esta avaliação. Não é possível refazê-la." };
+  }
+
+  return { alunoId, questoes: avaliacaoRes.rows[0].conteudo?.questoes ?? [] };
+}
+
+/** Próximo item do fluxo (questão ou pergunta diagnóstica). Valida em segundo plano, sem revelar o acerto. */
+export async function obterProximoItem(
+  avaliacaoId: string,
+  historico: EntradaHistorico[]
+): Promise<{ item?: ItemSessao; erro?: string }> {
+  try {
+    const ctx = await carregarAvaliacaoParaResponder(avaliacaoId);
+    if ("erro" in ctx) return ctx;
+    return { item: reproduzirSessao(ctx.questoes, historico).proximo };
+  } catch (e: unknown) {
+    console.error("Erro ao obter próximo item:", e);
+    return { erro: "Não foi possível carregar a próxima questão." };
+  }
+}
+
 export async function salvarRespostaAluno(
   avaliacaoId: string,
-  respostas: Record<string, string | number>
+  respostas: Record<string, string | number>,
+  historico?: EntradaHistorico[]
 ): Promise<{ ok?: boolean; erro?: string }> {
   try {
-    await garantirTabelaRespostas();
-    const sessao = await exigirSessao("aluno");
-    const alunoId = Number(sessao.id);
-
-    if (!avaliacaoId || typeof avaliacaoId !== "string") {
-      return { erro: "Identificador da avaliação inválido." };
-    }
-
-    if (!respostas || typeof respostas !== "object") {
+    if (!historico && (!respostas || typeof respostas !== "object")) {
       return { erro: "Respostas inválidas." };
     }
 
-    const alunoAtivo = await pool.query(
-      `SELECT 1
-         FROM alunos a
-         JOIN turmas t ON t.id = a.turma_id
-        WHERE a.id = $1 AND a.ativo = true AND t.arquivada_em IS NULL
-        LIMIT 1`,
-      [alunoId]
-    );
-    if (alunoAtivo.rowCount === 0) {
-      return { erro: "Sua conta ou turma está inativa." };
-    }
+    const ctx = await carregarAvaliacaoParaResponder(avaliacaoId);
+    if ("erro" in ctx) return ctx;
 
-    const avaliacaoRes = await pool.query<{
-      id: string;
-      ativo: boolean;
-      turma_id: string | null;
-    }>(
-      `SELECT id, ativo, turma_id FROM avaliacoes
-        WHERE id = $1
-          AND (
-            turma_id IS NULL
-            OR TRIM(turma_id) = ''
-            OR LOWER(TRIM(turma_id)) = LOWER($2)
-          )
-        LIMIT 1`,
-      [avaliacaoId, sessao.turmaId ?? ""]
-    );
-
-    if (avaliacaoRes.rowCount === 0) {
-      return { erro: "Avaliação não encontrada." };
-    }
-
-    if (!avaliacaoRes.rows[0].ativo) {
-      return { erro: "Esta avaliação não está mais ativa." };
-    }
-
-    // Regra de negócio: uma vez respondida, nunca pode ser refeita
-    const jaRespondida = await pool.query<{ existe: boolean }>(
-      `SELECT EXISTS(
-         SELECT 1 FROM respostas_avaliacoes
-         WHERE avaliacao_id = $1 AND aluno_id = $2
-       ) AS existe`,
-      [avaliacaoId, alunoId]
-    );
-
-    if (jaRespondida.rows[0].existe) {
-      return { erro: "Você já respondeu esta avaliação. Não é possível refazê-la." };
+    let respostasFinais = respostas;
+    let diagnostico: EstadoDiagnostico | null = null;
+    if (historico) {
+      // o servidor refaz todo o fluxo: respostas e diagnóstico nunca vêm prontos do cliente
+      const sessao = reproduzirSessao(ctx.questoes, historico);
+      if (sessao.proximo.tipo !== "fim") return { erro: "Ainda há questões a responder." };
+      respostasFinais = sessao.respostas;
+      diagnostico = sessao.estado;
     }
 
     await pool.query(
-      `INSERT INTO respostas_avaliacoes (avaliacao_id, aluno_id, respostas, criado_em)
-       VALUES ($1, $2, $3::jsonb, NOW())`,
-      [avaliacaoId, alunoId, JSON.stringify(respostas)]
+      `INSERT INTO respostas_avaliacoes (avaliacao_id, aluno_id, respostas, diagnostico, criado_em)
+       VALUES ($1, $2, $3::jsonb, $4::jsonb, NOW())`,
+      [avaliacaoId, ctx.alunoId, JSON.stringify(respostasFinais), diagnostico && JSON.stringify(diagnostico)]
     );
 
     return { ok: true };
