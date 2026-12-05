@@ -9,6 +9,7 @@ import {
   MINIMO_ERROS_CAUSA_RAIZ,
 } from "@/app/src/lib/causasRaiz";
 import { EstruturaQuestao } from "@/app/src/types";
+import { causasInvestigadas, EstadoDiagnostico } from "@/app/src/lib/diagnosticoAdaptativo";
 
 let tabelaInicializada = false;
 
@@ -25,6 +26,8 @@ export async function garantirTabelaRespostas(): Promise<void> {
         UNIQUE(avaliacao_id, aluno_id)
       );
     `);
+    // checkpoint do diagnóstico adaptativo (ver app/actions/diagnostico.ts)
+    await pool.query(`ALTER TABLE respostas_avaliacoes ADD COLUMN IF NOT EXISTS diagnostico JSONB`);
     tabelaInicializada = true;
   } catch (err) {
     console.error("Erro ao inicializar tabela de respostas:", err);
@@ -439,6 +442,7 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
       turma_id: string;
       criado_em: string;
       respostas: Record<string, string | number>;
+      diagnostico: EstadoDiagnostico | null;
     }>(
       `SELECT r.aluno_id,
               al.nome,
@@ -446,7 +450,8 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
               al.matricula,
               al.turma_id,
               r.criado_em,
-              r.respostas
+              r.respostas,
+              r.diagnostico
          FROM respostas_avaliacoes r
          JOIN alunos al ON al.id = r.aluno_id
          JOIN turmas t ON t.id = al.turma_id AND t.arquivada_em IS NULL
@@ -459,6 +464,7 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
 
     const alunosAnalise: AnaliseAluno[] = respostasRes.rows.map((row) => {
       const respostasAluno = row.respostas ?? {};
+      const causasDoDiagnostico = causasInvestigadas(row.diagnostico);
       let totalCampos = 0;
       let totalAcertos = 0;
       const errosAlunoPorCausa = new Map<string, number>();
@@ -468,6 +474,7 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
         q.mapeamentoDeErros?.forEach((m) => {
           mapaErros.set(m.id, canonicalizarCausaRaiz(m.erroProvavel));
         });
+        causasDoDiagnostico.forEach((causa, campoId) => mapaErros.set(campoId, causa));
 
         const camposDiagnostico: DiagnosticoCampo[] = q.camposValidacao.map((campo) => {
           totalCampos++;
@@ -666,8 +673,9 @@ export async function obterFeedbackAluno(avaliacaoId: string): Promise<{
 
     const respostaRes = await pool.query<{
       respostas: Record<string, string | number>;
+      diagnostico: EstadoDiagnostico | null;
     }>(
-      `SELECT respostas FROM respostas_avaliacoes WHERE avaliacao_id = $1 AND aluno_id = $2 LIMIT 1`,
+      `SELECT respostas, diagnostico FROM respostas_avaliacoes WHERE avaliacao_id = $1 AND aluno_id = $2 LIMIT 1`,
       [avaliacaoId, alunoId]
     );
 
@@ -676,6 +684,7 @@ export async function obterFeedbackAluno(avaliacaoId: string): Promise<{
     }
 
     const respostasDadas = respostaRes.rows[0].respostas ?? {};
+    const causasDoDiagnostico = causasInvestigadas(respostaRes.rows[0].diagnostico);
     let totalCampos = 0;
     let totalAcertos = 0;
     const errosAlunoPorCausa = new Map<string, number>();
@@ -685,6 +694,7 @@ export async function obterFeedbackAluno(avaliacaoId: string): Promise<{
       q.mapeamentoDeErros?.forEach((m) => {
         mapaErros.set(m.id, canonicalizarCausaRaiz(m.erroProvavel));
       });
+      causasDoDiagnostico.forEach((causa, campoId) => mapaErros.set(campoId, causa));
 
       const campos = q.camposValidacao.map((c) => {
         totalCampos++;
