@@ -1,8 +1,12 @@
 import { describe, it, expect } from "vitest";
 import { EstruturaQuestao } from "@/app/src/types";
 import {
-  CAUSA_SEM_LACUNA,
+  CAUSA_CHUTE,
+  CAUSA_INTERPRETACAO,
+  CAUSA_PROCEDIMENTO,
+  adicionarQuestao,
   causasInvestigadas,
+  estadoVazio,
   iniciarDiagnostico,
   perguntaAtual,
   responderDiagnostico,
@@ -10,7 +14,7 @@ import {
 } from "./diagnosticoAdaptativo";
 
 // Árvore do exemplo: errou uma etapa com potência → investiga Potenciação.
-//   Potenciação errada  → aprofunda em Multiplicação
+//   Potenciação errada  → aprofunda em Operações Básicas
 //   Potenciação certa   → testa Interpretação de Enunciado
 const questoes: EstruturaQuestao[] = [
   {
@@ -27,7 +31,7 @@ const questoes: EstruturaQuestao[] = [
           hipotese: "Potenciação",
           pergunta: "Quanto é 2³?",
           respostaCorreta: "8",
-          seErrar: { hipotese: "Multiplicação", pergunta: "Quanto é 2 × 2 × 2?", respostaCorreta: "8" },
+          seErrar: { hipotese: "Operações Básicas", pergunta: "Quanto é 2 × 2 × 2?", respostaCorreta: "8" },
           seAcertar: { hipotese: "Interpretação de Enunciado", pergunta: "O lado é 2 ou 2³?", respostaCorreta: "2³" },
         },
       },
@@ -46,15 +50,16 @@ describe("diagnóstico adaptativo", () => {
     expect(iniciarDiagnostico(questoes, { lado: "8", area: "64" }).pendentes).toHaveLength(0);
   });
 
-  it("confirma e aprofunda até a lacuna mais básica", () => {
+  it("confirma e aprofunda até a lacuna mais básica (conceitual)", () => {
     let estado = iniciarDiagnostico(questoes, errouTudo);
     estado = responderDiagnostico(estado, "6"); // errou potência
     expect(perguntaAtual(estado)).toBe("Quanto é 2 × 2 × 2?");
     estado = responderDiagnostico(estado, "6"); // errou multiplicação também
     expect(perguntaAtual(estado)).toBeNull();
     expect(estado.concluidas[0]).toMatchObject({
-      causaRaiz: "Multiplicação",
-      confirmadas: ["Potenciação", "Multiplicação"],
+      causaRaiz: "Operações Básicas",
+      tipo: "conceitual",
+      confirmadas: ["Potenciação", "Operações Básicas"],
     });
   });
 
@@ -70,10 +75,35 @@ describe("diagnóstico adaptativo", () => {
     estado = responderDiagnostico(estado, "8"); // sabe potência
     expect(perguntaAtual(estado)).toBe("O lado é 2 ou 2³?");
     const confirmouInterpretacao = responderDiagnostico(estado, "2");
-    expect(confirmouInterpretacao.concluidas[0].causaRaiz).toBe("Interpretação de Enunciado");
+    expect(confirmouInterpretacao.concluidas[0]).toMatchObject({ causaRaiz: CAUSA_INTERPRETACAO, tipo: "interpretacao" });
+    // descartou as duas: sabe o conteúdo e entendeu o enunciado → errou a execução
     const descartouTudo = responderDiagnostico(estado, "2³");
-    expect(descartouTudo.concluidas[0].causaRaiz).toBe(CAUSA_SEM_LACUNA);
-    expect(causasInvestigadas(descartouTudo).get("lado")).toBe(CAUSA_SEM_LACUNA);
+    expect(descartouTudo.concluidas[0]).toMatchObject({ causaRaiz: CAUSA_PROCEDIMENTO, tipo: "procedimental" });
+    expect(causasInvestigadas(descartouTudo).get("lado")).toBe(CAUSA_PROCEDIMENTO);
+  });
+
+  it("resposta rápida demais na questão vira possível chute, não lacuna", () => {
+    let estado = adicionarQuestao(estadoVazio(), questoes[0], errouTudo, 800);
+    estado = responderDiagnostico(estado, "8", 4000); // sabe potência
+    estado = responderDiagnostico(estado, "2³", 4000);
+    expect(estado.concluidas[0]).toMatchObject({ causaRaiz: CAUSA_CHUTE, tipo: "chute" });
+  });
+
+  it("erro rápido demais na pergunta diagnóstica não confirma a hipótese", () => {
+    let estado = adicionarQuestao(estadoVazio(), questoes[0], errouTudo, 60_000);
+    estado = responderDiagnostico(estado, "1", 300);
+    expect(estado.concluidas[0]).toMatchObject({ causaRaiz: CAUSA_CHUTE, confirmadas: [] });
+  });
+
+  it("não pergunta de novo uma hipótese já investigada", () => {
+    let estado = iniciarDiagnostico(questoes, errouTudo);
+    estado = responderDiagnostico(estado, "6");
+    estado = responderDiagnostico(estado, "6"); // Operações Básicas confirmada
+    const outra = { ...questoes[0], camposValidacao: [{ ...questoes[0].camposValidacao[0], id: "lado2" }],
+      mapeamentoDeErros: [{ ...questoes[0].mapeamentoDeErros[0], id: "lado2" }] };
+    estado = adicionarQuestao(estado, outra, { lado2: "6" });
+    expect(perguntaAtual(estado)).toBeNull();
+    expect(causasInvestigadas(estado).get("lado2")).toBe("Operações Básicas");
   });
 
   it("o estado sobrevive a JSON (checkpoint no banco)", () => {
@@ -86,7 +116,7 @@ describe("diagnóstico adaptativo", () => {
     expect(sanitizarNoDiagnostico({ pergunta: "2²?", respostaCorreta: {} }, "Potenciação")).toBeUndefined();
     const no = sanitizarNoDiagnostico(
       { pergunta: "2²?", respostaCorreta: 4, seErrar: { pergunta: "sem hipótese", respostaCorreta: "1" } },
-      "Potenciação"
+      "Potência"
     );
     expect(no).toEqual({ hipotese: "Potenciação", pergunta: "2²?", respostaCorreta: 4 });
   });
