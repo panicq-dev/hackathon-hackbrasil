@@ -8,7 +8,7 @@ import {
   DificuldadesTurma,
   EstatisticasAluno,
 } from "@/app/src/lib/estatisticasAluno";
-import { ehErroValidacaoJsonGroq } from "@/app/src/lib/groqErrors";
+import { avisoDeFalha, obterJsonCompleto } from "@/app/src/lib/groqJson";
 import { criarPromptInsightsAluno } from "@/app/src/lib/insightsPedagogicos";
 import type { InsightsAluno } from "@/app/src/lib/insightsPedagogicos";
 import { exigirSessao } from "@/app/src/lib/session";
@@ -45,14 +45,6 @@ function validarInsights(dados: unknown): InsightsAluno | null {
     typeof insights.proximaPratica !== "string"
   ) return null;
   return insights as InsightsAluno;
-}
-
-function interpretarInsights(texto: string): InsightsAluno | null {
-  try {
-    return validarInsights(JSON.parse(texto));
-  } catch {
-    return null;
-  }
 }
 
 export async function obterEstatisticasDoAluno(
@@ -153,35 +145,18 @@ export async function gerarInsightsAluno(
         },
         { role: "user" as const, content: prompt },
       ];
-      const parametrosGroq = {
-        model: "openai/gpt-oss-120b",
-        messages: mensagensGroq,
-        response_format: { type: "json_object" as const },
-        reasoning_effort: "low" as const,
-        reasoning_format: "hidden" as const,
-        temperature: 0.4,
-        max_completion_tokens: 1200,
-      };
-      const resposta = await groq.chat.completions.create(parametrosGroq).catch((erro: unknown) => {
-        if (!ehErroValidacaoJsonGroq(erro)) throw erro;
-
-        console.warn("Groq rejeitou o JSON dos insights; tentando gerar novamente.");
-        return groq.chat.completions.create({
-          ...parametrosGroq,
-          messages: [
-            ...mensagensGroq,
-            {
-              role: "system" as const,
-              content: "A resposta anterior não foi JSON válido. Gere novamente do zero, retornando um único objeto JSON com todos os campos solicitados.",
-            },
-          ],
-          temperature: 0.2,
-          max_completion_tokens: 1800,
-        });
-      });
-      const texto = resposta.choices[0]?.message?.content;
-      if (typeof texto === "string") insights = interpretarInsights(texto);
-      if (!insights) ultimoErro = "Groq retornou uma resposta fora do formato esperado.";
+      insights = await obterJsonCompleto(
+        (falha) => groq.chat.completions.create({
+          model: "openai/gpt-oss-120b",
+          messages: falha ? [...mensagensGroq, { role: "system" as const, content: avisoDeFalha(falha) }] : mensagensGroq,
+          response_format: { type: "json_object" as const },
+          reasoning_effort: "low" as const,
+          reasoning_format: "hidden" as const,
+          temperature: falha ? 0.2 : 0.4,
+          max_completion_tokens: falha ? 1800 : 1200,
+        }),
+        validarInsights
+      );
     } catch (erroGroq) {
       ultimoErro = erroGroq;
     }

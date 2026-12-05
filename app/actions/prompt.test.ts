@@ -145,4 +145,14 @@ describe("gerarAvaliacao", () => {
       ]),
     });
   });
+
+  it("gera em lotes pequenos para a resposta nunca vir cortada", async () => {
+    mockGroqCreate.mockResolvedValue(respostaGroqValida());
+
+    const res = await gerarAvaliacao("Frações", "", 4, "T1", { usarBancoComunidade: false });
+
+    expect(mockGroqCreate).toHaveBeenCalledTimes(2); // 3 + 1
+    const ids = res!.questoes.flatMap((q) => q.camposValidacao.map((c) => c.id));
+    expect(new Set(ids).size).toBe(ids.length); // ids únicos mesmo vindo de lotes diferentes
+  });
 });
