@@ -125,6 +125,8 @@ export default function FluxoAvaliacaoAluno({ avaliacaoId, onConcluir }: Props) 
                   value={valores[campo.id] ?? ''}
                   onChange={(valor) => setValores((v) => ({ ...v, [campo.id]: valor }))}
                   disabled={carregando}
+                  rotulo={campo.label}
+                  matematico={item.tipo === 'questao'}
                 />
               </div>
             ))}

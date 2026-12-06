@@ -1,4 +1,6 @@
-import { ehErroValidacaoJsonGroq } from "./groqErrors";
+import { ehErroValidacaoJsonGroq, esperaRateLimitGroq } from "./groqErrors";
+
+const MAXIMO_ESPERAS = 4;
 
 /** Por que a tentativa anterior falhou (null na primeira tentativa). */
 export type FalhaJson = "malformado" | "cortado" | "fora-do-formato";
@@ -17,14 +19,22 @@ type RespostaChat = {
 export async function obterJsonCompleto<T>(
   chamar: (falhaAnterior: FalhaJson | null) => Promise<RespostaChat>,
   validar: (dados: unknown) => T | null,
-  tentativas = 3
+  tentativas = 3,
+  esperar: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms))
 ): Promise<T> {
   let falha: FalhaJson | null = null;
+  let esperas = 0; // limite de tokens/minuto: espera o tempo pedido e tenta de novo, sem gastar tentativa
   for (let i = 0; i < tentativas; i++) {
     let resposta: RespostaChat;
     try {
       resposta = await chamar(falha);
     } catch (erro) {
+      const segundos = esperaRateLimitGroq(erro);
+      if (segundos !== null && esperas++ < MAXIMO_ESPERAS) {
+        await esperar(Math.min(segundos, 40) * 1000 + Math.random() * 2000);
+        i--;
+        continue;
+      }
       if (!ehErroValidacaoJsonGroq(erro)) throw erro;
       falha = "malformado";
       continue;
