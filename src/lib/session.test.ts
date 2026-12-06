@@ -15,6 +15,18 @@ import { criarSessao, obterSessao, destruirSessao, exigirSessao } from "./sessio
 describe("session", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.stubEnv("SESSION_SECRET", "");
+    vi.stubEnv("DATABASE_URL", "postgresql://teste@localhost/banco");
+  });
+
+  it("sem SESSION_SECRET, assina com chave derivada do DATABASE_URL: outro banco não aceita o token", async () => {
+    await criarSessao({ id: 1, nome: "Prof", email: "p@p.com", perfil: "professor" });
+    const token = cookieStoreMock.set.mock.calls[0][1] as string;
+    cookieStoreMock.get.mockReturnValue({ value: token });
+    expect(await obterSessao()).not.toBeNull();
+
+    vi.stubEnv("DATABASE_URL", "postgresql://outro@localhost/banco");
+    expect(await obterSessao()).toBeNull();
   });
 
   it("cria e valida token de sessão de professor", async () => {

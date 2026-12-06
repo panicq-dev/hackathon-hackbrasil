@@ -140,7 +140,7 @@ Arquivos centrais, para quem está começando:
 | `src/lib/diagnosticoAdaptativo.ts` | A investigação das causas de cada erro |
 | `src/lib/relatorioAvaliacao.ts` | A correção e o relatório consolidado que o professor vê |
 | `src/lib/causasRaiz.ts` | O catálogo de dificuldades e a padronização dos nomes |
-| `src/lib/session.ts` | Login: cookie assinado com HMAC-SHA256, validade de 7 dias |
+| `src/lib/session.ts` | Login: cookie assinado com HMAC-SHA256 (chave do `SESSION_SECRET` ou derivada do `DATABASE_URL`), validade de 7 dias |
 
 **Regra de segurança importante:** tudo que é exportado de um arquivo `"use server"` vira um endpoint que qualquer pessoa
 pode chamar. Por isso toda action checa a sessão logo no início, e funções que não checam (como
@@ -169,22 +169,13 @@ Crie um arquivo `.env` na raiz do projeto (ele já está no `.gitignore` e não 
 ```env
 DATABASE_URL=postgresql://usuario:senha@host/banco?sslmode=require
 GROQ_API_KEY=gsk_...
-SESSION_SECRET=uma-string-aleatoria-longa
 ```
 
 | Variável | Obrigatória | Para que serve |
 |---|---|---|
 | `DATABASE_URL` | Sim | Conexão com o PostgreSQL. No Neon, copie a *connection string* do painel. |
 | `GROQ_API_KEY` | Sim, para gerar avaliações e insights | Chamadas à IA. Sem ela, o resto do sistema funciona, mas não gera questões nem insights. |
-| `SESSION_SECRET` | **Sim em produção** | Chave que assina o cookie de login. Em desenvolvimento, se faltar, usa uma chave padrão; **em produção, sem ela ninguém consegue entrar**. |
-
-Para gerar um `SESSION_SECRET` seguro:
-
-```bash
-node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
-```
-
-Use uma chave diferente em cada ambiente (local, produção). Trocar a chave desloga todo mundo.
+| `SESSION_SECRET` | Não | Chave que assina o cookie de login. Se não for definida, é derivada do `DATABASE_URL`. Defina uma se quiser que trocar a senha do banco não deslogue todo mundo. |
 
 ### 3. Preparar o banco de dados
 
@@ -251,8 +242,7 @@ algum teste percebe. Limiares: 85% (bom), 70% (alerta), abaixo de 60% o comando 
 O projeto roda na **Vercel**. Para publicar:
 
 1. Importe o repositório na Vercel.
-2. Em **Settings → Environment Variables**, cadastre `DATABASE_URL`, `GROQ_API_KEY` e `SESSION_SECRET`
-   (gere um `SESSION_SECRET` novo, diferente do usado localmente).
+2. Em **Settings → Environment Variables**, cadastre `DATABASE_URL` e `GROQ_API_KEY`.
 3. Faça o deploy. Variáveis novas só valem a partir do próximo deploy.
 
 Se alterar o banco, rode `npm run db:migrate` apontando o `.env` para o banco de produção.
