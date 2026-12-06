@@ -1,6 +1,7 @@
 "use server";
 
-import Groq from "groq-sdk";
+import { obterGroq } from "@/app/src/lib/groqCliente";
+import { ehErroValidacaoJsonGroq } from "@/app/src/lib/groqErrors";
 import { carregarDadosTurma } from "@/app/src/lib/dadosTurma";
 import {
   calcularDificuldadesTurma,
@@ -8,7 +9,7 @@ import {
   DificuldadesTurma,
   EstatisticasAluno,
 } from "@/app/src/lib/estatisticasAluno";
-import { avisoDeFalha, obterJsonCompleto } from "@/app/src/lib/groqJson";
+import { avisoDeFalha, FalhaJson, obterJsonCompleto } from "@/app/src/lib/groqJson";
 import { criarPromptInsightsAluno } from "@/app/src/lib/insightsPedagogicos";
 import type { InsightsAluno } from "@/app/src/lib/insightsPedagogicos";
 import { exigirSessao } from "@/app/src/lib/session";
@@ -137,7 +138,7 @@ export async function gerarInsightsAluno(
     let ultimoErro: unknown = null;
 
     try {
-      const groq = new Groq({ apiKey: apiKeyGroq });
+      const groq = obterGroq();
       const mensagensGroq = [
         {
           role: "system" as const,
@@ -145,15 +146,21 @@ export async function gerarInsightsAluno(
         },
         { role: "user" as const, content: prompt },
       ];
+      const pedir = (model: string, falha: FalhaJson | null) => groq.chat.completions.create({
+        model,
+        messages: falha ? [...mensagensGroq, { role: "system" as const, content: avisoDeFalha(falha) }] : mensagensGroq,
+        response_format: { type: "json_object" as const },
+        reasoning_effort: "low" as const,
+        reasoning_format: "hidden" as const,
+        temperature: falha ? 0.2 : 0.4,
+        max_completion_tokens: falha ? 1800 : 1200,
+      });
       insights = await obterJsonCompleto(
-        (falha) => groq.chat.completions.create({
-          model: "openai/gpt-oss-120b",
-          messages: falha ? [...mensagensGroq, { role: "system" as const, content: avisoDeFalha(falha) }] : mensagensGroq,
-          response_format: { type: "json_object" as const },
-          reasoning_effort: "low" as const,
-          reasoning_format: "hidden" as const,
-          temperature: falha ? 0.2 : 0.4,
-          max_completion_tokens: falha ? 1800 : 1200,
+        // Modelo reserva só aqui: insights não alimentam o diagnóstico nem o gabarito.
+        (falha) => pedir("openai/gpt-oss-120b", falha).catch((erro) => {
+          if (ehErroValidacaoJsonGroq(erro)) throw erro;
+          console.warn("Groq 120b indisponível para insights, usando modelo reserva:", erro);
+          return pedir("openai/gpt-oss-20b", falha);
         }),
         validarInsights
       );
