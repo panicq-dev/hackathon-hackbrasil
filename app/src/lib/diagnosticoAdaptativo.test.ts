@@ -105,19 +105,37 @@ describe("diagnóstico adaptativo", () => {
     estado = responderDiagnostico(estado, "6");
     estado = responderDiagnostico(estado, "6"); // Operações Básicas confirmada (média: sem confirmação)
     expect(estado.concluidas[0].confianca).toBe("media");
-    const outra = { ...questoes[0], camposValidacao: [{ ...questoes[0].camposValidacao[0], id: "lado2" }],
-      mapeamentoDeErros: [{ ...questoes[0].mapeamentoDeErros[0], id: "lado2" }] };
-    estado = adicionarQuestao(estado, outra, { lado2: "6" });
-    expect(perguntaAtual(estado)).toBe("Quanto é 2³?"); // reabriu
-    estado = responderDiagnostico(estado, "6");
-    estado = responderDiagnostico(estado, "6");
+    expect(estado.concluidas[0].observada).toBe("Potenciação"); // a origem é a lacuna mais básica
+    // outra questão do mesmo conteúdo, com outras perguntas (nenhuma pergunta se repete)
+    const outra: EstruturaQuestao = {
+      enunciado: "Volume de um cubo de aresta 3",
+      camposValidacao: [{ id: "lado2", label: "Volume", tipo: "numero", respostaCorreta: "27" }],
+      mapeamentoDeErros: [{
+        id: "lado2",
+        erroProvavel: "Potenciação",
+        diagnostico: {
+          hipotese: "Potenciação",
+          pergunta: "Quanto é 3³?",
+          respostaCorreta: "27",
+          seErrar: { hipotese: "Operações Básicas", pergunta: "Quanto é 3 × 3 × 3?", respostaCorreta: "27" },
+        },
+      }],
+    };
+    estado = adicionarQuestao(estado, outra, { lado2: "9" });
+    expect(perguntaAtual(estado)).toBe("Quanto é 3 × 3 × 3?"); // reabriu pela hipótese mais incerta
+    estado = responderDiagnostico(estado, "9");
+    expect(perguntaAtual(estado)).toBe("Quanto é 3³?");
+    estado = responderDiagnostico(estado, "9");
     expect(estado.concluidas.map((c) => c.confianca)).toEqual(["alta", "alta"]);
-    // já é alta: um terceiro erro reaproveita sem perguntar
-    const terceira = { ...outra, camposValidacao: [{ ...outra.camposValidacao[0], id: "lado3" }],
-      mapeamentoDeErros: [{ ...outra.mapeamentoDeErros[0], id: "lado3" }] };
-    estado = adicionarQuestao(estado, terceira, { lado3: "6" });
+    // a prova já confirmou o conteúdo: um terceiro erro conclui sem perguntar de novo
+    const terceira: EstruturaQuestao = {
+      ...outra,
+      camposValidacao: [{ ...outra.camposValidacao[0], id: "lado3" }],
+      mapeamentoDeErros: [{ ...outra.mapeamentoDeErros[0], id: "lado3" }],
+    };
+    estado = adicionarQuestao(estado, terceira, { lado3: "9" });
     expect(perguntaAtual(estado)).toBeNull();
-    expect(conclusoesPorCampo(estado).get("lado3")?.causaRaiz).toBe("Operações Básicas");
+    expect(conclusoesPorCampo(estado).get("lado3")).toMatchObject({ causaRaiz: "Operações Básicas", confianca: "alta" });
   });
 
   it("o estado sobrevive a JSON (checkpoint no banco)", () => {
@@ -171,7 +189,8 @@ describe("diagnóstico adaptativo", () => {
       let estado = iniciar("7");
       estado = responderDiagnostico(estado, "6", 5000);
       estado = responderDiagnostico(estado, "9", 5000);
-      expect(estado.concluidas[0].descartadas).toEqual(["Potenciação"]);
+      expect(perguntaAtual(estado)).toBeNull(); // sabe potência: Operações Básicas perde força
+      expect(estado.concluidas[0].confirmadas).not.toContain("Potenciação");
       expect(estado.concluidas[0].causaRaiz).not.toBe("Potenciação");
     });
 
@@ -205,13 +224,14 @@ describe("diagnóstico adaptativo", () => {
     });
 
     it("B5: o limite de chute se ajusta ao ritmo do aluno", () => {
-      let estado = estadoVazio();
-      for (const tempo of [900, 1000, 1100]) {
-        estado = responderDiagnostico({ ...estado, pendentes: iniciar("7").pendentes }, "8", tempo);
-      }
-      // aluno rápido: 1000ms não é mais suspeito para ele
-      const rapido = responderDiagnostico({ ...estado, pendentes: iniciar("7").pendentes }, "1", 1000);
-      expect(rapido.pendentes[0]?.aguardandoConfirmacao).toBe(true);
+      const pendentes = iniciar("7").pendentes;
+      const padrao = responderDiagnostico({ ...estadoVazio(), pendentes }, "1", 1000);
+      expect(padrao.concluidas[0]?.causaRaiz).toBe(CAUSA_CHUTE);
+      // aluno rápido: 1000ms não é mais suspeito para ele, e o erro conta como evidência
+      const ritmo = { questoes: [], diagnosticos: [900, 1000, 1100] };
+      const rapido = responderDiagnostico({ ...estadoVazio(), ritmo, pendentes }, "1", 1000);
+      expect(rapido.concluidas).toHaveLength(0);
+      expect(perguntaAtual(rapido)).toBe("Quanto é 3²?");
     });
   });
 
@@ -258,7 +278,7 @@ describe("diagnóstico adaptativo", () => {
       estado = responderDiagnostico(estado, "8");
       estado = {
         ...estado,
-        concluidas: estado.concluidas.map((c) => ({ ...c, noFinal: comConfirmacao.mapeamentoDeErros[0].diagnostico })),
+        concluidas: estado.concluidas.map((c) => ({ ...c, arvore: comConfirmacao.mapeamentoDeErros[0].diagnostico })),
       };
       estado = iniciarRepescagem(estado);
       expect(perguntaAtual(estado)).toBe("Quanto é 3²?");
@@ -272,6 +292,52 @@ describe("diagnóstico adaptativo", () => {
       estado = adicionarQuestao(estado, comConfirmacao, errouTudo, 60_000);
       estado = responderDiagnostico(estado, "1", 300);
       expect(estado.adiadas).toHaveLength(0);
+    });
+  });
+
+  describe("pré-requisitos: dificuldade observada × origem", () => {
+    // a árvore de juros não tem pergunta de potência; a de outra questão da prova tem
+    const potencia: EstruturaQuestao = {
+      enunciado: "Calcule 4²",
+      camposValidacao: [{ id: "pot", label: "Resultado", tipo: "numero", respostaCorreta: "16" }],
+      mapeamentoDeErros: [{
+        id: "pot",
+        erroProvavel: "Potenciação",
+        diagnostico: { hipotese: "Potenciação", pergunta: "Quanto é 5²?", respostaCorreta: "25" },
+      }],
+    };
+    const juros: EstruturaQuestao = {
+      enunciado: "Montante de R$ 100 a 10% ao mês por 2 meses, juros compostos",
+      camposValidacao: [{ id: "montante", label: "Montante", tipo: "numero", respostaCorreta: "121" }],
+      mapeamentoDeErros: [{
+        id: "montante",
+        erroProvavel: "Juros Compostos",
+        diagnostico: { hipotese: "Juros Compostos", pergunta: "Quanto rende R$ 10 a 10% por 2 meses, juros compostos?", respostaCorreta: "12.1" },
+      }],
+    };
+
+    it("usa a pergunta de outra árvore para investigar a origem", () => {
+      let estado = adicionarQuestao(estadoVazio(), potencia, { pot: "16" }, 30_000); // acertou: banco ganha a pergunta
+      estado = adicionarQuestao(estado, juros, { montante: "120" }, 60_000);
+      estado = responderDiagnostico(estado, "12", 5000); // errou juros compostos
+      expect(perguntaAtual(estado)).toBeNull(); // acertou potência na prova: a origem perdeu força
+      expect(estado.concluidas[0].causaRaiz).toBe("Juros Compostos");
+
+      let semEvidencia = adicionarQuestao(estadoVazio(), { ...potencia, camposValidacao: [] }, {}, 30_000);
+      semEvidencia = adicionarQuestao(semEvidencia, juros, { montante: "120" }, 60_000);
+      semEvidencia = responderDiagnostico(semEvidencia, "12", 5000);
+      expect(perguntaAtual(semEvidencia)).toBe("Quanto é 5²?"); // investiga o pré-requisito
+      semEvidencia = responderDiagnostico(semEvidencia, "10", 5000);
+      expect(semEvidencia.concluidas[0]).toMatchObject({ causaRaiz: "Potenciação", observada: "Juros Compostos" });
+    });
+
+    it("não refaz uma pergunta já usada na prova", () => {
+      let estado = adicionarQuestao(estadoVazio(), potencia, { pot: "9" }, 30_000);
+      estado = responderDiagnostico(estado, "10", 5000);
+      estado = adicionarQuestao(estado, juros, { montante: "120" }, 60_000);
+      estado = responderDiagnostico(estado, "12", 5000);
+      expect(perguntaAtual(estado)).toBeNull();
+      expect(estado.memoria?.usadas.filter((q) => q === "Quanto é 5²?")).toHaveLength(1);
     });
   });
 

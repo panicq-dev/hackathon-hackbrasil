@@ -1,52 +1,94 @@
 /**
- * Diagnóstico adaptativo: um erro é uma HIPÓTESE, não uma conclusão.
+ * Diagnóstico adaptativo: um erro é um SINTOMA, e várias causas competem para explicá-lo.
  *
- * Modelado como um grafo de estados no estilo LangGraph, só que sem a dependência:
- *   - Estado (State)            → EstadoDiagnostico: fila de hipóteses + conclusões + ritmo do aluno
- *   - Nó (Node)                 → cada NoDiagnostico (uma pergunta que testa uma hipótese)
- *   - Aresta condicional (Edge) → rotear(): aprofundar | descartar | concluir
- *   - Interrupt                 → o grafo pausa em cada pergunta esperando o aluno
- *   - Checkpoint                → o estado é JSON puro, salvo no banco
+ * Grafo de estados no estilo LangGraph, sem a dependência:
+ *   - Estado (State)     → EstadoDiagnostico: investigações + conclusões + memória da prova
+ *   - Nó (Node)          → uma pergunta diagnóstica, que testa UMA hipótese
+ *   - Roteamento (Edge)  → escolherPergunta(): a pergunta que mais informa sobre as hipóteses líderes
+ *   - Interrupt          → o grafo pausa em cada pergunta esperando o aluno
+ *   - Checkpoint         → o estado é JSON puro, salvo no banco
  *
- * Critério: um erro só não confirma uma lacuna. Cada conclusão sai com um nível de confiança.
- * Busca ativa: conclusões fracas não ficam paradas. Média é reaberta quando o conteúdo erra
- * de novo e repescada no fim; chute é retestado mais adiante. Tudo dentro de um limite por prova.
+ * Hipóteses concorrentes: cada causa possível tem uma crença (log-odds). Errar uma pergunta da
+ * hipótese a fortalece, acertar a enfraquece. As árvores geradas pela IA viram um banco de
+ * perguntas; as arestas seErrar/seAcertar só desempatam. A prova inteira compartilha evidências,
+ * e os pré-requisitos do catálogo permitem separar a dificuldade observada da sua origem.
+ * Nenhuma chamada à IA acontece aqui.
  */
 import { ErroComum, EstruturaQuestao, NoDiagnostico } from "@/app/src/types";
 import { verificarAcerto } from "./desempenho";
-import { agruparCausasRaiz, canonicalizarCausaRaiz, tipoDaCausa, TipoDificuldade } from "./causasRaiz";
+import {
+  agruparCausasRaiz,
+  canonicalizarCausaRaiz,
+  prerequisitosDe,
+  tipoDaCausa,
+  TipoDificuldade,
+} from "./causasRaiz";
 import { diagnosticoRapidoDemais, SinaisCampo, sinaisDaQuestao, tempoNormalizado } from "./sinaisResposta";
 
 export const CAUSA_PROCEDIMENTO = "Erro de Procedimento";
 export const CAUSA_INTERPRETACAO = "Interpretação de Enunciado";
 export const CAUSA_CHUTE = "Possível Chute";
-/** Limite de perguntas por erro (contando as de confirmação), para não virar uma segunda prova. */
+/** Limite de perguntas por erro, para não virar uma segunda prova. */
 export const MAX_PERGUNTAS_POR_ERRO = 4;
-/** Reinvestigações extras por prova (reabrir média, retestar chute, repescagem). */
+/** Reinvestigações extras por prova (retestar chute, repescagem). */
 export const MAX_REINVESTIGACOES_POR_PROVA = 6;
 
-export type Rota = "aprofundar" | "descartar" | "concluir";
+/**
+ * shortcut: valores heurísticos, não calibrados com alunos reais; ajustar com dados de uso.
+ * Uma pergunta diagnóstica acerta o veredito ~6 em 7 vezes: errar multiplica a chance da
+ * hipótese por 6, acertar divide por 6.
+ */
+const FATOR_PERGUNTA = Math.log(6);
+/** Sinais mais fracos (erro típico, dado copiado, causa explicada por outra, campo da prova). */
+const FATOR_SINAL = Math.log(2);
+const CONFIRMA = 0.85;
+const DESCARTA = 0.15;
+const PROVAVEL = 0.6;
+/** Abaixo disso, nenhuma pergunta vale o tempo do aluno: a investigação conclui. */
+const GANHO_MINIMO = 0.1;
+
+const logit = (p: number) => Math.log(p / (1 - p));
+const chance = (l: number) => 1 / (1 + Math.exp(-l));
+const PRIOR_PRINCIPAL = 0;
+const PRIOR_ALTERNATIVA = logit(0.4);
+const PRIOR_PREREQUISITO = logit(0.3);
+
 export type Confianca = "alta" | "media" | "baixa";
 const NIVEIS: Confianca[] = ["baixa", "media", "alta"];
+
+/** Uma pergunta do banco: vem de um nó da árvore ou da confirmação dele. */
+interface PerguntaBanco {
+  hipotese: string;
+  pergunta: string;
+  respostaCorreta: string | number;
+  /** Profundidade pela cadeia seErrar: quanto maior, mais fundamental a lacuna. */
+  nivel: number;
+  /** Hipóteses testadas logo abaixo (seErrar): o nó é pré-requisito do de cima. */
+  basicas: string[];
+  seErrar?: string;
+  seAcertar?: string;
+}
 
 export interface Investigacao {
   campoId: string;
   hipoteseInicial: string;
-  noAtual: NoDiagnostico;
-  confirmadas: string[];
-  descartadas: string[];
-  /** Hipóteses confirmadas por duas respostas erradas (pergunta + confirmação). */
-  confirmadasDuplas?: string[];
-  /** Está esperando a resposta da pergunta de confirmação do nó atual. */
-  aguardandoConfirmacao?: boolean;
-  perguntasFeitas?: number;
+  arvore: NoDiagnostico;
+  /** Crença de cada hipótese concorrente, em log-odds. */
+  crencas: Record<string, number>;
+  /** Erros em perguntas que testaram cada hipótese (evidência a favor). */
+  erros: Record<string, number>;
+  /** Quão fundamental é cada hipótese (maior = mais básica). */
+  niveis: Record<string, number>;
+  /** Perguntas que esta investigação já fez e que contaram. */
+  feitas: string[];
+  ultima?: { pergunta: string; acertou: boolean };
   /** Causa sugerida pela resposta errada bater com um erro típico previsto. */
   pista?: string;
   sinais?: SinaisCampo;
   /** Reinvestigação extra (conta no limite e não é reinvestigada de novo). */
   extra?: boolean;
-  /** Repescagem: conclui logo depois desta resposta. */
-  ultimaPergunta?: boolean;
+  /** Repescagem: só testa esta hipótese, com uma pergunta. */
+  foco?: string;
 }
 
 export interface Conclusao {
@@ -57,11 +99,24 @@ export interface Conclusao {
   confianca: Confianca;
   confirmadas: string[];
   descartadas: string[];
-  confirmadasDuplas?: string[];
-  /** Último nó visitado: de onde parte uma reinvestigação. */
-  noFinal?: NoDiagnostico;
+  /** Quando a causa é uma lacuna mais fundamental: a dificuldade que apareceu no erro. */
+  observada?: string;
+  /** Origem provável, mais fraca que a causa: fica como suspeita. */
+  origem?: { causa: string; confianca: Confianca };
+  arvore?: NoDiagnostico;
   sinais?: SinaisCampo;
   extra?: boolean;
+}
+
+/** Evidências que valem para a prova inteira, não só para um erro. */
+interface MemoriaProva {
+  /** Soma das respostas a perguntas diagnósticas, por hipótese (log-odds). */
+  crencas: Record<string, number>;
+  erros: Record<string, number>;
+  /** Perguntas já respondidas: nenhuma se repete. */
+  usadas: string[];
+  /** Acertos e erros nos campos da prova, pela causa provável de cada campo. */
+  campos: Record<string, { acertos: number; erros: number }>;
 }
 
 export interface EstadoDiagnostico {
@@ -74,6 +129,13 @@ export interface EstadoDiagnostico {
   adiadas?: Investigacao[];
   extrasUsados?: number;
   repescagemFeita?: boolean;
+  /** Todas as perguntas diagnósticas da prova vista até agora. */
+  banco?: PerguntaBanco[];
+  memoria?: MemoriaProva;
+}
+
+function memoriaVazia(): MemoriaProva {
+  return { crencas: {}, erros: {}, usadas: [], campos: {} };
 }
 
 function temOrcamento(estado: EstadoDiagnostico): boolean {
@@ -81,187 +143,269 @@ function temOrcamento(estado: EstadoDiagnostico): boolean {
 }
 
 export function estadoVazio(): EstadoDiagnostico {
-  return { passo: 0, pendentes: [], concluidas: [], ritmo: { questoes: [], diagnosticos: [] } };
+  return { passo: 0, pendentes: [], concluidas: [], ritmo: { questoes: [], diagnosticos: [] }, banco: [], memoria: memoriaVazia() };
 }
 
 function mudarNivel(c: Confianca, passos: number): Confianca {
   return NIVEIS[Math.min(2, Math.max(0, NIVEIS.indexOf(c) + passos))];
 }
 
+const ehConteudo = (h: string) => tipoDaCausa(h) === "conceitual";
+
+/** Achata a árvore num banco de perguntas, guardando as arestas só para desempate. */
+function perguntasDaArvore(no: NoDiagnostico | undefined, nivel = 0): PerguntaBanco[] {
+  if (!no) return [];
+  const base = {
+    hipotese: no.hipotese,
+    nivel,
+    basicas: no.seErrar ? [no.seErrar.hipotese] : [],
+    seErrar: no.seErrar?.pergunta,
+    seAcertar: no.seAcertar?.pergunta,
+  };
+  return [
+    { ...base, pergunta: no.pergunta, respostaCorreta: no.respostaCorreta },
+    ...(no.confirmacao ? [{ ...base, ...no.confirmacao }] : []),
+    ...perguntasDaArvore(no.seErrar, nivel + 1),
+    ...perguntasDaArvore(no.seAcertar, nivel),
+  ];
+}
+
+function juntarBanco(banco: PerguntaBanco[], novas: PerguntaBanco[]): PerguntaBanco[] {
+  const vistas = new Set(banco.map((p) => p.pergunta));
+  return [...banco, ...novas.filter((p) => !vistas.has(p.pergunta) && vistas.add(p.pergunta))];
+}
+
+/** Hipóteses mais básicas que `h`: as da árvore (seErrar) e os pré-requisitos do catálogo. */
+function maisBasicas(h: string, perguntas: PerguntaBanco[]): string[] {
+  const daArvore = perguntas.filter((p) => p.hipotese === h).flatMap((p) => p.basicas);
+  return [...new Set([...daArvore, ...prerequisitosDe(h)])];
+}
+
+const p = (inv: Investigacao, h: string) => chance(inv.crencas[h] ?? PRIOR_ALTERNATIVA);
+
+/** Quanto a resposta a uma pergunta da hipótese reduz a incerteza sobre ela (bits). */
+function ganhoDeInformacao(prob: number): number {
+  const acerto = chance(FATOR_PERGUNTA); // P(errar | tem a lacuna)
+  const entropia = (x: number) => (x <= 0 || x >= 1 ? 0 : -x * Math.log2(x) - (1 - x) * Math.log2(1 - x));
+  const pErrar = prob * acerto + (1 - prob) * (1 - acerto);
+  const seErrar = (prob * acerto) / pErrar;
+  const seAcertar = (prob * (1 - acerto)) / (1 - pErrar);
+  return entropia(prob) - pErrar * entropia(seErrar) - (1 - pErrar) * entropia(seAcertar);
+}
+
+/** Decidida: descartada, ou confirmada com duas evidências. Não precisa de mais perguntas. */
+function decidida(inv: Investigacao, h: string): boolean {
+  const prob = p(inv, h);
+  return prob <= DESCARTA || (prob >= CONFIRMA && (inv.erros[h] ?? 0) + (inv.pista === h ? 1 : 0) >= 2);
+}
+
+function candidatas(inv: Investigacao, estado: EstadoDiagnostico): PerguntaBanco[] {
+  const usadas = new Set([...(estado.memoria?.usadas ?? []), ...inv.feitas]);
+  return juntarBanco(perguntasDaArvore(inv.arvore), estado.banco ?? []).filter(
+    (q) => q.hipotese in inv.crencas && !usadas.has(q.pergunta) && (!inv.foco || q.hipotese === inv.foco)
+  );
+}
+
 /**
- * Sem hipótese confirmada, o aluno domina o conteúdo; os sinais dizem o que houve:
- * chute (rápido/padrão), erro típico previsto, interpretação (usou dado cru ou errou desde
- * a 1ª etapa) ou procedimento.
+ * Seleção orientada por evidência: a pergunta cuja resposta mais informa, pesada pela crença
+ * (testar a líder é o que separa as duas primeiras). Empate: segue a aresta da árvore.
  */
-function concluir(
-  inv: Investigacao,
-  confirmadas: string[],
-  descartadas: string[],
-  respostaChutada: boolean,
-  confirmadasDuplas: string[] = []
-): Conclusao {
-  const s = inv.sinais;
-  const chute = Boolean(s?.suspeitaChute || respostaChutada);
-  const pistaValida = inv.pista && !descartadas.includes(inv.pista) ? inv.pista : undefined;
-  const interpretacao = s && !descartadas.includes(CAUSA_INTERPRETACAO) && (s.copiouDado || !s.acertouEtapaAnterior);
+function escolherPergunta(inv: Investigacao, estado: EstadoDiagnostico): PerguntaBanco | null {
+  if (inv.feitas.length >= (inv.foco ? 1 : MAX_PERGUNTAS_POR_ERRO)) return null;
+  const aresta = inv.ultima;
+  let melhor: PerguntaBanco | null = null;
+  let melhorNota = GANHO_MINIMO;
+  for (const q of candidatas(inv, estado)) {
+    if (decidida(inv, q.hipotese)) continue;
+    const prob = p(inv, q.hipotese);
+    const segue = aresta && aresta.pergunta !== q.pergunta && seguirAresta(inv, aresta, q) ? 1e-3 : 0;
+    const nota = prob * ganhoDeInformacao(prob) + segue;
+    if (nota > melhorNota + 1e-9) {
+      melhor = q;
+      melhorNota = nota;
+    }
+  }
+  return melhor;
+}
 
-  const confirmada = confirmadas.at(-1);
-  const causaRaiz =
-    confirmada ??
-    (chute ? CAUSA_CHUTE : pistaValida ?? (interpretacao ? CAUSA_INTERPRETACAO : CAUSA_PROCEDIMENTO));
+function seguirAresta(inv: Investigacao, ultima: { pergunta: string; acertou: boolean }, q: PerguntaBanco): boolean {
+  const anterior = perguntasDaArvore(inv.arvore).find((x) => x.pergunta === ultima.pergunta);
+  return (ultima.acertou ? anterior?.seAcertar : anterior?.seErrar) === q.pergunta;
+}
 
-  let confianca: Confianca;
-  if (confirmada) {
-    confianca = confirmadasDuplas.includes(confirmada) ? "alta" : "media";
-    if (pistaValida === confirmada) confianca = mudarNivel(confianca, 1);
-  } else if (chute) {
-    confianca = "baixa";
-  } else {
-    // descartar o conteúdo por pergunta, um erro típico ou um dado copiado são evidências concretas
-    confianca = descartadas.length > 0 || pistaValida || s?.copiouDado ? "media" : "baixa";
+/** Crenças iniciais: hipóteses da árvore, interpretação e pré-requisitos, mais o que a prova já mostrou. */
+function novaInvestigacao(
+  estado: EstadoDiagnostico,
+  campoId: string,
+  arvore: NoDiagnostico,
+  hipoteseInicial: string,
+  pista: string | undefined,
+  sinais: SinaisCampo | undefined,
+  extra?: Partial<Investigacao>
+): Investigacao {
+  const memoria = estado.memoria ?? memoriaVazia();
+  const banco = juntarBanco(perguntasDaArvore(arvore), estado.banco ?? []);
+  const crencas: Record<string, number> = {};
+  const niveis: Record<string, number> = {};
+  const erros: Record<string, number> = {};
+  const incluir = (h: string, prior: number, nivel: number) => {
+    if (!(h in crencas)) crencas[h] = prior + (memoria.crencas[h] ?? 0);
+    niveis[h] = Math.max(niveis[h] ?? 0, nivel);
+    erros[h] = memoria.erros[h] ?? 0;
+  };
+
+  for (const q of perguntasDaArvore(arvore)) {
+    incluir(q.hipotese, q.hipotese === arvore.hipotese ? PRIOR_PRINCIPAL : PRIOR_ALTERNATIVA, q.nivel);
+  }
+  incluir(CAUSA_INTERPRETACAO, PRIOR_ALTERNATIVA, 0);
+
+  // pré-requisitos do catálogo: só entram se houver como testá-los (pergunta no banco ou campo da prova)
+  for (const h of Object.keys(crencas)) {
+    for (const pre of prerequisitosDe(h)) {
+      const campo = memoria.campos[pre];
+      if (pre in crencas) continue;
+      if (!banco.some((q) => q.hipotese === pre) && !campo) continue;
+      incluir(pre, PRIOR_PREREQUISITO + ((campo?.erros ?? 0) - (campo?.acertos ?? 0)) * FATOR_SINAL, (niveis[h] ?? 0) + 1);
+      erros[pre] += campo?.erros ?? 0;
+    }
   }
 
+  if (pista) {
+    incluir(pista, PRIOR_ALTERNATIVA, 0);
+    crencas[pista] += FATOR_SINAL;
+  }
+  if (sinais?.copiouDado) crencas[CAUSA_INTERPRETACAO] += FATOR_SINAL;
+
+  const inv: Investigacao = { campoId, hipoteseInicial, arvore, crencas, erros, niveis, feitas: [], pista, sinais, ...extra };
+  // conteúdo já confirmado na prova explica o erro: interpretação perde força
+  if (Object.keys(crencas).some((h) => ehConteudo(h) && decidida(inv, h) && p(inv, h) >= CONFIRMA)) {
+    crencas[CAUSA_INTERPRETACAO] -= FATOR_SINAL;
+  }
+  return inv;
+}
+
+function nivelDe(inv: Investigacao, h: string): Confianca {
+  const prob = p(inv, h);
+  const evidencias = (inv.erros[h] ?? 0) + (inv.pista === h ? 1 : 0);
+  if (prob >= CONFIRMA && evidencias >= 2) return "alta";
+  return prob >= PROVAVEL ? "media" : "baixa";
+}
+
+/**
+ * Conclusão pela hipótese mais forte, não pela última perguntada. Entre as prováveis, separa a
+ * dificuldade observada (mais forte, mais perto do sintoma) da origem (mais fundamental).
+ * Sem nenhuma provável, os sinais dizem o que houve: chute, interpretação ou procedimento.
+ */
+function concluir(inv: Investigacao, respostaChutada: boolean): Conclusao {
+  const s = inv.sinais;
+  const chute = Boolean(s?.suspeitaChute || respostaChutada);
+  const hipoteses = Object.keys(inv.crencas);
+  const descartadas = hipoteses.filter((h) => p(inv, h) <= DESCARTA);
+  const provaveis = hipoteses
+    .filter((h) => p(inv, h) >= PROVAVEL && ((inv.erros[h] ?? 0) > 0 || (inv.pista === h && !chute)))
+    .sort((a, b) => (inv.niveis[a] ?? 0) - (inv.niveis[b] ?? 0));
+
+  const base = { campoId: inv.campoId, hipoteseInicial: inv.hipoteseInicial, descartadas, arvore: inv.arvore, sinais: inv.sinais, extra: inv.extra };
+
+  if (provaveis.length === 0) {
+    const interpretacao = s && !descartadas.includes(CAUSA_INTERPRETACAO) && (s.copiouDado || !s.acertouEtapaAnterior);
+    const causaRaiz = chute ? CAUSA_CHUTE : interpretacao ? CAUSA_INTERPRETACAO : CAUSA_PROCEDIMENTO;
+    // descartar o conteúdo por pergunta ou um dado copiado são evidências concretas
+    const confianca: Confianca = chute ? "baixa" : descartadas.length > 0 || s?.copiouDado ? "media" : "baixa";
+    return { ...base, causaRaiz, tipo: tipoDaCausa(causaRaiz), confianca, confirmadas: [] };
+  }
+
+  const peso = (h: string) => NIVEIS.indexOf(nivelDe(inv, h));
+  const observada = provaveis.reduce((a, b) => (peso(b) > peso(a) ? b : a));
+  const origem = provaveis.at(-1) as string;
+  const origemVence = origem !== observada && peso(origem) >= peso(observada);
+  const causaRaiz = origemVence ? origem : observada;
+
   return {
-    campoId: inv.campoId,
-    hipoteseInicial: inv.hipoteseInicial,
+    ...base,
     causaRaiz,
     tipo: tipoDaCausa(causaRaiz),
-    confianca,
-    confirmadas,
-    descartadas,
-    confirmadasDuplas,
-    noFinal: inv.noAtual,
-    sinais: inv.sinais,
-    extra: inv.extra,
+    confianca: nivelDe(inv, causaRaiz),
+    confirmadas: provaveis,
+    ...(origemVence ? { observada } : {}),
+    ...(origem !== causaRaiz && (inv.niveis[origem] ?? 0) > (inv.niveis[causaRaiz] ?? 0)
+      ? { origem: { causa: origem, confianca: nivelDe(inv, origem) } }
+      : {}),
   };
 }
 
 /**
- * Evidências independentes de campos diferentes: duas confirmações do mesmo conteúdo viram
- * confiança alta; um descarte do conteúdo enfraquece quem o tinha confirmado.
+ * Campos diferentes confirmando o mesmo conteúdo são evidências independentes: quem já tinha
+ * concluído sobe para alta; um descarte do conteúdo enfraquece quem o tinha confirmado.
  */
 function combinarEvidencias(concluidas: Conclusao[], nova: Conclusao): Conclusao[] {
   const confirmouConteudo = nova.tipo === "conceitual" && nova.confirmadas.includes(nova.causaRaiz);
-  let reforcada = nova;
   const atualizadas = concluidas.map((c) => {
     if (c.campoId === nova.campoId || c.tipo !== "conceitual" || !c.confirmadas.includes(c.causaRaiz)) return c;
-    if (confirmouConteudo && c.causaRaiz === nova.causaRaiz) {
-      reforcada = { ...reforcada, confianca: "alta" };
+    if (confirmouConteudo && c.causaRaiz === nova.causaRaiz && nova.confianca === "alta") {
       return { ...c, confianca: "alta" as Confianca };
     }
     if (nova.descartadas.includes(c.causaRaiz)) return { ...c, confianca: mudarNivel(c.confianca, -1) };
     return c;
   });
-  return [...atualizadas, reforcada];
+  return [...atualizadas, nova];
 }
 
 /** Fecha uma investigação: guarda a conclusão (a mais nova vale por campo) e agenda reteste de chute. */
-function registrarConclusao(estado: EstadoDiagnostico, conclusao: Conclusao): EstadoDiagnostico {
+function registrarConclusao(estado: EstadoDiagnostico, inv: Investigacao, conclusao: Conclusao): EstadoDiagnostico {
   const concluidas = combinarEvidencias(
     estado.concluidas.filter((c) => c.campoId !== conclusao.campoId),
     conclusao
   );
   let { adiadas = [], extrasUsados = 0 } = estado;
-  if (conclusao.causaRaiz === CAUSA_CHUTE && !conclusao.extra && conclusao.noFinal && temOrcamento(estado)) {
-    // chute não diz nada: a mesma hipótese volta mais adiante, agora sem a suspeita
-    adiadas = [
-      ...adiadas,
-      {
-        campoId: conclusao.campoId,
-        hipoteseInicial: conclusao.hipoteseInicial,
-        noAtual: conclusao.noFinal,
-        confirmadas: [],
-        descartadas: [],
-        sinais: conclusao.sinais && { ...conclusao.sinais, suspeitaChute: false },
-        extra: true,
-      },
-    ];
+  if (conclusao.causaRaiz === CAUSA_CHUTE && !inv.extra && temOrcamento(estado)) {
+    // chute não diz nada: a mesma investigação volta mais adiante, agora sem a suspeita
+    const sinais = inv.sinais && { ...inv.sinais, suspeitaChute: false };
+    adiadas = [...adiadas, { ...inv, sinais, feitas: [], ultima: undefined, extra: true }];
     extrasUsados++;
   }
-  return resolverJaInvestigadas({ ...estado, concluidas, adiadas, extrasUsados });
+  return { ...estado, concluidas, adiadas, extrasUsados };
 }
 
-/**
- * Hipótese já investigada: com confiança alta, reaproveita o veredito sem perguntar.
- * Com confiança média ou baixa, o novo erro é a chance de juntar mais evidência: reabre.
- */
-function resolverJaInvestigadas(estado: EstadoDiagnostico): EstadoDiagnostico {
+/** Conclui as investigações da frente que não têm mais pergunta útil a fazer. */
+function avancar(estado: EstadoDiagnostico, respostaChutada = false): EstadoDiagnostico {
   let atual = estado;
-  for (;;) {
-    const frente = atual.pendentes[0];
-    if (!frente || frente.perguntasFeitas || frente.extra) return atual;
-    const anterior = atual.concluidas.findLast((c) => c.hipoteseInicial === frente.hipoteseInicial);
-    if (!anterior) return atual;
-
-    if (anterior.confianca !== "alta" && temOrcamento(atual)) {
-      return {
-        ...atual,
-        pendentes: [{ ...frente, extra: true }, ...atual.pendentes.slice(1)],
-        extrasUsados: (atual.extrasUsados ?? 0) + 1,
-      };
-    }
-    const copia = {
-      ...concluir(frente, anterior.confirmadas, anterior.descartadas, false, anterior.confirmadasDuplas),
-      noFinal: anterior.noFinal,
-    };
-    atual = {
-      ...atual,
-      pendentes: atual.pendentes.slice(1),
-      concluidas: [...atual.concluidas.filter((c) => c.campoId !== copia.campoId), copia],
-    };
+  for (let chutada = respostaChutada; ; chutada = false) {
+    const [frente, ...resto] = atual.pendentes;
+    if (!frente || (!chutada && escolherPergunta(frente, atual))) return atual;
+    atual = registrarConclusao({ ...atual, pendentes: resto }, frente, concluir(frente, chutada));
   }
 }
 
 /**
- * Repescagem, depois da última questão: libera os retestes de chute pendentes e, para cada
- * conclusão média com pergunta de confirmação não usada, faz essa pergunta. Prioriza os
- * conteúdos que somam mais erros. Roda uma vez só.
+ * Repescagem, depois da última questão: libera os retestes de chute e, para cada conclusão
+ * média, faz uma pergunta ainda não usada da mesma hipótese. Prioriza os conteúdos que somam
+ * mais erros. Roda uma vez só.
  */
 export function iniciarRepescagem(estado: EstadoDiagnostico): EstadoDiagnostico {
   if (estado.repescagemFeita) return estado;
   const frequencia = (causa: string) => estado.concluidas.filter((c) => c.causaRaiz === causa).length;
   const vagas = MAX_REINVESTIGACOES_POR_PROVA - (estado.extrasUsados ?? 0);
 
-  const repescagens: Investigacao[] = estado.concluidas
-    .filter(
-      (c) =>
-        c.confianca === "media" &&
-        !c.extra &&
-        c.confirmadas.includes(c.causaRaiz) &&
-        c.noFinal?.hipotese === c.causaRaiz &&
-        c.noFinal.confirmacao &&
-        !(c.confirmadasDuplas ?? []).includes(c.causaRaiz)
-    )
+  const repescagens = estado.concluidas
+    .filter((c) => c.confianca === "media" && !c.extra && c.arvore && c.confirmadas.includes(c.causaRaiz))
     .sort((a, b) => frequencia(b.causaRaiz) - frequencia(a.causaRaiz))
-    .slice(0, Math.max(0, vagas))
-    .map((c) => ({
-      campoId: c.campoId,
-      hipoteseInicial: c.hipoteseInicial,
-      noAtual: c.noFinal as NoDiagnostico,
-      // a confirmação decide: errar de novo confirma com duas evidências, acertar derruba
-      confirmadas: c.confirmadas.filter((h) => h !== c.causaRaiz),
-      descartadas: c.descartadas,
-      confirmadasDuplas: c.confirmadasDuplas,
-      aguardandoConfirmacao: true,
-      ultimaPergunta: true,
-      perguntasFeitas: 1,
-      sinais: c.sinais,
-      extra: true,
-    }));
+    .map((c) =>
+      novaInvestigacao(estado, c.campoId, c.arvore as NoDiagnostico, c.hipoteseInicial, undefined, c.sinais, {
+        foco: c.causaRaiz,
+        extra: true,
+      })
+    )
+    .filter((inv) => escolherPergunta(inv, estado))
+    .slice(0, Math.max(0, vagas));
 
-  return {
+  return avancar({
     ...estado,
     pendentes: [...estado.pendentes, ...(estado.adiadas ?? []), ...repescagens],
     adiadas: [],
     extrasUsados: (estado.extrasUsados ?? 0) + repescagens.length,
     repescagemFeita: true,
-  };
-}
-
-function acharNo(no: NoDiagnostico | undefined, hipotese: string): NoDiagnostico | undefined {
-  if (!no) return undefined;
-  if (no.hipotese === hipotese) return no;
-  return acharNo(no.seErrar, hipotese) ?? acharNo(no.seAcertar, hipotese);
+  });
 }
 
 function erroTipico(errosComuns: ErroComum[] | undefined, resposta: string | number | undefined): string | undefined {
@@ -269,7 +413,10 @@ function erroTipico(errosComuns: ErroComum[] | undefined, resposta: string | num
   return achado ? canonicalizarCausaRaiz(achado.causa) : undefined;
 }
 
-/** Enfileira uma hipótese para cada campo errado da questão que tem pergunta diagnóstica. */
+/**
+ * Registra a questão na memória da prova (perguntas no banco, acertos por causa) e abre uma
+ * investigação para cada campo errado que tem árvore diagnóstica.
+ */
 export function adicionarQuestao(
   estado: EstadoDiagnostico,
   questao: EstruturaQuestao,
@@ -277,26 +424,37 @@ export function adicionarQuestao(
   tempoMs?: number
 ): EstadoDiagnostico {
   const ritmo = estado.ritmo ?? { questoes: [], diagnosticos: [] };
+  const banco = (questao.mapeamentoDeErros ?? []).reduce(
+    (b, m) => juntarBanco(b, perguntasDaArvore(m.diagnostico)),
+    estado.banco ?? []
+  );
+  const comBanco: EstadoDiagnostico = { ...estado, banco, memoria: estado.memoria ?? memoriaVazia() };
+
   const novas: Investigacao[] = [];
   for (const [campoId, sinais] of sinaisDaQuestao(questao, respostas, tempoMs, ritmo.questoes)) {
     const mapa = questao.mapeamentoDeErros?.find((m) => m.id === campoId);
-    if (!mapa?.diagnostico) continue; // sem pergunta: mantém o comportamento antigo (erroProvavel direto)
+    if (!mapa?.diagnostico) continue; // sem árvore: mantém o comportamento antigo (erroProvavel direto)
     const pista = erroTipico(mapa.errosComuns, respostas[campoId]);
-    novas.push({
-      campoId,
-      hipoteseInicial: pista ?? mapa.erroProvavel,
-      // erro típico conhecido: começa direto pela pergunta daquela hipótese, se a árvore tiver
-      noAtual: (pista && acharNo(mapa.diagnostico, pista)) || mapa.diagnostico,
-      confirmadas: [],
-      descartadas: [],
-      pista,
-      sinais,
-    });
+    novas.push(novaInvestigacao(comBanco, campoId, mapa.diagnostico, pista ?? mapa.erroProvavel, pista, sinais));
   }
+
+  // evidência passiva para os pré-requisitos: como o aluno foi em cada causa nos campos da prova
+  const campos = { ...comBanco.memoria!.campos };
+  for (const campo of questao.camposValidacao ?? []) {
+    const causa = questao.mapeamentoDeErros?.find((m) => m.id === campo.id)?.erroProvavel;
+    if (!causa) continue;
+    const chave = canonicalizarCausaRaiz(causa);
+    const atual = campos[chave] ?? { acertos: 0, erros: 0 };
+    campos[chave] = verificarAcerto(campo.respostaCorreta, respostas[campo.id])
+      ? { ...atual, acertos: atual.acertos + 1 }
+      : { ...atual, erros: atual.erros + 1 };
+  }
+
   const novoRitmo =
     tempoMs === undefined ? ritmo : { ...ritmo, questoes: [...ritmo.questoes, tempoNormalizado(questao, tempoMs)] };
-  return resolverJaInvestigadas({
-    ...estado,
+  return avancar({
+    ...comBanco,
+    memoria: { ...comBanco.memoria!, campos },
     ritmo: novoRitmo,
     // retestes de chute entram depois dos erros desta questão: "mais adiante", não em seguida
     pendentes: [...estado.pendentes, ...novas, ...(estado.adiadas ?? [])],
@@ -313,15 +471,7 @@ export function iniciarDiagnostico(
 
 export function perguntaAtual(estado: EstadoDiagnostico): string | null {
   const atual = estado.pendentes[0];
-  if (!atual) return null;
-  return atual.aguardandoConfirmacao ? atual.noAtual.confirmacao?.pergunta ?? null : atual.noAtual.pergunta;
-}
-
-/** Aresta condicional: decide para onde a investigação vai depois da resposta. */
-export function rotear(no: NoDiagnostico, acertou: boolean, perguntasFeitas: number): Rota {
-  const proximo = acertou ? no.seAcertar : no.seErrar;
-  if (!proximo || perguntasFeitas >= MAX_PERGUNTAS_POR_ERRO) return "concluir";
-  return acertou ? "descartar" : "aprofundar";
+  return atual ? escolherPergunta(atual, estado)?.pergunta ?? null : null;
 }
 
 /** Executa um passo do grafo com a resposta do aluno e devolve o novo estado. */
@@ -331,63 +481,47 @@ export function responderDiagnostico(
   tempoMs?: number
 ): EstadoDiagnostico {
   const [atual, ...resto] = estado.pendentes;
-  if (!atual) return estado;
+  const q = atual && escolherPergunta(atual, estado);
+  if (!atual || !q) return estado;
 
-  const no = atual.noAtual;
-  const confirmando = Boolean(atual.aguardandoConfirmacao && no.confirmacao);
-  const acertou = verificarAcerto(confirmando ? no.confirmacao!.respostaCorreta : no.respostaCorreta, resposta);
+  const acertou = verificarAcerto(q.respostaCorreta, resposta);
   const ritmo = estado.ritmo ?? { questoes: [], diagnosticos: [] };
-  const rapida = diagnosticoRapidoDemais(tempoMs, ritmo.diagnosticos);
-  const base = {
+  const base: EstadoDiagnostico = {
+    ...estado,
     passo: estado.passo + 1,
     ritmo: tempoMs === undefined ? ritmo : { ...ritmo, diagnosticos: [...ritmo.diagnosticos, tempoMs] },
   };
-  const perguntasFeitas = (atual.perguntasFeitas ?? 0) + 1;
-  const duplas = atual.confirmadasDuplas ?? [];
 
-  const encerrar = (conclusao: Conclusao) => registrarConclusao({ ...estado, ...base, pendentes: resto }, conclusao);
+  // erro rápido demais não é evidência de lacuna: encerra como possível chute
+  if (!acertou && diagnosticoRapidoDemais(tempoMs, ritmo.diagnosticos)) return avancar(base, true);
 
-  // erro rápido demais não é evidência de lacuna: encerra sem confirmar a hipótese
-  if (!acertou && rapida) {
-    return encerrar(concluir(atual, atual.confirmadas, atual.descartadas, true, duplas));
+  const h = q.hipotese;
+  const delta = acertou ? -FATOR_PERGUNTA : FATOR_PERGUNTA;
+  const crencas = { ...atual.crencas, [h]: atual.crencas[h] + delta };
+  const erros = { ...atual.erros, [h]: (atual.erros[h] ?? 0) + (acertou ? 0 : 1) };
+  if (!acertou && ehConteudo(h) && CAUSA_INTERPRETACAO in crencas) {
+    crencas[CAUSA_INTERPRETACAO] -= FATOR_SINAL; // o conteúdo explica o erro
+  }
+  if (acertou) {
+    // sabe o conteúdo: o que vem antes dele provavelmente também sabe
+    for (const b of maisBasicas(h, candidatas(atual, estado))) if (b in crencas) crencas[b] -= FATOR_SINAL;
   }
 
-  // primeiro erro numa hipótese que tem confirmação: pede a segunda evidência antes de concluir
-  if (!acertou && !confirmando && no.confirmacao && perguntasFeitas < MAX_PERGUNTAS_POR_ERRO) {
-    return {
-      ...estado,
-      ...base,
-      pendentes: [{ ...atual, aguardandoConfirmacao: true, perguntasFeitas }, ...resto],
-    };
-  }
-
-  // na confirmação, acertar desmente o primeiro erro: a hipótese cai
-  const confirmadas = acertou ? atual.confirmadas : [...atual.confirmadas, no.hipotese];
-  const descartadas = acertou ? [...atual.descartadas, no.hipotese] : atual.descartadas;
-  const confirmadasDuplas = !acertou && confirmando ? [...duplas, no.hipotese] : duplas;
-  const rota = atual.ultimaPergunta ? "concluir" : rotear(no, acertou, perguntasFeitas);
-
-  if (rota === "concluir") {
-    return encerrar(concluir(atual, confirmadas, descartadas, false, confirmadasDuplas));
-  }
-
-  const proximo = (rota === "aprofundar" ? no.seErrar : no.seAcertar) as NoDiagnostico;
-  return {
-    ...estado,
-    ...base,
-    pendentes: [
-      {
-        ...atual,
-        noAtual: proximo,
-        aguardandoConfirmacao: false,
-        perguntasFeitas,
-        confirmadas,
-        descartadas,
-        confirmadasDuplas,
-      },
-      ...resto,
-    ],
+  const memoria = base.memoria ?? memoriaVazia();
+  const novaMemoria: MemoriaProva = {
+    ...memoria,
+    crencas: { ...memoria.crencas, [h]: (memoria.crencas[h] ?? 0) + delta },
+    erros: { ...memoria.erros, [h]: (memoria.erros[h] ?? 0) + (acertou ? 0 : 1) },
+    usadas: [...memoria.usadas, q.pergunta],
   };
+  const inv: Investigacao = {
+    ...atual,
+    crencas,
+    erros,
+    feitas: [...atual.feitas, q.pergunta],
+    ultima: { pergunta: q.pergunta, acertou },
+  };
+  return avancar({ ...base, memoria: novaMemoria, pendentes: [inv, ...resto] });
 }
 
 /**
