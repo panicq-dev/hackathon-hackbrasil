@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { calcularDificuldadesTurma, calcularEstatisticasAluno } from "./estatisticasAluno";
+import { calcularDificuldadesTurma, calcularEstatisticasAluno, detalharQuestao } from "./estatisticasAluno";
 import { AlunoParaDesempenho, AvaliacaoParaDesempenho, RespostaParaDesempenho } from "./desempenho";
 
 const alunos: AlunoParaDesempenho[] = [
@@ -183,7 +183,7 @@ describe("estatisticasAluno", () => {
   });
 
   it("agrega dificuldades da turma exigindo >= 2 erros e unificando variantes", () => {
-    const resultado = calcularDificuldadesTurma(alunos, avaliacoes, respostas);
+    const resultado = calcularDificuldadesTurma(alunos, avaliacoes, respostas, new Date("2026-05-01T12:00:00.000Z"));
 
     expect(resultado.causasRaiz.map((c) => [c.causaRaiz, c.totalErros])).toEqual([
       ["Soma de Frações", 2],
@@ -193,6 +193,7 @@ describe("estatisticasAluno", () => {
     expect(resultado.evolucao.map((p) => p.percentual)).toEqual([50, 50]);
     expect(resultado.mapaHabilidades).toEqual({
       habilidades: ["Soma de Frações", "Regra de Sinais"],
+      daSemana: false,
       alunos: [
         { id: 1, nome: "Ana", valores: [100, 0] },
         { id: 2, nome: "Bia", valores: [0, 100] },
@@ -208,10 +209,48 @@ describe("estatisticasAluno", () => {
       causasRaiz: [],
       mapaHabilidades: {
         habilidades: [],
+        daSemana: false,
         alunos: alunos.map(({ id, nome }) => ({ id, nome, valores: [] })),
       },
       questoesCriticas: [],
       evolucao: [],
     });
+  });
+
+  it("usa no mapa só as habilidades avaliadas nos últimos 7 dias quando houver", () => {
+    const resultado = calcularDificuldadesTurma(alunos, avaliacoes, respostas, new Date("2026-04-15T12:00:00.000Z"));
+
+    expect(resultado.mapaHabilidades.daSemana).toBe(true);
+    expect(resultado.mapaHabilidades.habilidades).toEqual(["Soma de Frações"]);
+  });
+
+  it("inclui no mapa habilidades de avaliação da semana ainda sem respostas", () => {
+    const nova: AvaliacaoParaDesempenho = {
+      id: "avaliacao-3",
+      criadoEm: "2026-04-14T12:00:00.000Z",
+      questoes: [{
+        enunciado: "Potência",
+        camposValidacao: [{ id: "campo-d", label: "Potência", tipo: "numero", respostaCorreta: "8" }],
+        mapeamentoDeErros: [{ id: "campo-d", erroProvavel: "Potenciação" }],
+      }],
+    };
+    const resultado = calcularDificuldadesTurma(alunos, [...avaliacoes, nova], respostas, new Date("2026-04-15T12:00:00.000Z"));
+
+    expect(resultado.mapaHabilidades.habilidades).toEqual(["Potenciação", "Soma de Frações"]);
+    expect(resultado.mapaHabilidades.alunos[0].valores).toEqual([null, 100]);
+  });
+
+  it("detalha a questão com o acerto da turma por campo e a resposta do aluno", () => {
+    const questao = detalharQuestao(avaliacoes[0], 1, respostas, 2);
+
+    expect(questao).not.toBeNull();
+    expect(questao!.totalQuestoes).toBe(1);
+    expect(questao!.alunoRespondeu).toBe(true);
+    expect(questao!.campos.map((c) => [c.id, c.percentual, c.respostaAluno, c.acertouAluno])).toEqual([
+      ["campo-a", 50, "errado", false],
+      ["campo-b", 50, "0,5", true],
+    ]);
+    expect(questao!.campos[1].errosFrequentes).toEqual([{ resposta: "", total: 1 }]);
+    expect(detalharQuestao(avaliacoes[0], 2, respostas)).toBeNull();
   });
 });

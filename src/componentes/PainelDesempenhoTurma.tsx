@@ -1,11 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { AlertTriangle, PieChart, Target } from "lucide-react";
 import type { DesempenhoTurma, HistoricoTurma } from "@/app/actions/turmas";
 import { CAUSA_GERAL, type DificuldadesTurma } from "@/src/lib/estatisticasAluno";
 import GraficosTurma from "@/src/componentes/GraficosTurma";
 import MapaCalorTurma from "@/src/componentes/MapaCalorTurma";
+import { linkQuestao } from "@/src/lib/rotasQuestao";
 
 type Props = {
   turmaId: string;
@@ -182,9 +184,14 @@ export default function PainelDesempenhoTurma({
               ) : (
                 <ul className="space-y-2">
                   {(dificuldades?.questoesCriticas ?? []).slice(0, 3).map((questao) => (
-                    <li key={`${questao.avaliacaoId}-${questao.numeroQuestao}`} className="flex items-center gap-3 rounded-xl bg-[#FFF6DF] px-3 py-2">
-                      <span className="font-sans text-lg font-extrabold text-[#8A1F1F]">{questao.percentualErros}%</span>
-                      <p className="line-clamp-2 text-sm font-semibold leading-snug" title={questao.enunciado}>{questao.enunciado}</p>
+                    <li key={`${questao.avaliacaoId}-${questao.numeroQuestao}`}>
+                      <Link
+                        href={linkQuestao(turmaId, questao.avaliacaoId, questao.numeroQuestao)}
+                        className="flex items-center gap-3 rounded-xl border-2 border-transparent bg-[#FFF6DF] px-3 py-2 outline-none transition hover:border-[#0A2E4A] focus-visible:ring-4 focus-visible:ring-[#1D63ED]/40"
+                      >
+                        <span className="font-sans text-lg font-extrabold text-[#8A1F1F]">{questao.percentualErros}%</span>
+                        <p className="line-clamp-2 text-sm font-semibold leading-snug" title={questao.enunciado}>{questao.enunciado}</p>
+                      </Link>
                     </li>
                   ))}
                 </ul>

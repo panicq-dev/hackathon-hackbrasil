@@ -34,7 +34,7 @@ export default function MapaCalorTurma({ mapa, turmaId, ano }: Props) {
           <h3 className="font-sans text-lg font-extrabold">Habilidades × alunos</h3>
         </div>
         <p className="mt-0.5 text-sm font-semibold text-[#4A6B85]">
-          Acertos de cada aluno em {ano}. Passe o mouse para ver o percentual.
+          {mapa.daSemana ? "Habilidades avaliadas nos últimos 7 dias" : "Habilidades das avaliações mais recentes"} · acertos de cada aluno em {ano}.
         </p>
       </div>
     </div>
