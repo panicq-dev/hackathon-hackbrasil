@@ -5,25 +5,20 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowUpDown,
-  Activity,
-  AlertTriangle,
-  BarChart3,
   CalendarDays,
-  CheckCircle2,
   GraduationCap,
   Search,
-  Target,
-  TrendingUp,
   Trash2,
   Users,
 } from "lucide-react";
 import { enviarParaLixeira } from "@/app/actions/lixeira";
-import { obterDesempenhoDaTurma } from "@/app/actions/turmas";
-import type { DesempenhoTurma } from "@/app/actions/turmas";
+import { obterDesempenhoDaTurma, obterHistoricoDaTurma } from "@/app/actions/turmas";
+import type { DesempenhoTurma, HistoricoTurma } from "@/app/actions/turmas";
 import { obterDificuldadesDaTurma } from "@/app/actions/alunos";
 import type { DificuldadesTurma } from "@/src/lib/estatisticasAluno";
 import DashboardChrome from "@/src/componentes/DashboardChrome";
 import AvatarPerfil from "@/src/componentes/AvatarPerfil";
+import PainelDesempenhoTurma from "@/src/componentes/PainelDesempenhoTurma";
 import type { UsuarioSessao } from "@/src/lib/session";
 
 type Props = {
@@ -49,19 +44,11 @@ const CORES_FAIXA: Record<DesempenhoTurma["alunos"][number]["faixa"], string> = 
   "sem-avaliacao": "bg-[#BFE3F7] text-[#0A2E4A]",
 };
 
-const BIMESTRES = [
-  { valor: 1, nome: "1º bimestre (jan–mar)" },
-  { valor: 2, nome: "2º bimestre (abr–jun)" },
-  { valor: 3, nome: "3º bimestre (jul–set)" },
-  { valor: 4, nome: "4º bimestre (out–dez)" },
-];
-
 export default function DashboardTurmaView({
   turmaId,
   usuario,
 }: Props) {
   const [ano, setAno] = useState(() => new Date().getFullYear());
-  const [bimestre, setBimestre] = useState<number | null>(null);
   const [desempenho, setDesempenho] = useState<DesempenhoTurma | null>(null);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
@@ -72,6 +59,7 @@ export default function DashboardTurmaView({
   const [ordenacao, setOrdenacao] = useState<Ordenacao>("nome");
   const [abaAtiva, setAbaAtiva] = useState<"alunos" | "desempenho">("alunos");
   const [dificuldades, setDificuldades] = useState<DificuldadesTurma | null>(null);
+  const [historico, setHistorico] = useState<HistoricoTurma | null>(null);
   const [carregandoDificuldades, setCarregandoDificuldades] = useState(false);
   const [erroDificuldades, setErroDificuldades] = useState("");
   const [erroLixeira, setErroLixeira] = useState("");
@@ -107,7 +95,7 @@ export default function DashboardTurmaView({
       setErro("");
 
       try {
-        const resultado = await obterDesempenhoDaTurma(turmaId, ano, bimestre);
+        const resultado = await obterDesempenhoDaTurma(turmaId, ano, null);
         if (!ativo) return;
         if (resultado.erro || !resultado.desempenho) {
           setErro(resultado.erro ?? "Não foi possível carregar o desempenho da turma.");
@@ -128,17 +116,17 @@ export default function DashboardTurmaView({
     return () => {
       ativo = false;
     };
-  }, [turmaId, ano, bimestre, recarga]);
+  }, [turmaId, ano, recarga]);
 
   useEffect(() => {
     let ativo = true;
-    if (abaAtiva !== "desempenho") return;
+    if (abaAtiva === "alunos") return;
 
     Promise.resolve().then(async () => {
       setCarregandoDificuldades(true);
       setErroDificuldades("");
       try {
-        const resultado = await obterDificuldadesDaTurma(turmaId, ano, bimestre);
+        const resultado = await obterDificuldadesDaTurma(turmaId, ano, null);
         if (!ativo) return;
         if (resultado.erro || !resultado.dificuldades) {
           setErroDificuldades(resultado.erro ?? "Não foi possível carregar as dificuldades da turma.");
@@ -156,7 +144,23 @@ export default function DashboardTurmaView({
     return () => {
       ativo = false;
     };
-  }, [abaAtiva, turmaId, ano, bimestre]);
+  }, [abaAtiva, turmaId, ano]);
+
+  useEffect(() => {
+    let ativo = true;
+    if (abaAtiva !== "desempenho") return;
+
+    // shortcut: erro no histórico só deixa o gráfico em carregamento; os demais cartões seguem funcionando.
+    obterHistoricoDaTurma(turmaId)
+      .then((resultado) => {
+        if (ativo && resultado.historico) setHistorico(resultado.historico);
+      })
+      .catch((falha) => console.error("Erro ao carregar histórico da turma:", falha));
+
+    return () => {
+      ativo = false;
+    };
+  }, [abaAtiva, turmaId, recarga]);
 
   const alunosVisiveis = useMemo(() => {
     if (!desempenho) return [];
@@ -182,7 +186,7 @@ export default function DashboardTurmaView({
 
   return (
     <DashboardChrome usuario={usuario}>
-      <main className="relative z-10 mx-auto max-w-5xl">
+      <main className="relative z-10 mx-auto max-w-7xl">
         <Link
           href="/dashboard"
           className="mb-4 inline-flex items-center gap-2 font-sans text-sm font-bold text-[#4A6B85] hover:text-[#0A2E4A]"
@@ -219,12 +223,12 @@ export default function DashboardTurmaView({
               </h2>
               <p className="mt-1 text-xs font-bold text-[#4A6B85]">
                 Código: {turmaId}　•　{desempenho?.alunos.length ?? "—"} alunos　•　
-                {desempenho?.totalAvaliacoes ?? "—"} avaliações no período
+                {desempenho?.totalAvaliacoes ?? "—"} avaliações no ano
               </p>
             </div>
           </div>
 
-          <div className="grid gap-2 sm:min-w-[280px] sm:grid-cols-2">
+          <div className="sm:min-w-[180px]">
             <label className="flex items-center gap-2 rounded-[15px] border-2 border-[#0A2E4A] bg-[#EBF5FF] px-3 py-2 shadow-[0_2px_0_0_#0A2E4A]">
               <CalendarDays className="h-4 w-4 shrink-0" />
               <span className="sr-only">Ano letivo</span>
@@ -243,25 +247,6 @@ export default function DashboardTurmaView({
                       Ano letivo {opcaoAno}
                     </option>
                   ))}
-              </select>
-            </label>
-            <label className="flex items-center gap-2 rounded-[15px] border-2 border-[#0A2E4A] bg-[#EBF5FF] px-3 py-2 shadow-[0_2px_0_0_#0A2E4A]">
-              <CalendarDays className="h-4 w-4 shrink-0" />
-              <span className="sr-only">Bimestre</span>
-              <select
-                aria-label="Bimestre"
-                value={bimestre ?? "ano"}
-                onChange={(event) =>
-                  setBimestre(event.target.value === "ano" ? null : Number(event.target.value))
-                }
-                className="w-full cursor-pointer bg-transparent text-xs font-extrabold outline-none"
-              >
-                <option value="ano">Ano letivo (geral)</option>
-                {BIMESTRES.map((opcao) => (
-                  <option key={opcao.valor} value={opcao.valor}>
-                    {opcao.nome}
-                  </option>
-                ))}
               </select>
             </label>
           </div>
@@ -309,191 +294,17 @@ export default function DashboardTurmaView({
           </p>
         )}
 
-        {abaAtiva === "desempenho" && <section className="mb-7">
-          <h2 className="font-sans text-xl font-extrabold">
-            Um olhar sobre a aprendizagem
-          </h2>
-          <p className="mb-4 mt-1 text-xs font-semibold text-[#4A6B85]">
-            Questões com múltiplos campos recebem pontuação proporcional aos campos corretos.
-          </p>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <article className="flex items-center gap-3 rounded-[22px] border-[3px] border-[#0A2E4A] bg-white p-4 shadow-[0_4px_0_0_#0A2E4A]">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[14px] border-2 border-[#0A2E4A] bg-[#FFE3E3]">
-                <BarChart3 className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-extrabold text-[#4A6B85]">APROVEITAMENTO MÉDIO</p>
-                <p className="font-sans text-2xl font-extrabold">
-                  {carregando ? "—" : desempenho?.mediaTurma === null ? "—" : `${desempenho?.mediaTurma}%`}
-                </p>
-                <p className="text-xs font-semibold text-[#4A6B85]">Índice geral das respostas registradas</p>
-              </div>
-            </article>
-            <article className="flex items-center gap-3 rounded-[22px] border-[3px] border-[#0A2E4A] bg-white p-4 shadow-[0_4px_0_0_#0A2E4A]">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[14px] border-2 border-[#0A2E4A] bg-[#D1F2D9]">
-                <CheckCircle2 className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-extrabold text-[#4A6B85]">ACERTOS RECORRENTES</p>
-                <p className="font-sans text-2xl font-extrabold">
-                  {carregando ? "—" : desempenho?.consolidados ?? 0}
-                </p>
-                <p className="text-xs font-semibold text-[#4A6B85]">Acertos registrados nos conteúdos avaliados</p>
-              </div>
-            </article>
-            <article className="flex items-center gap-3 rounded-[22px] border-[3px] border-[#0A2E4A] bg-white p-4 shadow-[0_4px_0_0_#0A2E4A]">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[14px] border-2 border-[#0A2E4A] bg-[#FFEFC2]">
-                <Users className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-extrabold text-[#4A6B85]">PRÁTICA EM ANDAMENTO</p>
-                <p className="font-sans text-2xl font-extrabold">
-                  {carregando ? "—" : desempenho?.emDesenvolvimento ?? 0}
-                </p>
-                <p className="text-xs font-semibold text-[#4A6B85]">Acertos e erros registrados</p>
-              </div>
-            </article>
-            <article className="flex items-center gap-3 rounded-[22px] border-[3px] border-[#0A2E4A] bg-white p-4 shadow-[0_4px_0_0_#0A2E4A]">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[14px] border-2 border-[#0A2E4A] bg-[#FFE3E3]">
-                <GraduationCap className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-extrabold text-[#4A6B85]">CONTEÚDOS PARA RETOMAR</p>
-                <p className="font-sans text-2xl font-extrabold">
-                  {carregando ? "—" : desempenho?.precisamDeApoio ?? 0}
-                </p>
-                <p className="text-xs font-semibold text-[#4A6B85]">Respostas incorretas registradas</p>
-              </div>
-            </article>
-            <article className="flex items-center gap-3 rounded-[22px] border-[3px] border-[#0A2E4A] bg-white p-4 shadow-[0_4px_0_0_#0A2E4A]">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[14px] border-2 border-[#0A2E4A] bg-[#C6EFE9]">
-                <Activity className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-extrabold text-[#4A6B85]">TAXA DE ENTREGA</p>
-                <p className="font-sans text-2xl font-extrabold">
-                  {carregando || !desempenho || desempenho.totalAvaliacoes === 0 || desempenho.alunos.length === 0
-                    ? "—"
-                    : `${Math.round((desempenho.alunos.reduce((total, aluno) => total + aluno.totalRespondidas, 0) / (desempenho.totalAvaliacoes * desempenho.alunos.length)) * 100)}%`}
-                </p>
-                <p className="text-xs font-semibold text-[#4A6B85]">Entregas realizadas no período</p>
-              </div>
-            </article>
-            <article className="flex items-center gap-3 rounded-[22px] border-[3px] border-[#0A2E4A] bg-white p-4 shadow-[0_4px_0_0_#0A2E4A]">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[14px] border-2 border-[#0A2E4A] bg-[#DCECF8]">
-                <GraduationCap className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-xs font-extrabold text-[#4A6B85]">SEM RESPOSTAS</p>
-                <p className="font-sans text-2xl font-extrabold">
-                  {carregando ? "—" : desempenho?.alunos.filter((aluno) => aluno.faixa === "sem-avaliacao").length ?? 0}
-                </p>
-                <p className="text-xs font-semibold text-[#4A6B85]">Nenhuma resposta registrada neste período</p>
-              </div>
-            </article>
-          </div>
-        </section>}
-
-        {abaAtiva === "desempenho" && <section className="mb-7 rounded-[28px] border-[3px] border-[#0A2E4A] bg-white p-5 shadow-[0_5px_0_0_#0A2E4A]">
-          <div className="mb-5">
-            <h2 className="font-sans text-xl font-extrabold">Evolução e foco pedagógico</h2>
-            <p className="mt-1 text-xs font-semibold text-[#4A6B85]">
-              Média por avaliação, habilidades com mais erros e questões que merecem retomada.
-            </p>
-          </div>
-
-          {erroDificuldades ? (
-            <p role="alert" className="rounded-2xl border-2 border-[#0A2E4A] bg-[#FFE3E3] p-4 text-sm font-bold text-[#8A1F1F]">
-              {erroDificuldades}
-            </p>
-          ) : carregandoDificuldades ? (
-            <div className="h-40 animate-pulse rounded-2xl bg-[#EBF5FF]" />
-          ) : (
-            <>
-              <div className="mb-6 rounded-[22px] border-2 border-[#0A2E4A]/20 bg-[#F6FBFF] p-4">
-                <div className="mb-3 flex items-center gap-2">
-                  <TrendingUp className="h-5 w-5" />
-                  <h3 className="font-sans font-extrabold">Evolução da média da turma</h3>
-                </div>
-                {!dificuldades?.evolucao.length ? (
-                  <p className="py-8 text-center text-sm font-semibold text-[#4A6B85]">
-                    Ainda não há respostas para montar a evolução neste período.
-                  </p>
-                ) : (
-                  <div className="flex w-full items-end gap-3 overflow-x-auto pt-2">
-                    {dificuldades.evolucao.map((ponto) => (
-                      <div key={ponto.avaliacaoId} className="min-w-[72px] flex-1 text-center">
-                        <p className="mb-1 text-xs font-extrabold">{ponto.percentual}%</p>
-                        <div className="flex h-36 items-end justify-center rounded-t-xl bg-[#DCECF8] px-2">
-                          <div
-                            role="img"
-                            aria-label={`Aproveitamento da avaliação: ${ponto.percentual}%`}
-                            className="w-full max-w-[64px] rounded-t-lg border-2 border-b-0 border-[#0A2E4A] bg-[#4ECDC4]"
-                            style={{ height: `${Math.max(ponto.percentual, 4)}%` }}
-                          />
-                        </div>
-                        <p className="mt-2 text-[10px] font-bold text-[#4A6B85]">
-                          {new Date(ponto.criadoEm).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" })}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="grid gap-5 lg:grid-cols-2">
-                <div className="rounded-[22px] border-2 border-[#0A2E4A]/20 p-4">
-                  <div className="mb-3 flex items-center gap-2">
-                    <Target className="h-5 w-5" />
-                    <h3 className="font-sans font-extrabold">Causas raiz a trabalhar</h3>
-                  </div>
-                  {!dificuldades?.causasRaiz.length ? (
-                    <p className="py-5 text-sm font-semibold text-[#4A6B85]">Nenhuma dificuldade recorrente identificada.</p>
-                  ) : (
-                    <ul className="space-y-3">
-                      {dificuldades.causasRaiz.slice(0, 6).map((causa) => {
-                        const maximo = dificuldades.causasRaiz[0].totalErros;
-                        return (
-                          <li key={causa.causaRaiz}>
-                            <div className="mb-1 flex justify-between gap-2 text-xs font-bold">
-                              <span>{causa.causaRaiz}</span><span>{causa.totalErros} erros</span>
-                            </div>
-                            <div className="h-2 overflow-hidden rounded-full bg-[#EBF5FF]">
-                              <div className="h-full rounded-full bg-[#FF8A65]" style={{ width: `${(causa.totalErros / maximo) * 100}%` }} />
-                            </div>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-                </div>
-
-                <div className="rounded-[22px] border-2 border-[#0A2E4A]/20 p-4">
-                  <div className="mb-3 flex items-center gap-2">
-                    <AlertTriangle className="h-5 w-5" />
-                    <h3 className="font-sans font-extrabold">Questões críticas</h3>
-                  </div>
-                  {!dificuldades?.questoesCriticas.length ? (
-                    <p className="py-5 text-sm font-semibold text-[#4A6B85]">Sem questões com erros neste período.</p>
-                  ) : (
-                    <ul className="space-y-2">
-                      {dificuldades.questoesCriticas.slice(0, 8).map((questao) => (
-                        <li key={`${questao.avaliacaoId}-${questao.numeroQuestao}`} className="rounded-xl bg-[#FFF6DF] p-3 text-xs">
-                          <div className="flex justify-between gap-2 font-extrabold">
-                            <span>Questão {questao.numeroQuestao}</span>
-                            <span>{questao.percentualErros}% de erros</span>
-                          </div>
-                          <p className="mt-1 line-clamp-2 font-semibold text-[#4A6B85]">{questao.enunciado}</p>
-                          <p className="mt-1 text-[#4A6B85]">{questao.totalErros} erros em {questao.totalTentativas} respostas de campo</p>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
-            </>
-          )}
-        </section>}
+        {abaAtiva === "desempenho" && (
+          <PainelDesempenhoTurma
+            turmaId={turmaId}
+            desempenho={desempenho}
+            carregando={carregando}
+            historico={historico}
+            dificuldades={dificuldades}
+            carregandoDificuldades={carregandoDificuldades}
+            erroDificuldades={erroDificuldades}
+          />
+        )}
 
         {abaAtiva === "alunos" && <section>
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
@@ -589,7 +400,7 @@ export default function DashboardTurmaView({
                   className="relative rounded-[24px] border-[3px] border-[#0A2E4A] bg-white p-4 text-center shadow-[0_5px_0_0_#0A2E4A]"
                 >
                   <Link
-                    href={`/dashboard/turmas/${encodeURIComponent(turmaId)}/alunos/${aluno.id}?ano=${ano}&bimestre=${bimestre ?? "ano"}`}
+                    href={`/dashboard/turmas/${encodeURIComponent(turmaId)}/alunos/${aluno.id}?ano=${ano}&bimestre=ano`}
                     className="block rounded-xl outline-none transition hover:bg-[#F6FBFF] focus-visible:ring-4 focus-visible:ring-[#1D63ED]/40"
                   >
                     <span className="mx-auto mb-2 grid h-[62px] w-[62px] place-items-center overflow-hidden rounded-full border-[3px] border-[#0A2E4A] bg-[#EBF5FF]">

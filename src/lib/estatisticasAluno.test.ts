@@ -191,11 +191,27 @@ describe("estatisticasAluno", () => {
     expect(resultado.questoesCriticas).toHaveLength(2);
     expect(resultado.questoesCriticas.map((q) => q.percentualErros)).toEqual([50, 50]);
     expect(resultado.evolucao.map((p) => p.percentual)).toEqual([50, 50]);
+    expect(resultado.mapaHabilidades).toEqual({
+      habilidades: ["Soma de Frações", "Regra de Sinais"],
+      alunos: [
+        { id: 1, nome: "Ana", valores: [100, 0] },
+        { id: 2, nome: "Bia", valores: [0, 100] },
+        { id: 3, nome: "Caio", valores: [null, null] },
+      ],
+    });
   });
 
   it("mantém dificuldades vazias quando a turma ainda não tem avaliações", () => {
     const resultado = calcularDificuldadesTurma(alunos, [], []);
 
-    expect(resultado).toEqual({ causasRaiz: [], questoesCriticas: [], evolucao: [] });
+    expect(resultado).toEqual({
+      causasRaiz: [],
+      mapaHabilidades: {
+        habilidades: [],
+        alunos: alunos.map(({ id, nome }) => ({ id, nome, valores: [] })),
+      },
+      questoesCriticas: [],
+      evolucao: [],
+    });
   });
 });
