@@ -1,3 +1,4 @@
+import { avaliarExpressao } from "@/src/lib/expressaoMatematica";
 import { CampoValidacao, EstruturaQuestao } from "@/src/types";
 
 export type PeriodoLetivo = {
@@ -114,11 +115,18 @@ export function verificarAcerto(
       ? informadoFracao
       : Number(informadoTexto.replace(/,/g, "."));
 
-  return (
+  if (
     !Number.isNaN(esperadoNumero) &&
     !Number.isNaN(informadoNumero) &&
     Math.abs(esperadoNumero - informadoNumero) < 0.0001
-  );
+  ) {
+    return true;
+  }
+
+  // potência, raiz, π, parênteses…: compara pelo valor
+  const esperadoValor = avaliarExpressao(esperadoTexto);
+  const informadoValor = avaliarExpressao(informadoTexto);
+  return esperadoValor !== null && informadoValor !== null && Math.abs(esperadoValor - informadoValor) < 0.0001;
 }
 
 function extrairCampos(questoes: EstruturaQuestao[]): CampoValidacao[] {

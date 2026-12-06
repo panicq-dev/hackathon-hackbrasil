@@ -52,6 +52,13 @@ describe("desempenho", () => {
       expect(verificarAcerto("-3/2", "-1,5")).toBe(true);
       expect(verificarAcerto(42, " 42 ")).toBe(true);
       expect(verificarAcerto("1/0", "0")).toBe(false);
+      expect(verificarAcerto("8", "2^3")).toBe(true);
+      expect(verificarAcerto("3", "√(9)")).toBe(true);
+      expect(verificarAcerto("3", "√[3](27)")).toBe(true);
+      expect(verificarAcerto("6,2832", "2π")).toBe(true);
+      expect(verificarAcerto("7", "(1+2)×2+1")).toBe(true);
+      expect(verificarAcerto("8", "2^4")).toBe(false);
+      expect(verificarAcerto("4", "√(-4)")).toBe(false);
     });
 
     it("normaliza espaços nas bordas e caixa para respostas textuais e rejeita vazios", () => {

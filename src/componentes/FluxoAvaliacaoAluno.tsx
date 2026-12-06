@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, ArrowRight } from 'lucide-react';
 import { obterProximoItem, salvarRespostaAluno } from '@/app/actions/avaliacoes';
+import CampoResposta from '@/src/componentes/CampoResposta';
 import type { EntradaHistorico, ItemSessao } from '@/src/lib/sessaoAdaptativa';
 
 const LIMITE_CARACTERES_RESPOSTA = 100;
@@ -118,14 +119,12 @@ export default function FluxoAvaliacaoAluno({ avaliacaoId, onConcluir }: Props) 
                 <label htmlFor={`campo-${campo.id}`} className="block text-xs font-extrabold">
                   {campo.label}
                 </label>
-                <input
+                <CampoResposta
                   id={`campo-${campo.id}`}
                   maxLength={LIMITE_CARACTERES_RESPOSTA}
                   value={valores[campo.id] ?? ''}
-                  onChange={(e) => setValores((v) => ({ ...v, [campo.id]: e.target.value }))}
+                  onChange={(valor) => setValores((v) => ({ ...v, [campo.id]: valor }))}
                   disabled={carregando}
-                  placeholder="Insira sua resposta aqui..."
-                  className="w-full rounded-[14px] border-2 border-[#0A2E4A] bg-white px-3.5 py-2 text-xs font-semibold shadow-[0_2px_0_0_#0A2E4A] placeholder:font-normal placeholder:text-[#5A7C99] focus:outline-none focus:ring-4 focus:ring-[#2496ED]/30"
                 />
               </div>
             ))}
