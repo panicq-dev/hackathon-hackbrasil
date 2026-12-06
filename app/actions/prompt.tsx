@@ -7,6 +7,8 @@ import { obterSessao } from '../src/lib/session';
 import { buscarQuestoesParaReaproveitar, publicarQuestaoComunidade } from './questoes';
 import { CATALOGO_DIFICULDADES, prerequisitosDe } from '../src/lib/causasRaiz';
 import { avisoDeFalha, obterJsonCompleto } from '../src/lib/groqJson';
+import { normalizarIds } from '../src/lib/normalizarIds';
+import { completarPrerequisitos } from '../src/lib/perguntasPrerequisito';
 import {
   detectarMateriaProibida,
   ehTagMatematica,
@@ -198,7 +200,9 @@ Responda SOMENTE com um JSON no formato: {"questoes": [{"id": "string", "enuncia
       }
     }
 
-    const questoesFinais: EstruturaQuestao[] = [...questoesDoBanco, ...novasQuestoes].slice(0, quantidadeQuestoes);
+    const questoesFinais: EstruturaQuestao[] = normalizarIds(
+      await completarPrerequisitos([...questoesDoBanco, ...novasQuestoes].slice(0, quantidadeQuestoes))
+    );
 
     if (questoesFinais.length === 0) {
       return null;

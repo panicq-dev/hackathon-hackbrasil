@@ -2,14 +2,19 @@
 
 import { useEffect, useState } from 'react';
 import { CheckCircle2, AlertCircle, Info, Sparkles, Share2, Check, Globe } from 'lucide-react';
-import { Avaliacoes, EstruturaQuestao } from '@/app/src/types/index';
+import { Avaliacoes, EstruturaQuestao, QuestaoSemGabarito } from '@/app/src/types/index';
 import { publicarQuestaoComunidade } from '@/app/actions/questoes';
 import InvestigacaoDiagnostica from './InvestigacaoDiagnostica';
 import FluxoAvaliacaoAluno from './FluxoAvaliacaoAluno';
 
 const LIMITE_CARACTERES_RESPOSTA = 100;
 
-export type AvaliacaoCompleta = Avaliacoes & {
+const comGabarito = (q: EstruturaQuestao | QuestaoSemGabarito): q is EstruturaQuestao =>
+  'mapeamentoDeErros' in q;
+
+export type AvaliacaoCompleta = Omit<Avaliacoes, 'questoes'> & {
+  /** Para o aluno chegam sem gabarito. */
+  questoes: (EstruturaQuestao | QuestaoSemGabarito)[];
   respondidaPorMim?: boolean;
   minhasRespostas?: Record<string, string | number>;
 };
@@ -84,8 +89,9 @@ export default function Avaliacao({
     try {
       let count = 0;
       for (let i = 0; i < avaliacao.questoes.length; i++) {
-        if (!publicadas[i] && !avaliacao.questoes[i].publicadaNaComunidade) {
-          const res = await publicarQuestaoComunidade(avaliacao.questoes[i], 'Matemática');
+        const q = avaliacao.questoes[i];
+        if (!publicadas[i] && comGabarito(q) && !q.publicadaNaComunidade) {
+          const res = await publicarQuestaoComunidade(q, 'Matemática');
           if (res.sucesso) {
             count++;
             setPublicadas((prev) => ({ ...prev, [i]: true }));
@@ -172,13 +178,14 @@ export default function Avaliacao({
         </div>
       )}
 
-      {(isProfessor || enviada) && avaliacao.questoes.map((questao: EstruturaQuestao, index: number) => {
+      {(isProfessor || enviada) && avaliacao.questoes.map((item, index: number) => {
+        const questao = comGabarito(item) ? item : null;
         const errosMap = new Map<string, string>();
-        questao.mapeamentoDeErros?.forEach((m) => {
+        questao?.mapeamentoDeErros?.forEach((m) => {
           errosMap.set(m.id, m.erroProvavel);
         });
 
-        const jaPublicada = publicadas[index] || questao.publicadaNaComunidade || Boolean(questao.bancoId);
+        const jaPublicada = publicadas[index] || questao?.publicadaNaComunidade || Boolean(questao?.bancoId);
 
         return (
           <div
@@ -187,10 +194,10 @@ export default function Avaliacao({
           >
             <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
               <h3 className="font-sans text-base font-extrabold leading-snug text-[#14507F] flex-1">
-                {index + 1}. {questao.enunciado}
+                {index + 1}. {item.enunciado}
               </h3>
 
-              {isProfessor && (
+              {isProfessor && questao && (
                 <div className="shrink-0">
                   {jaPublicada ? (
                     <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#0A2E4A] bg-[#D1F2D9] px-3 py-1 font-sans text-xs font-extrabold text-[#0F5132] shadow-[0_2px_0_0_#0A2E4A]">
@@ -213,7 +220,7 @@ export default function Avaliacao({
             </div>
 
             <div className="space-y-3">
-              {questao.camposValidacao.map((campo) => {
+              {item.camposValidacao.map((campo) => {
                 const erroMapeado = errosMap.get(campo.id);
 
                 return (
@@ -222,7 +229,7 @@ export default function Avaliacao({
                       {campo.label}
                     </label>
 
-                    {isProfessor ? (
+                    {isProfessor && 'respostaCorreta' in campo ? (
                       <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold">
                         <span className="rounded-md border border-[#0A2E4A]/30 bg-[#E8F5E9] px-2 py-1 text-[#1B5E20]">
                           <strong>Resposta Esperada:</strong> {String(campo.respostaCorreta)}

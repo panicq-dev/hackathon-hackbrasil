@@ -4,6 +4,8 @@ import { revalidatePath } from 'next/cache';
 import { pool } from '@/app/src/db';
 import { obterSessao } from '@/app/src/lib/session';
 import { EstruturaQuestao, QuestaoComunidade } from '@/app/src/types';
+import { normalizarIds } from '@/app/src/lib/normalizarIds';
+import { completarPrerequisitos } from '@/app/src/lib/perguntasPrerequisito';
 
 async function obterOuCriarMateriaTagId(): Promise<number> {
   const tagNormalizada = 'matemática';
@@ -359,7 +361,7 @@ export async function criarAvaliacaoComQuestoesBanco(
       };
     });
 
-    const conteudo = { questoes };
+    const conteudo = { questoes: normalizarIds(await completarPrerequisitos(questoes)) };
     const professorId = Number(sessao.id);
     const turmaFinal = turmaId && turmaId.trim() ? turmaId.trim() : null;
     if (turmaFinal) {

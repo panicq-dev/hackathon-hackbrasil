@@ -8,7 +8,7 @@ import {
   canonicalizarCausaRaiz,
   MINIMO_ERROS_CAUSA_RAIZ,
 } from "@/app/src/lib/causasRaiz";
-import { EstruturaQuestao } from "@/app/src/types";
+import { EstruturaQuestao, QuestaoSemGabarito, semGabarito } from "@/app/src/types";
 import {
   classificarLacunas,
   conclusoesPorCampo,
@@ -47,7 +47,8 @@ export type AvaliacaoResumida = {
   turmaId?: string | null;
   criadoEm: string;
   ativo: boolean;
-  questoes: EstruturaQuestao[];
+  /** Professor recebe a questão completa; aluno, só o enunciado e os campos. */
+  questoes: (EstruturaQuestao | QuestaoSemGabarito)[];
   totalRespostas?: number;
   respondidaPorMim?: boolean;
   minhasRespostas?: Record<string, string | number>;
@@ -229,7 +230,7 @@ export async function listarAvaliacoes(): Promise<{
         turmaId: row.turma_id,
         ativo: row.ativo,
         criadoEm: new Date(row.criado_em).toISOString(),
-        questoes: row.conteudo?.questoes ?? [],
+        questoes: (row.conteudo?.questoes ?? []).map(semGabarito),
         respondidaPorMim: Boolean(row.respostas_aluno),
         minhasRespostas: row.respostas_aluno ?? undefined,
       }));

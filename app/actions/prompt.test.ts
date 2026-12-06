@@ -115,8 +115,8 @@ describe("gerarAvaliacao", () => {
       }),
     );
     expect(res!.questoes[0].mapeamentoDeErros).toEqual([
-      { id: "mmc", erroProvavel: "Soma de Frações" },
-      { id: "soma", erroProvavel: "Interpretação de Enunciado" },
+      { id: "q1_c1", erroProvavel: "Soma de Frações" },
+      { id: "q1_c2", erroProvavel: "Interpretação de Enunciado" },
     ]);
     expect(mockPublicar).toHaveBeenCalledWith(expect.any(Object), "Matemática");
   });
