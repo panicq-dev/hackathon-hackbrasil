@@ -9,6 +9,7 @@ import {
   consolidarComProva,
   EstadoDiagnostico,
   estadoVazio,
+  iniciarRepescagem,
   perguntaAtual,
   responderDiagnostico,
 } from "./diagnosticoAdaptativo";
@@ -53,8 +54,14 @@ export function reproduzirSessao(questoes: EstruturaQuestao[], historico: unknow
   const respostas: Record<string, string> = {};
   let proximaQuestao = 0;
 
+  // acabaram as questões e as perguntas pendentes: hora da repescagem (roda uma vez)
+  const talvezRepescar = () => {
+    if (!perguntaAtual(estado) && proximaQuestao >= questoes.length) estado = iniciarRepescagem(estado);
+  };
+
   for (const entrada of historico as Partial<EntradaHistorico>[]) {
     const tempoMs = tempoValido(entrada?.tempoMs);
+    talvezRepescar();
 
     if (perguntaAtual(estado)) {
       if (entrada?.tipo !== "diagnostico") throw new Error("Histórico inválido.");
@@ -73,6 +80,7 @@ export function reproduzirSessao(questoes: EstruturaQuestao[], historico: unknow
     proximaQuestao++;
   }
 
+  talvezRepescar();
   const proximo = proximoItem(questoes, estado, proximaQuestao);
   // prova terminada: cruza cada conclusão com o resto das respostas
   if (proximo.tipo === "fim") estado = consolidarComProva(estado, questoes, respostas);
