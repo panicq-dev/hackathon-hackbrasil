@@ -9,7 +9,7 @@ import {
   MINIMO_ERROS_CAUSA_RAIZ,
 } from "@/app/src/lib/causasRaiz";
 import { EstruturaQuestao } from "@/app/src/types";
-import { causasInvestigadas, EstadoDiagnostico } from "@/app/src/lib/diagnosticoAdaptativo";
+import { conclusoesPorCampo, Confianca, EstadoDiagnostico } from "@/app/src/lib/diagnosticoAdaptativo";
 import { EntradaHistorico, ItemSessao, reproduzirSessao } from "@/app/src/lib/sessaoAdaptativa";
 
 let tabelaInicializada = false;
@@ -64,6 +64,8 @@ export type DiagnosticoCampo = {
   respostaAluno: string | number | null;
   correto: boolean;
   erroProvavelSeIncorreto: string | null;
+  /** Só existe quando o erro foi investigado no fluxo adaptativo. */
+  confianca: Confianca | null;
 };
 
 export type DiagnosticoQuestao = {
@@ -502,7 +504,7 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
 
     const alunosAnalise: AnaliseAluno[] = respostasRes.rows.map((row) => {
       const respostasAluno = row.respostas ?? {};
-      const causasDoDiagnostico = causasInvestigadas(row.diagnostico);
+      const conclusoes = conclusoesPorCampo(row.diagnostico);
       let totalCampos = 0;
       let totalAcertos = 0;
       const errosAlunoPorCausa = new Map<string, number>();
@@ -512,7 +514,7 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
         q.mapeamentoDeErros?.forEach((m) => {
           mapaErros.set(m.id, canonicalizarCausaRaiz(m.erroProvavel));
         });
-        causasDoDiagnostico.forEach((causa, campoId) => mapaErros.set(campoId, causa));
+        conclusoes.forEach((c, campoId) => mapaErros.set(campoId, c.causaRaiz));
 
         const camposDiagnostico: DiagnosticoCampo[] = q.camposValidacao.map((campo) => {
           totalCampos++;
@@ -523,8 +525,11 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
             totalAcertos++;
           } else {
             const erroProvavel = mapaErros.get(campo.id) ?? "Conceito Geral do Conteúdo";
-            errosAlunoPorCausa.set(erroProvavel, (errosAlunoPorCausa.get(erroProvavel) ?? 0) + 1);
-            lacunasGerais[erroProvavel] = (lacunasGerais[erroProvavel] || 0) + 1;
+            // conclusão de baixa confiança aparece no detalhe, mas não conta como lacuna
+            if (conclusoes.get(campo.id)?.confianca !== "baixa") {
+              errosAlunoPorCausa.set(erroProvavel, (errosAlunoPorCausa.get(erroProvavel) ?? 0) + 1);
+              lacunasGerais[erroProvavel] = (lacunasGerais[erroProvavel] || 0) + 1;
+            }
           }
 
           return {
@@ -534,6 +539,7 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
             respostaAluno: respostaDada,
             correto: acertou,
             erroProvavelSeIncorreto: acertou ? null : (mapaErros.get(campo.id) ?? "Conceito Geral"),
+            confianca: acertou ? null : conclusoes.get(campo.id)?.confianca ?? null,
           };
         });
 
@@ -722,7 +728,7 @@ export async function obterFeedbackAluno(avaliacaoId: string): Promise<{
     }
 
     const respostasDadas = respostaRes.rows[0].respostas ?? {};
-    const causasDoDiagnostico = causasInvestigadas(respostaRes.rows[0].diagnostico);
+    const conclusoes = conclusoesPorCampo(respostaRes.rows[0].diagnostico);
     let totalCampos = 0;
     let totalAcertos = 0;
     const errosAlunoPorCausa = new Map<string, number>();
@@ -732,7 +738,7 @@ export async function obterFeedbackAluno(avaliacaoId: string): Promise<{
       q.mapeamentoDeErros?.forEach((m) => {
         mapaErros.set(m.id, canonicalizarCausaRaiz(m.erroProvavel));
       });
-      causasDoDiagnostico.forEach((causa, campoId) => mapaErros.set(campoId, causa));
+      conclusoes.forEach((c, campoId) => mapaErros.set(campoId, c.causaRaiz));
 
       const campos = q.camposValidacao.map((c) => {
         totalCampos++;
@@ -744,7 +750,9 @@ export async function obterFeedbackAluno(avaliacaoId: string): Promise<{
           totalAcertos++;
         } else {
           causaRaiz = mapaErros.get(c.id) ?? "Conceito Geral";
-          errosAlunoPorCausa.set(causaRaiz, (errosAlunoPorCausa.get(causaRaiz) ?? 0) + 1);
+          if (conclusoes.get(c.id)?.confianca !== "baixa") {
+            errosAlunoPorCausa.set(causaRaiz, (errosAlunoPorCausa.get(causaRaiz) ?? 0) + 1);
+          }
         }
 
         return {

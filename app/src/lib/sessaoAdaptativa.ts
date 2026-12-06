@@ -6,6 +6,7 @@
 import { EstruturaQuestao } from "@/app/src/types";
 import {
   adicionarQuestao,
+  consolidarComProva,
   EstadoDiagnostico,
   estadoVazio,
   perguntaAtual,
@@ -72,7 +73,10 @@ export function reproduzirSessao(questoes: EstruturaQuestao[], historico: unknow
     proximaQuestao++;
   }
 
-  return { respostas, estado, proximo: proximoItem(questoes, estado, proximaQuestao) };
+  const proximo = proximoItem(questoes, estado, proximaQuestao);
+  // prova terminada: cruza cada conclusão com o resto das respostas
+  if (proximo.tipo === "fim") estado = consolidarComProva(estado, questoes, respostas);
+  return { respostas, estado, proximo };
 }
 
 /** Adaptação: antes de seguir para a próxima questão, investiga os erros da anterior. */
