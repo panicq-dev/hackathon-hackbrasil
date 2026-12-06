@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
-import { obterSessao } from "@/app/src/lib/session";
+import { obterSessao } from "@/src/lib/session";
 import AlunoDetalheView from "./AlunoDetalheView";
 
 type Props = {

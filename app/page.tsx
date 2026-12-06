@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { obterUsuarioAtual } from "@/app/actions/login";
 import DashboardView from "./dashboard/DashboardView";
-import Login from "./src/componentes/Login";
+import Login from "@/src/componentes/Login";
 
 async function ConteudoHome() {
   await connection();

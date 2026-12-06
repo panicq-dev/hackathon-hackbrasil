@@ -1,9 +1,9 @@
 "use server";
 
-import { pool } from "@/app/src/db";
-import { AVATARES_PERFIL } from "@/app/src/lib/avataresPerfil";
-import type { AvatarPerfilId } from "@/app/src/lib/avataresPerfil";
-import { criarSessao, obterSessao } from "@/app/src/lib/session";
+import { pool } from "@/src/db";
+import { AVATARES_PERFIL } from "@/src/lib/avataresPerfil";
+import type { AvatarPerfilId } from "@/src/lib/avataresPerfil";
+import { criarSessao, obterSessao } from "@/src/lib/session";
 
 export type AvatarDisponivel = {
   id: AvatarPerfilId;

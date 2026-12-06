@@ -5,8 +5,8 @@ const config = {
   reporters: ["clear-text", "progress", "html"],
   coverageAnalysis: "perTest",
   mutate: [
-    "app/src/lib/**/*.ts",
-    "!app/src/lib/**/*.test.ts",
+    "src/lib/**/*.ts",
+    "!src/lib/**/*.test.ts",
   ],
   vitest: {
     configFile: "vitest.config.ts",

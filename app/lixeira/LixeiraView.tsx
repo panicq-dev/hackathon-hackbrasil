@@ -10,8 +10,8 @@ import {
   restaurarDaLixeira,
 } from '@/app/actions/lixeira';
 import type { ItemLixeiraProfessor, TipoItemLixeira } from '@/app/actions/lixeira';
-import type { UsuarioSessao } from '@/app/src/lib/session';
-import { DashboardChrome } from '../dashboard/DashboardView';
+import type { UsuarioSessao } from '@/src/lib/session';
+import DashboardChrome from "@/src/componentes/DashboardChrome";
 
 type FiltroLixeira = 'todos' | TipoItemLixeira;
 

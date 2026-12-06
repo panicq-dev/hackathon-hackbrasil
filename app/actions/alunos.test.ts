@@ -14,20 +14,20 @@ const {
   mockGroqCreate: vi.fn(),
 }));
 
-vi.mock("@/app/src/lib/session", () => ({
+vi.mock("@/src/lib/session", () => ({
   exigirSessao: mockExigirSessao,
 }));
 
-vi.mock("@/app/src/lib/dadosTurma", () => ({
+vi.mock("@/src/lib/dadosTurma", () => ({
   carregarDadosTurma: mockCarregarDadosTurma,
 }));
 
-vi.mock("@/app/src/lib/estatisticasAluno", () => ({
+vi.mock("@/src/lib/estatisticasAluno", () => ({
   calcularDificuldadesTurma: vi.fn(),
   calcularEstatisticasAluno: mockCalcularEstatisticasAluno,
 }));
 
-vi.mock("@/app/src/lib/insightsPedagogicos", () => ({
+vi.mock("@/src/lib/insightsPedagogicos", () => ({
   criarPromptInsightsAluno: mockCriarPromptInsightsAluno,
 }));
 

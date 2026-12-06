@@ -1,9 +1,9 @@
 "use server";
 
-import { pool } from "@/app/src/db";
-import { exigirSessao } from "@/app/src/lib/session";
-import { garantirTabelaRespostas } from "./avaliacoes";
-import { Conclusao, EstadoDiagnostico } from "@/app/src/lib/diagnosticoAdaptativo";
+import { pool } from "@/src/db";
+import { exigirSessao } from "@/src/lib/session";
+import { garantirTabelaRespostas } from "@/src/db/consultas";
+import { Conclusao, EstadoDiagnostico } from "@/src/lib/diagnosticoAdaptativo";
 
 /**
  * Só leitura: o diagnóstico é feito durante a prova (sessaoAdaptativa) e salvo junto com as respostas.

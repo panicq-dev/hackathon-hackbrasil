@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { obterUsuarioAtual } from "@/app/actions/login";
-import AbaAvaliacao from "@/app/src/pages/AbaAvaliacao";
+import AvaliacoesView from "./AvaliacoesView";
 
 async function ConteudoAvaliacoes() {
   await connection();
@@ -12,7 +12,7 @@ async function ConteudoAvaliacoes() {
     redirect("/login");
   }
 
-  return <AbaAvaliacao usuarioInicial={usuario} />;
+  return <AvaliacoesView usuario={usuario} />;
 }
 
 export default function AvaliacoesPage() {

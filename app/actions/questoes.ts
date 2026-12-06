@@ -1,36 +1,39 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { pool } from '@/app/src/db';
-import { obterSessao } from '@/app/src/lib/session';
-import { EstruturaQuestao, QuestaoComunidade } from '@/app/src/types';
-import { normalizarIds } from '@/app/src/lib/normalizarIds';
-import { completarPrerequisitos } from '@/app/src/lib/perguntasPrerequisito';
+import { pool } from '@/src/db';
+import { buscarTurmaAtivaDoProfessor, inserirAvaliacao, lerJson } from '@/src/db/consultas';
+import {
+  questaoDoBanco,
+  SOMENTE_MATEMATICA_SQL,
+  TRANSLATE_ACENTOS_SQL,
+} from '@/src/db/bancoQuestoes';
+import { obterSessao } from '@/src/lib/session';
+import { EstruturaQuestao, QuestaoComunidade } from '@/src/types';
+import { ehTagMatematica, removerAcentos } from '@/src/lib/matematicaFiltro';
+import { normalizarIds } from '@/src/lib/normalizarIds';
+import { completarPrerequisitos } from '@/src/lib/perguntasPrerequisito';
+
+type Voto = 'like' | 'dislike';
+
+/** Id do professor logado, ou null para qualquer outro (aluno ou anônimo). */
+async function professorLogado(): Promise<number | null> {
+  const sessao = await obterSessao();
+  return sessao?.perfil === 'professor' ? Number(sessao.id) : null;
+}
 
 async function obterOuCriarMateriaTagId(): Promise<number> {
-  const tagNormalizada = 'matemática';
-  
-  const resBusca = await pool.query(
+  const busca = await pool.query(
     'SELECT id FROM materias_tag WHERE LOWER(tag) IN ($1, $2) LIMIT 1',
     ['matemática', 'matematica']
   );
+  if (busca.rows.length > 0) return busca.rows[0].id;
 
-  if (resBusca.rows.length > 0) {
-    return resBusca.rows[0].id;
-  }
-
-  const resInsert = await pool.query(
+  const insercao = await pool.query(
     'INSERT INTO materias_tag (tag) VALUES ($1) ON CONFLICT (tag) DO UPDATE SET tag = EXCLUDED.tag RETURNING id',
-    [tagNormalizada]
+    ['matemática']
   );
-
-  return resInsert.rows[0].id;
-}
-
-function ehTagMatematica(tag?: string): boolean {
-  if (!tag) return true;
-  const norm = removerAcentos(tag.trim());
-  return norm === 'matematica';
+  return insercao.rows[0].id;
 }
 
 export async function publicarQuestaoComunidade(
@@ -38,30 +41,29 @@ export async function publicarQuestaoComunidade(
   tagMateria: string = 'Matemática'
 ): Promise<{ sucesso: boolean; questaoId?: number; erro?: string }> {
   try {
-    const sessao = await obterSessao();
-    if (!sessao || sessao.perfil !== 'professor') {
+    const professorId = await professorLogado();
+    if (professorId === null) {
       return { sucesso: false, erro: 'Apenas professores podem publicar questões na comunidade.' };
     }
-
     if (!ehTagMatematica(tagMateria)) {
       return { sucesso: false, erro: 'Apenas questões de Matemática são aceitas.' };
     }
 
-    const professorId = Number(sessao.id);
     const materiaTagId = await obterOuCriarMateriaTagId();
 
+    // questão que já está no banco e é do professor: só torna pública
     if (questao.bancoId) {
-      const resUpdate = await pool.query(
+      const atualizada = await pool.query(
         'UPDATE questoes SET publica = true, materia_tag_id = $1 WHERE id = $2 AND professor_id = $3 RETURNING id',
         [materiaTagId, questao.bancoId, professorId]
       );
-      if (resUpdate.rows.length > 0) {
+      if (atualizada.rows.length > 0) {
         revalidatePath('/banco-de-questoes');
-        return { sucesso: true, questaoId: resUpdate.rows[0].id };
+        return { sucesso: true, questaoId: atualizada.rows[0].id };
       }
     }
 
-    const resInsert = await pool.query(
+    const inserida = await pool.query(
       `INSERT INTO questoes (professor_id, materia_tag_id, questao, publica)
        VALUES ($1, $2, $3::jsonb, true)
        RETURNING id`,
@@ -69,7 +71,7 @@ export async function publicarQuestaoComunidade(
     );
 
     revalidatePath('/banco-de-questoes');
-    return { sucesso: true, questaoId: resInsert.rows[0].id };
+    return { sucesso: true, questaoId: inserida.rows[0].id };
   } catch (error) {
     console.error('Erro ao publicar questão:', error);
     return { sucesso: false, erro: 'Falha ao salvar questão no banco de dados.' };
@@ -80,12 +82,10 @@ export async function despublicarQuestaoComunidade(
   questaoId: number
 ): Promise<{ sucesso: boolean; erro?: string }> {
   try {
-    const sessao = await obterSessao();
-    if (!sessao || sessao.perfil !== 'professor') {
+    const professorId = await professorLogado();
+    if (professorId === null) {
       return { sucesso: false, erro: 'Apenas professores podem alterar questões.' };
     }
-
-    const professorId = Number(sessao.id);
 
     await pool.query(
       'UPDATE questoes SET publica = false WHERE id = $1 AND professor_id = $2',
@@ -100,15 +100,6 @@ export async function despublicarQuestaoComunidade(
   }
 }
 
-function removerAcentos(texto: string): string {
-  return texto
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-}
-
-const TRANSLATE_ACENTOS_SQL = `'áàâãäéèêëíìîïóòôõöúùûüç', 'aaaaaeeeeiiiiooooouuuuc'`;
-
 export async function listarQuestoesComunidade(filtros?: {
   busca?: string;
   tag?: string;
@@ -116,67 +107,60 @@ export async function listarQuestoesComunidade(filtros?: {
   ordenarPor?: 'recentes' | 'populares';
 }): Promise<{ sucesso: boolean; questoes?: QuestaoComunidade[]; erro?: string }> {
   try {
-    const sessao = await obterSessao();
-    const professorId = sessao?.perfil === 'professor' ? Number(sessao.id) : -1;
-
-    let sql = `
-      SELECT 
-        q.id,
-        q.questao,
-        q.criado_em as "criadoEm",
-        q.professor_id as "professorId",
-        COALESCE(p.nome, 'Professor') as "professorNome",
-        COALESCE(m.tag, 'Matemática') as "materiaTag",
-        COALESCE(COUNT(CASE WHEN r.tipo = 'like' THEN 1 END), 0)::int as "likesCount",
-        COALESCE(COUNT(CASE WHEN r.tipo = 'dislike' THEN 1 END), 0)::int as "dislikesCount",
-        MAX(CASE WHEN r.professor_id = $1 THEN r.tipo ELSE NULL END) as "meuVoto"
-      FROM questoes q
-      LEFT JOIN professores p ON p.id = q.professor_id
-      LEFT JOIN materias_tag m ON m.id = q.materia_tag_id
-      LEFT JOIN questoes_reacoes r ON r.questao_id = q.id
-      WHERE (q.publica = true OR q.professor_id = $1)
-        AND TRANSLATE(LOWER(TRIM(COALESCE(m.tag, ''))), ${TRANSLATE_ACENTOS_SQL}) = 'matematica'
-    `;
-
-    const params: (string | number)[] = [professorId];
-    let paramIndex = 2;
-
-    if (filtros?.apenasMinhas) {
-      sql += ` AND q.professor_id = $1`;
-    }
-
     if (filtros?.tag && filtros.tag !== 'todas' && !ehTagMatematica(filtros.tag)) {
       return { sucesso: true, questoes: [] };
     }
 
-    if (filtros?.busca && filtros.busca.trim()) {
-      const termoNormalizado = `%${removerAcentos(filtros.busca.trim())}%`;
-      sql += ` AND (
-        TRANSLATE(LOWER(COALESCE(q.questao->>'enunciado', '')), ${TRANSLATE_ACENTOS_SQL}) ILIKE $${paramIndex} 
-        OR TRANSLATE(LOWER(COALESCE(q.questao::text, '')), ${TRANSLATE_ACENTOS_SQL}) ILIKE $${paramIndex}
-        OR TRANSLATE(LOWER(COALESCE(m.tag, '')), ${TRANSLATE_ACENTOS_SQL}) ILIKE $${paramIndex}
-        OR TRANSLATE(LOWER(COALESCE(p.nome, '')), ${TRANSLATE_ACENTOS_SQL}) ILIKE $${paramIndex}
-      )`;
-      params.push(termoNormalizado);
-      paramIndex++;
+    // as questões trazem o gabarito: aluno nunca pode listá-las
+    const professorId = await professorLogado();
+    if (professorId === null) {
+      return { sucesso: false, erro: 'Apenas professores podem ver o banco de questões.' };
     }
 
-    sql += ` GROUP BY q.id, q.questao, q.criado_em, q.professor_id, p.nome, m.tag`;
+    const params: (string | number)[] = [professorId];
+    const condicoes = ['(q.publica = true OR q.professor_id = $1)', SOMENTE_MATEMATICA_SQL];
 
-    if (filtros?.ordenarPor === 'populares') {
-      sql += ` ORDER BY
-        COUNT(CASE WHEN r.tipo = 'like' THEN 1 END) -
-        COUNT(CASE WHEN r.tipo = 'dislike' THEN 1 END) DESC,
-        q.criado_em DESC`;
-    } else {
-      sql += ` ORDER BY q.criado_em DESC`;
+    if (filtros?.apenasMinhas) condicoes.push('q.professor_id = $1');
+
+    const busca = filtros?.busca?.trim();
+    if (busca) {
+      params.push(`%${removerAcentos(busca)}%`);
+      const semAcento = (coluna: string) => `TRANSLATE(LOWER(COALESCE(${coluna}, '')), ${TRANSLATE_ACENTOS_SQL}) ILIKE $2`;
+      condicoes.push(`(
+        ${semAcento("q.questao->>'enunciado'")}
+        OR ${semAcento('q.questao::text')}
+        OR ${semAcento('m.tag')}
+        OR ${semAcento('p.nome')}
+      )`);
     }
 
-    const { rows } = await pool.query(sql, params);
+    const ordem = filtros?.ordenarPor === 'populares'
+      ? `COUNT(CASE WHEN r.tipo = 'like' THEN 1 END) - COUNT(CASE WHEN r.tipo = 'dislike' THEN 1 END) DESC, q.criado_em DESC`
+      : 'q.criado_em DESC';
+
+    const { rows } = await pool.query(
+      `SELECT q.id,
+              q.questao,
+              q.criado_em as "criadoEm",
+              q.professor_id as "professorId",
+              COALESCE(p.nome, 'Professor') as "professorNome",
+              COALESCE(m.tag, 'Matemática') as "materiaTag",
+              COUNT(CASE WHEN r.tipo = 'like' THEN 1 END)::int as "likesCount",
+              COUNT(CASE WHEN r.tipo = 'dislike' THEN 1 END)::int as "dislikesCount",
+              MAX(CASE WHEN r.professor_id = $1 THEN r.tipo ELSE NULL END) as "meuVoto"
+         FROM questoes q
+    LEFT JOIN professores p ON p.id = q.professor_id
+    LEFT JOIN materias_tag m ON m.id = q.materia_tag_id
+    LEFT JOIN questoes_reacoes r ON r.questao_id = q.id
+        WHERE ${condicoes.join(' AND ')}
+        GROUP BY q.id, q.questao, q.criado_em, q.professor_id, p.nome, m.tag
+        ORDER BY ${ordem}`,
+      params
+    );
 
     const questoes: QuestaoComunidade[] = rows.map((r) => ({
       id: r.id,
-      questao: typeof r.questao === 'string' ? JSON.parse(r.questao) : r.questao,
+      questao: lerJson(r.questao),
       materiaTag: r.materiaTag,
       professorNome: r.professorNome,
       professorId: r.professorId,
@@ -194,45 +178,43 @@ export async function listarQuestoesComunidade(filtros?: {
   }
 }
 
+/** Clicar no mesmo voto desfaz; clicar no outro troca. */
 export async function votarQuestao(
   questaoId: number,
-  tipo: 'like' | 'dislike'
+  tipo: Voto
 ): Promise<{
   sucesso: boolean;
   likesCount?: number;
   dislikesCount?: number;
-  meuVoto?: 'like' | 'dislike' | null;
+  meuVoto?: Voto | null;
   erro?: string;
 }> {
   try {
-    const sessao = await obterSessao();
-    if (!sessao || sessao.perfil !== 'professor') {
+    const professorId = await professorLogado();
+    if (professorId === null) {
       return { sucesso: false, erro: 'Apenas professores logados podem votar em questões.' };
     }
+    if (tipo !== 'like' && tipo !== 'dislike') {
+      return { sucesso: false, erro: 'Voto inválido.' };
+    }
 
-    const professorId = Number(sessao.id);
-
-    const votoAtualRes = await pool.query(
+    const votoAtual = await pool.query<{ tipo: Voto }>(
       'SELECT tipo FROM questoes_reacoes WHERE questao_id = $1 AND professor_id = $2',
       [questaoId, professorId]
     );
 
-    let novoVoto: 'like' | 'dislike' | null = tipo;
-
-    if (votoAtualRes.rows.length > 0) {
-      const votoExistente = votoAtualRes.rows[0].tipo;
-      if (votoExistente === tipo) {
-        await pool.query(
-          'DELETE FROM questoes_reacoes WHERE questao_id = $1 AND professor_id = $2',
-          [questaoId, professorId]
-        );
-        novoVoto = null;
-      } else {
-        await pool.query(
-          'UPDATE questoes_reacoes SET tipo = $1, criado_em = NOW() WHERE questao_id = $2 AND professor_id = $3',
-          [tipo, questaoId, professorId]
-        );
-      }
+    let novoVoto: Voto | null = tipo;
+    if (votoAtual.rows[0]?.tipo === tipo) {
+      await pool.query(
+        'DELETE FROM questoes_reacoes WHERE questao_id = $1 AND professor_id = $2',
+        [questaoId, professorId]
+      );
+      novoVoto = null;
+    } else if (votoAtual.rows[0]) {
+      await pool.query(
+        'UPDATE questoes_reacoes SET tipo = $1, criado_em = NOW() WHERE questao_id = $2 AND professor_id = $3',
+        [tipo, questaoId, professorId]
+      );
     } else {
       await pool.query(
         'INSERT INTO questoes_reacoes (questao_id, professor_id, tipo) VALUES ($1, $2, $3)',
@@ -240,18 +222,17 @@ export async function votarQuestao(
       );
     }
 
-    const totaisRes = await pool.query(
-      `SELECT 
-        COALESCE(COUNT(CASE WHEN tipo = 'like' THEN 1 END), 0)::int as "likes",
-        COALESCE(COUNT(CASE WHEN tipo = 'dislike' THEN 1 END), 0)::int as "dislikes"
-       FROM questoes_reacoes WHERE questao_id = $1`,
+    const totais = await pool.query(
+      `SELECT COUNT(CASE WHEN tipo = 'like' THEN 1 END)::int as "likes",
+              COUNT(CASE WHEN tipo = 'dislike' THEN 1 END)::int as "dislikes"
+         FROM questoes_reacoes WHERE questao_id = $1`,
       [questaoId]
     );
 
     return {
       sucesso: true,
-      likesCount: Number(totaisRes.rows[0]?.likes ?? 0),
-      dislikesCount: Number(totaisRes.rows[0]?.dislikes ?? 0),
+      likesCount: Number(totais.rows[0]?.likes ?? 0),
+      dislikesCount: Number(totais.rows[0]?.dislikes ?? 0),
       meuVoto: novoVoto,
     };
   } catch (error) {
@@ -260,131 +241,44 @@ export async function votarQuestao(
   }
 }
 
-export async function buscarQuestoesParaReaproveitar(
-  conteudosPrincipais: string,
-  quantidadeDesejada: number
-): Promise<EstruturaQuestao[]> {
-  try {
-    if (!conteudosPrincipais || quantidadeDesejada <= 0) return [];
-
-    const palavras = conteudosPrincipais
-      .split(/\s+/)
-      .map((p) => removerAcentos(p.replace(/[^a-zA-Z0-9À-ÿ]/g, '').trim()))
-      .filter((p) => p.length > 2);
-
-    if (palavras.length === 0) return [];
-
-    const condicoes = palavras
-      .map((_, i) => `(
-        TRANSLATE(LOWER(COALESCE(q.questao->>'enunciado', '')), ${TRANSLATE_ACENTOS_SQL}) ILIKE $${i + 1}
-        OR TRANSLATE(LOWER(COALESCE(m.tag, '')), ${TRANSLATE_ACENTOS_SQL}) ILIKE $${i + 1}
-      )`)
-      .join(' OR ');
-
-    const params: (string | number)[] = palavras.map((p) => `%${p}%`);
-    params.push(quantidadeDesejada);
-
-    const sql = `
-      SELECT 
-        q.id,
-        q.questao,
-        m.tag as "materiaTag",
-        COALESCE(COUNT(CASE WHEN r.tipo = 'like' THEN 1 END), 0)::int as "likes",
-        COALESCE(COUNT(CASE WHEN r.tipo = 'dislike' THEN 1 END), 0)::int as "dislikes"
-      FROM questoes q
-      JOIN materias_tag m ON m.id = q.materia_tag_id
-      LEFT JOIN questoes_reacoes r ON r.questao_id = q.id
-      WHERE q.publica = true
-        AND TRANSLATE(LOWER(TRIM(COALESCE(m.tag, ''))), ${TRANSLATE_ACENTOS_SQL}) = 'matematica'
-        AND (${condicoes})
-      GROUP BY q.id, q.questao, m.tag
-      ORDER BY (
-        COALESCE(COUNT(CASE WHEN r.tipo = 'like' THEN 1 END), 0) -
-        COALESCE(COUNT(CASE WHEN r.tipo = 'dislike' THEN 1 END), 0)
-      ) DESC, q.criado_em DESC
-      LIMIT $${params.length}
-    `;
-
-    const { rows } = await pool.query(sql, params);
-
-    return rows.map((r) => {
-      const q: EstruturaQuestao = typeof r.questao === 'string' ? JSON.parse(r.questao) : r.questao;
-      return {
-        ...q,
-        bancoId: r.id,
-        publicadaNaComunidade: true,
-      };
-    });
-  } catch (error) {
-    console.error('Erro ao buscar questões para reaproveitar:', error);
-    return [];
-  }
-}
-
-export async function listarTagsMaterias(): Promise<string[]> {
-  return ['Matemática'];
-}
-
 export async function criarAvaliacaoComQuestoesBanco(
   questoesBancoIds: number[],
   turmaId?: string
 ): Promise<{ sucesso: boolean; avaliacaoId?: string; erro?: string }> {
   try {
-    const sessao = await obterSessao();
-    if (!sessao || sessao.perfil !== 'professor') {
+    const professorId = await professorLogado();
+    if (professorId === null) {
       return { sucesso: false, erro: 'Apenas professores podem criar avaliações.' };
     }
-
-    if (!questoesBancoIds || questoesBancoIds.length === 0) {
+    if (!Array.isArray(questoesBancoIds) || questoesBancoIds.length === 0) {
       return { sucesso: false, erro: 'Nenhuma questão selecionada.' };
     }
+    if (!questoesBancoIds.every(Number.isSafeInteger)) {
+      return { sucesso: false, erro: 'Questões inválidas.' };
+    }
 
+    const turmaFinal = turmaId?.trim() || null;
+    if (turmaFinal && !(await buscarTurmaAtivaDoProfessor(turmaFinal, professorId))) {
+      return { sucesso: false, erro: 'Turma não encontrada ou inativa.' };
+    }
+
+    // só questões públicas ou do próprio professor
     const { rows } = await pool.query(
       `SELECT q.id, q.questao
-       FROM questoes q
-       JOIN materias_tag m ON m.id = q.materia_tag_id
-       WHERE q.id = ANY($1::int[])
-         AND TRANSLATE(LOWER(TRIM(COALESCE(m.tag, ''))), ${TRANSLATE_ACENTOS_SQL}) = 'matematica'`,
-      [questoesBancoIds]
+         FROM questoes q
+         JOIN materias_tag m ON m.id = q.materia_tag_id
+        WHERE q.id = ANY($1::int[])
+          AND (q.publica = true OR q.professor_id = $2)
+          AND ${SOMENTE_MATEMATICA_SQL}`,
+      [questoesBancoIds, professorId]
     );
-
     if (rows.length === 0) {
       return { sucesso: false, erro: 'Questões não encontradas.' };
     }
 
-    const questoes: EstruturaQuestao[] = rows.map((r) => {
-      const q = typeof r.questao === 'string' ? JSON.parse(r.questao) : r.questao;
-      return {
-        ...q,
-        bancoId: r.id,
-        publicadaNaComunidade: true,
-      };
-    });
-
-    const conteudo = { questoes: normalizarIds(await completarPrerequisitos(questoes)) };
-    const professorId = Number(sessao.id);
-    const turmaFinal = turmaId && turmaId.trim() ? turmaId.trim() : null;
-    if (turmaFinal) {
-      const turmaAtiva = await pool.query(
-        `SELECT id
-           FROM turmas
-          WHERE id = $1 AND professor_id = $2 AND arquivada_em IS NULL
-          LIMIT 1`,
-        [turmaFinal, professorId]
-      );
-      if (turmaAtiva.rowCount === 0) {
-        return { sucesso: false, erro: 'Turma não encontrada ou inativa.' };
-      }
-    }
-
-    const resInsert = await pool.query(
-      `INSERT INTO avaliacoes (conteudo, professor_id, turma_id)
-       VALUES ($1::jsonb, $2, $3)
-       RETURNING id`,
-      [JSON.stringify(conteudo), professorId, turmaFinal]
-    );
-
-    return { sucesso: true, avaliacaoId: resInsert.rows[0].id };
+    const questoes = normalizarIds(await completarPrerequisitos(rows.map(questaoDoBanco)));
+    const avaliacaoId = await inserirAvaliacao(questoes, professorId, turmaFinal);
+    return { sucesso: true, avaliacaoId };
   } catch (error) {
     console.error('Erro ao criar avaliação com questões do banco:', error);
     return { sucesso: false, erro: 'Falha ao salvar avaliação.' };
