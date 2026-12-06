@@ -19,7 +19,7 @@ import {
 import { Avaliacoes } from '@/app/src/types/index';
 import GeradorAvaliativo from '@/app/src/componentes/GeradorAvaliativo';
 import Avaliacao, { AvaliacaoCompleta } from '@/app/src/componentes/Avaliacao';
-import ModalRespostasProfessor from '@/app/src/componentes/ModalRespostasProfessor';
+import PainelRespostasProfessor from '@/app/src/componentes/PainelRespostasProfessor';
 import {
   listarAvaliacoes,
   AvaliacaoResumida,
@@ -310,6 +310,11 @@ export default function AbaAvaliacao({ usuarioInicial = null, onLogout }: AbaAva
               Carregando avaliações...
             </p>
           </div>
+        ) : avaliacaoRespostasAberta ? (
+          <PainelRespostasProfessor
+            avaliacaoId={avaliacaoRespostasAberta}
+            onFechar={() => setAvaliacaoRespostasAberta(null)}
+          />
         ) : avaliacaoSelecionada ? (
           <div className="rounded-[40px_34px_42px_36px] border-[3px] border-[#0A2E4A] bg-white p-6 shadow-[0_8px_0_0_#0A2E4A] sm:p-8">
             <button
@@ -428,7 +433,10 @@ export default function AbaAvaliacao({ usuarioInicial = null, onLogout }: AbaAva
                     <>
                       <button
                         type="button"
-                        onClick={() => setAvaliacaoRespostasAberta(item.id)}
+                        onClick={() => {
+                          setAvaliacaoRespostasAberta(item.id);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
                         className="flex cursor-pointer items-center justify-center gap-1 rounded-xl border-2 border-[#0A2E4A] bg-[#FFC53D] px-3 py-2 font-sans text-xs font-extrabold text-[#0A2E4A] shadow-[0_2px_0_0_#0A2E4A] transition hover:brightness-105 active:translate-y-0.5"
                       >
                         <Users className="h-3.5 w-3.5" />
@@ -442,14 +450,6 @@ export default function AbaAvaliacao({ usuarioInicial = null, onLogout }: AbaAva
           </div>
         )}
       </div>
-
-      {/* Modal do Professor para ver respondentes e consolidado de análise */}
-      {avaliacaoRespostasAberta && (
-        <ModalRespostasProfessor
-          avaliacaoId={avaliacaoRespostasAberta}
-          onFechar={() => setAvaliacaoRespostasAberta(null)}
-        />
-      )}
 
       {/* Gerar avaliação: SOMENTE VISÍVEL NA TELA DE PROFESSOR */}
       {isProfessor && (
