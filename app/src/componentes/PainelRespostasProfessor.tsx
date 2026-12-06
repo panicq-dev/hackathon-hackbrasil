@@ -170,6 +170,13 @@ function PopupAluno({ item, onFechar }: { item: AnaliseAluno; onFechar: () => vo
                       )}
                     </span>
                   )}
+                  {!campo.correto && (campo.observada || campo.origemSuspeita) && (
+                    <span className="w-full text-[11px] font-semibold text-[#4A6B85]">
+                      {campo.observada
+                        ? `Apareceu como ${campo.observada}; a origem é a lacuna mais básica.`
+                        : `Possível origem mais básica: ${campo.origemSuspeita} (suspeita).`}
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
