@@ -4,15 +4,14 @@ import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import {
   X,
   Users,
-  FileCode2,
-  Copy,
-  Check,
-  Download,
   AlertTriangle,
   CheckCircle2,
   XCircle,
   Clock,
   Sparkles,
+  ChevronDown,
+  Target,
+  LifeBuoy,
 } from 'lucide-react';
 import {
   obterDadosConsolidadosParaAnalise,
@@ -25,12 +24,21 @@ type ModalProps = {
   onFechar: () => void;
 };
 
+// Faixas de desempenho: sempre cor + ícone + texto, nunca só cor
+function faixaDesempenho(pct: number) {
+  if (pct >= 70) return { rotulo: 'Bom desempenho', cor: '#1E8449', fundo: '#E8F8F5', Icone: CheckCircle2 };
+  if (pct >= 50) return { rotulo: 'Em desenvolvimento', cor: '#9A6200', fundo: '#FFF8E7', Icone: AlertTriangle };
+  return { rotulo: 'Precisa de apoio', cor: '#C0392B', fundo: '#FDEDEC', Icone: LifeBuoy };
+}
+
+function iniciais(nome: string) {
+  return nome.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('');
+}
+
 export default function ModalRespostasProfessor({ avaliacaoId, onFechar }: ModalProps) {
-  const [abaAtiva, setAbaAtiva] = useState<'respondentes' | 'analise'>('respondentes');
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
   const [relatorio, setRelatorio] = useState<RelatorioConsolidado | null>(null);
-  const [copiado, setCopiado] = useState(false);
   const [alunoExpandido, setAlunoExpandido] = useState<number | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);
 
@@ -53,7 +61,7 @@ export default function ModalRespostasProfessor({ avaliacaoId, onFechar }: Modal
           setRelatorio(res.relatorio);
         }
       } catch {
-        setErro('Erro ao carregar respostas e dados de análise.');
+        setErro('Erro ao carregar respostas.');
       } finally {
         setCarregando(false);
       }
@@ -62,26 +70,13 @@ export default function ModalRespostasProfessor({ avaliacaoId, onFechar }: Modal
     carregar();
   }, [avaliacaoId]);
 
-  function copiarJson() {
-    if (!relatorio) return;
-    const jsonStr = JSON.stringify(relatorio, null, 2);
-    navigator.clipboard.writeText(jsonStr);
-    setCopiado(true);
-    setTimeout(() => setCopiado(false), 2000);
-  }
-
-  function baixarJson() {
-    if (!relatorio) return;
-    const blob = new Blob([JSON.stringify(relatorio, null, 2)], {
-      type: 'application/json',
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `analise-avaliacao-${avaliacaoId.slice(0, 8)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
+  const alunos = relatorio?.alunos ?? [];
+  const mediaAcerto = alunos.length
+    ? Math.round(alunos.reduce((soma, a) => soma + a.porcentagemAcerto, 0) / alunos.length)
+    : 0;
+  const precisamApoio = alunos.filter((a) => a.porcentagemAcerto < 50).length;
+  const lacunas = Object.entries(relatorio?.lacunasGeraisTurma ?? {}).sort((a, b) => b[1] - a[1]);
+  const maiorLacuna = lacunas[0]?.[1] ?? 1;
 
   return (
     <div
@@ -101,7 +96,7 @@ export default function ModalRespostasProfessor({ avaliacaoId, onFechar }: Modal
               </h2>
             </div>
             <p className="text-xs font-semibold text-[#4A6B85]">
-              Visualize os alunos que responderam e os dados agregados para análise de lacunas.
+              Veja como a turma foi, onde ela mais errou e o que cada aluno respondeu.
             </p>
           </div>
 
@@ -115,42 +110,13 @@ export default function ModalRespostasProfessor({ avaliacaoId, onFechar }: Modal
           </button>
         </div>
 
-        {/* Abas */}
-        <div className="flex border-b-2 border-[#0A2E4A]/10 bg-[#F4FAFF] px-6 pt-3">
-          <button
-            type="button"
-            onClick={() => setAbaAtiva('respondentes')}
-            className={`flex cursor-pointer items-center gap-2 border-b-4 px-4 py-2 font-sans text-sm font-extrabold transition ${
-              abaAtiva === 'respondentes'
-                ? 'border-[#1D63ED] text-[#1D63ED]'
-                : 'border-transparent text-[#4A6B85] hover:text-[#0A2E4A]'
-            }`}
-          >
-            <Users className="h-4 w-4" />
-            Alunos que Responderam ({relatorio?.totalRespondentes ?? 0})
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setAbaAtiva('analise')}
-            className={`flex cursor-pointer items-center gap-2 border-b-4 px-4 py-2 font-sans text-sm font-extrabold transition ${
-              abaAtiva === 'analise'
-                ? 'border-[#1D63ED] text-[#1D63ED]'
-                : 'border-transparent text-[#4A6B85] hover:text-[#0A2E4A]'
-            }`}
-          >
-            <FileCode2 className="h-4 w-4" />
-            Dados para Análise Manual (JSON)
-          </button>
-        </div>
-
         {/* Conteúdo */}
         <div className="p-6 font-sans text-[#0A2E4A]">
           {carregando ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">
               <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#0A2E4A] border-t-[#2496ED]" />
               <p className="mt-3 font-sans text-base font-bold text-[#4A6B85]">
-                Carregando dados agregados...
+                Carregando respostas...
               </p>
             </div>
           ) : erro ? (
@@ -165,138 +131,170 @@ export default function ModalRespostasProfessor({ avaliacaoId, onFechar }: Modal
                 Assim que os alunos enviarem suas resoluções, o diagnóstico e respostas aparecerão aqui.
               </p>
             </div>
-          ) : abaAtiva === 'respondentes' ? (
-            <div className="space-y-4">
-              {/* Resumo de lacunas */}
-              {Object.keys(relatorio.lacunasGeraisTurma).length > 0 && (
+          ) : (
+            <div className="space-y-5">
+              {/* Resumo da turma */}
+              <div className="grid gap-3 sm:grid-cols-3">
+                {[
+                  { titulo: 'Responderam', valor: String(relatorio.totalRespondentes), Icone: Users, fundo: '#EBF5FF' },
+                  { titulo: 'Média de acerto', valor: `${mediaAcerto}%`, Icone: Target, fundo: '#E8F8F5' },
+                  { titulo: 'Precisam de apoio', valor: String(precisamApoio), Icone: LifeBuoy, fundo: '#FDEDEC' },
+                ].map(({ titulo, valor, Icone, fundo }) => (
+                  <div
+                    key={titulo}
+                    className="rounded-[22px] border-2 border-[#0A2E4A] p-4 shadow-[0_4px_0_0_#0A2E4A]"
+                    style={{ backgroundColor: fundo }}
+                  >
+                    <p className="flex items-center gap-1.5 text-xs font-extrabold text-[#4A6B85]">
+                      <Icone className="h-4 w-4" />
+                      {titulo}
+                    </p>
+                    <p className="mt-1 text-3xl font-extrabold">{valor}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Onde a turma mais errou */}
+              {lacunas.length > 0 && (
                 <div className="rounded-[22px] border-2 border-[#0A2E4A] bg-[#FFF8E7] p-4 shadow-[0_4px_0_0_#0A2E4A]">
                   <h4 className="flex items-center gap-1.5 font-sans text-sm font-extrabold text-[#9A6200]">
                     <Sparkles className="h-4 w-4" />
-                    Lacunas de Aprendizagem Mapeadas na Turma
+                    Onde a turma mais errou
                   </h4>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {Object.entries(relatorio.lacunasGeraisTurma).map(([lacuna, total]) => (
-                      <span
+                  <ul className="mt-3 space-y-2">
+                    {lacunas.map(([lacuna, total]) => (
+                      <li
                         key={lacuna}
-                        className="inline-flex items-center gap-1 rounded-full border border-[#0A2E4A]/30 bg-white px-3 py-1 text-xs font-extrabold text-[#0A2E4A]"
+                        title={`${lacuna}: ${total} erro(s)`}
+                        className="grid grid-cols-[minmax(0,11rem)_1fr_auto] items-center gap-3 text-xs font-bold"
                       >
-                        {lacuna}: <strong className="text-[#C0392B]">{total} ocorrência(s)</strong>
-                      </span>
+                        <span className="truncate">{lacuna}</span>
+                        <span className="h-3 rounded-full bg-[#0A2E4A]/10">
+                          <span
+                            className="block h-3 rounded-full bg-[#E67E22]"
+                            style={{ width: `${Math.max(4, (total / maiorLacuna) * 100)}%` }}
+                          />
+                        </span>
+                        <span className="tabular-nums text-[#4A6B85]">{total} erro(s)</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               )}
 
-              {/* Lista de alunos */}
+              {/* Alunos */}
               <div className="space-y-3">
-                {relatorio.alunos.map((item: AnaliseAluno) => {
+                {alunos.map((item: AnaliseAluno) => {
                   const expandido = alunoExpandido === item.aluno.id;
+                  const faixa = faixaDesempenho(item.porcentagemAcerto);
 
                   return (
                     <div
                       key={item.aluno.id}
-                      className="rounded-[22px] border-2 border-[#0A2E4A] bg-white p-4 shadow-[0_4px_0_0_#0A2E4A]"
+                      className="rounded-[22px] border-2 border-[#0A2E4A] bg-white shadow-[0_4px_0_0_#0A2E4A]"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <h4 className="font-sans text-lg font-extrabold">
-                              {item.aluno.nome}
-                            </h4>
-                            <span className="rounded-full border border-[#0A2E4A]/30 bg-[#EBF5FF] px-2.5 py-0.5 text-xs font-bold text-[#14507F]">
-                              Matrícula: {item.aluno.matricula}
-                            </span>
-                            <span className="rounded-full border border-[#0A2E4A]/30 bg-[#FFEFC2] px-2.5 py-0.5 text-xs font-bold text-[#0A2E4A]">
-                              Turma: {item.aluno.turmaId || 'Geral'}
-                            </span>
-                          </div>
+                      <button
+                        type="button"
+                        onClick={() => setAlunoExpandido(expandido ? null : item.aluno.id)}
+                        aria-expanded={expandido}
+                        className="flex w-full cursor-pointer flex-wrap items-center gap-4 p-4 text-left"
+                      >
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[#0A2E4A] bg-[#BFE3F7] text-sm font-extrabold">
+                          {iniciais(item.aluno.nome)}
+                        </span>
+
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-base font-extrabold">{item.aluno.nome}</p>
                           <p className="flex items-center gap-1 text-xs font-semibold text-[#4A6B85]">
                             <Clock className="h-3 w-3" />
-                            Enviado em {new Date(item.enviadoEm).toLocaleString('pt-BR')}
+                            Matrícula {item.aluno.matricula} · enviado em{' '}
+                            {new Date(item.enviadoEm).toLocaleString('pt-BR')}
                           </p>
                         </div>
 
-                        <div className="flex items-center gap-3">
-                          <span className="rounded-xl border border-[#0A2E4A] bg-[#4ECDC4]/30 px-3 py-1 text-xs font-extrabold text-[#0A2E4A]">
-                            Acertos: {item.totalAcertos}/{item.totalCampos} ({item.porcentagemAcerto}%)
+                        <div className="w-full sm:w-56">
+                          <div className="mb-1 flex items-center justify-between text-xs font-extrabold">
+                            <span className="inline-flex items-center gap-1" style={{ color: faixa.cor }}>
+                              <faixa.Icone className="h-3.5 w-3.5" />
+                              {faixa.rotulo}
+                            </span>
+                            <span className="tabular-nums">
+                              {item.totalAcertos}/{item.totalCampos} · {item.porcentagemAcerto}%
+                            </span>
+                          </div>
+                          <span className="block h-2.5 rounded-full bg-[#0A2E4A]/10">
+                            <span
+                              className="block h-2.5 rounded-full"
+                              style={{ width: `${item.porcentagemAcerto}%`, backgroundColor: faixa.cor }}
+                            />
                           </span>
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setAlunoExpandido(expandido ? null : item.aluno.id)
-                            }
-                            className="cursor-pointer rounded-xl border-2 border-[#0A2E4A] bg-[#FFC53D] px-3 py-1.5 font-sans text-xs font-extrabold text-[#0A2E4A] shadow-[0_2px_0_0_#0A2E4A] hover:brightness-105 active:translate-y-0.5"
-                          >
-                            {expandido ? 'Ocultar detalhes' : 'Ver respostas'}
-                          </button>
                         </div>
-                      </div>
 
-                      {/* Detalhes do aluno */}
-                      {expandido && (
-                        <div className="mt-4 space-y-3 border-t-2 border-[#0A2E4A]/10 pt-4">
-                          {item.diagnostico.map((q) => (
-                            <div
-                              key={q.questaoIndex}
-                              className="rounded-xl border border-[#0A2E4A]/15 bg-[#F9FBFC] p-3 text-xs"
+                        <ChevronDown
+                          className={`h-5 w-5 shrink-0 transition ${expandido ? 'rotate-180' : ''}`}
+                          aria-hidden
+                        />
+                      </button>
+
+                      {item.lacunasIdentificadas.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 px-4 pb-4">
+                          {item.lacunasIdentificadas.map((l) => (
+                            <span
+                              key={l}
+                              className="rounded-full border border-[#0A2E4A]/20 bg-[#FDEDEC] px-2.5 py-0.5 text-xs font-bold text-[#0A2E4A]"
                             >
-                              <p className="font-extrabold text-[#14507F]">
+                              {l}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Respostas do aluno */}
+                      {expandido && (
+                        <div className="space-y-3 border-t-2 border-[#0A2E4A]/10 p-4">
+                          {item.diagnostico.map((q) => (
+                            <div key={q.questaoIndex} className="rounded-xl border border-[#0A2E4A]/15 bg-[#F9FBFC] p-3 text-xs">
+                              <p className="mb-2 font-extrabold text-[#14507F]">
                                 Questão {q.questaoIndex}: {q.enunciado}
                               </p>
 
-                              <div className="mt-2 space-y-2">
+                              <ul className="space-y-1.5">
                                 {q.campos.map((campo) => (
-                                  <div
+                                  <li
                                     key={campo.campoId}
-                                    className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border p-2.5 ${
+                                    className={`flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border px-2.5 py-2 ${
                                       campo.correto
                                         ? 'border-[#27AE60]/40 bg-[#E8F8F5]'
                                         : 'border-[#E74C3C]/40 bg-[#FDEDEC]'
                                     }`}
                                   >
-                                    <div>
-                                      <span className="font-bold">{campo.label}</span>
-                                      <div className="flex items-center gap-2 text-xs text-[#4A6B85]">
-                                        <span>
-                                          Resposta do aluno:{' '}
-                                          <strong className="text-[#0A2E4A]">
-                                            {campo.respostaAluno !== null
-                                              ? String(campo.respostaAluno)
-                                              : '(Não respondeu)'}
-                                          </strong>
-                                        </span>
-                                        <span>•</span>
-                                        <span>
-                                          Esperado:{' '}
-                                          <strong className="text-[#0A2E4A]">
-                                            {String(campo.respostaEsperada)}
-                                          </strong>
-                                        </span>
-                                      </div>
-                                    </div>
-
-                                    <div className="flex items-center gap-1.5">
-                                      {campo.correto ? (
-                                        <span className="inline-flex items-center gap-1 font-extrabold text-[#27AE60]">
-                                          <CheckCircle2 className="h-4 w-4" /> Correto
-                                        </span>
-                                      ) : (
-                                        <div className="text-right">
-                                          <span className="inline-flex items-center gap-1 font-extrabold text-[#E74C3C]">
-                                            <XCircle className="h-4 w-4" /> Incorreto
-                                          </span>
-                                          {campo.erroProvavelSeIncorreto && (
-                                            <p className="text-xs font-bold text-[#C0392B]">
-                                              Gap: {campo.erroProvavelSeIncorreto}
-                                            </p>
-                                          )}
-                                        </div>
-                                      )}
-                                    </div>
-                                  </div>
+                                    {campo.correto ? (
+                                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1E8449]" aria-label="Correto" />
+                                    ) : (
+                                      <XCircle className="h-4 w-4 shrink-0 text-[#C0392B]" aria-label="Incorreto" />
+                                    )}
+                                    <span className="font-bold">{campo.label}</span>
+                                    <span className="text-[#4A6B85]">
+                                      Respondeu{' '}
+                                      <strong className="text-[#0A2E4A]">
+                                        {campo.respostaAluno !== null && String(campo.respostaAluno).trim() !== ''
+                                          ? String(campo.respostaAluno)
+                                          : '(em branco)'}
+                                      </strong>
+                                    </span>
+                                    {!campo.correto && (
+                                      <span className="text-[#4A6B85]">
+                                        Certo: <strong className="text-[#0A2E4A]">{String(campo.respostaEsperada)}</strong>
+                                      </span>
+                                    )}
+                                    {!campo.correto && campo.erroProvavelSeIncorreto && (
+                                      <span className="ml-auto rounded-full bg-white px-2 py-0.5 font-bold text-[#C0392B]">
+                                        {campo.erroProvavelSeIncorreto}
+                                      </span>
+                                    )}
+                                  </li>
                                 ))}
-                              </div>
+                              </ul>
                             </div>
                           ))}
                         </div>
@@ -305,43 +303,6 @@ export default function ModalRespostasProfessor({ avaliacaoId, onFechar }: Modal
                   );
                 })}
               </div>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-[#0A2E4A] bg-[#EBF5FF] p-4 shadow-[0_3px_0_0_#0A2E4A]">
-                <div>
-                  <h4 className="font-sans text-base font-extrabold text-[#14507F]">
-                    Dados estruturados para análise manual
-                  </h4>
-                  <p className="text-xs font-semibold text-[#4A6B85]">
-                    O JSON inclui os enunciados, campos de validação, mapeamento de erros da IA, dados de cada aluno e diagnóstico individual.
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={copiarJson}
-                    className="flex cursor-pointer items-center gap-1.5 rounded-xl border-2 border-[#0A2E4A] bg-white px-3 py-2 font-sans text-xs font-extrabold text-[#0A2E4A] shadow-[0_2px_0_0_#0A2E4A] hover:bg-[#FFEFC2]"
-                  >
-                    {copiado ? <Check className="h-4 w-4 text-[#27AE60]" /> : <Copy className="h-4 w-4" />}
-                    {copiado ? 'Copiado!' : 'Copiar JSON'}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={baixarJson}
-                    className="flex cursor-pointer items-center gap-1.5 rounded-xl border-2 border-[#0A2E4A] bg-[#2496ED] px-3 py-2 font-sans text-xs font-extrabold text-white shadow-[0_2px_0_0_#16457E] hover:brightness-105"
-                  >
-                    <Download className="h-4 w-4" />
-                    Baixar arquivo (.json)
-                  </button>
-                </div>
-              </div>
-
-              <pre className="whitespace-pre-wrap break-all rounded-2xl border-2 border-[#0A2E4A] bg-[#0A2E4A] p-4 text-xs font-mono text-[#EBF5FF] shadow-[inset_0_2px_4px_rgba(0,0,0,0.5)]">
-                {JSON.stringify(relatorio, null, 2)}
-              </pre>
             </div>
           )}
         </div>
