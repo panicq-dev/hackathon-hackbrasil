@@ -2,314 +2,278 @@
 
 **🌐 Deploy:** [iteach-hackbrasil.vercel.app](https://iteach-hackbrasil.vercel.app)
 
-> Solução desenvolvida para o **HackBrasil 2026**  
-> Stack: Next.js 16 · React 19 · PostgreSQL (Neon) · Groq AI · Tailwind CSS v4
+> Solução desenvolvida para o **HackBrasil 2026**
+> Stack: Next.js 16 · React 19 · PostgreSQL · Groq · Tailwind CSS v4
 
 ---
 
-## O Problema
+## Sumário
+
+1. [O problema e a solução](#o-problema-e-a-solução)
+2. [O que a plataforma faz](#o-que-a-plataforma-faz)
+3. [Como o diagnóstico funciona](#como-o-diagnóstico-funciona)
+4. [Como o código está organizado](#como-o-código-está-organizado)
+5. [Como configurar e rodar](#como-configurar-e-rodar)
+6. [Testes](#testes)
+7. [Deploy](#deploy)
+8. [Acesso de demonstração](#acesso-de-demonstração)
+
+---
+
+## O problema e a solução
 
 Professores aplicam provas, corrigem e sabem **quem errou**. Raramente sabem **por que erraram**.
+"Questão 3 errada" não diz se o aluno não sabe frações, se leu mal o enunciado ou se chutou.
 
-Quando o erro é "questão 3 errada", o professor não consegue agir de forma cirúrgica. Quando ele percebe que metade da turma tem dificuldade com frações, já se passaram semanas — e o aluno já foi para a próxima avaliação carregando a mesma lacuna.
-
-A correção existe. O diagnóstico, não.
-
----
-
-## A Solução
-
-O **iTeach** é uma plataforma onde professores geram avaliações via IA e recebem, automaticamente, um **mapa de lacunas de aprendizagem** da turma — por conceito, por aluno, por questão.
-
-A IA não apenas cria as perguntas. Ela **rotula cada etapa de resolução** com a causa raiz de erro mais provável antes mesmo de o aluno responder. Cada resposta registrada alimenta um diagnóstico coletivo e individual em tempo real.
+O **iTeach** gera avaliações de Matemática com IA e, enquanto o aluno responde, **investiga a causa de cada erro**
+com perguntas curtas. O professor recebe um mapa de lacunas de aprendizagem por turma, por aluno e por questão.
 
 ---
 
-## Análise de Causas Raiz
+## O que a plataforma faz
 
-Esta é a funcionalidade central do iTeach e o que o diferencia de qualquer sistema de avaliação existente.
+### Professor
 
-### O problema que ela resolve
+| Tela | O que dá para fazer |
+|---|---|
+| **Dashboard** (`/dashboard`) | Criar turmas. Cada turma ganha um código de 8 caracteres, que os alunos usam no cadastro. |
+| **Turma** (`/dashboard/turmas/[id]`) | Desempenho por ano e bimestre, alunos por faixa (consolidado ≥ 80%, em desenvolvimento 50–79%, precisa de apoio < 50%) e as dificuldades mais frequentes da turma. |
+| **Aluno** (`/dashboard/turmas/[id]/alunos/[alunoId]`) | Evolução do aluno, questões críticas, causas raiz e **insights gerados pela IA** (resumo, conteúdos para retomar, recomendações de estudo, próxima prática). |
+| **Avaliações** (`/avaliacoes`) | Gerar avaliações com IA e abrir o relatório de respostas de cada uma. |
+| **Banco de Questões** (`/banco-de-questoes`) | Questões compartilhadas entre professores: buscar, votar 👍/👎 e montar uma avaliação só com questões do banco, sem chamar a IA. |
+| **Lixeira** (`/lixeira`) | Turmas, alunos e avaliações vão para a lixeira antes de serem excluídos; dá para restaurar. |
+| **Configurações** (`/configuracoes`) | Escolher o avatar do perfil. |
 
-Um sistema tradicional registra: **"aluno X errou a questão 3"**.
+### Aluno
 
-O iTeach registra: **"aluno X errou o campo `valorX2` da questão 3, cuja causa raiz mapeada é `Fórmula de Bhaskara`"**.
+1. Cadastra-se em `/register` com o **código da turma** e a matrícula.
+2. Vê as avaliações ativas da turma em `/avaliacoes`.
+3. Responde **uma questão por vez**, sem ver o gabarito nem se acertou.
+4. Quando erra, o sistema faz **perguntas diagnósticas curtas** (ex.: "Quanto é 2³?") para descobrir a causa.
+5. Ao terminar, vê o resultado da investigação: quais dificuldades apareceram e de onde vêm.
 
-Quando isso acontece para 15 alunos em 4 avaliações diferentes, o sistema consegue dizer com precisão: **"esta turma tem dificuldade recorrente com Fórmula de Bhaskara — 23 erros registrados em 3 avaliações"**.
+Uma avaliação respondida não pode ser refeita.
 
-### Como funciona tecnicamente
+---
 
-Ao gerar uma avaliação, a IA cria questões com múltiplas etapas de resolução. Para cada etapa (campo de validação), ela atribui um `erroProvavel` — a lacuna de aprendizagem mais provável caso o aluno erre aquele campo:
+## Como o diagnóstico funciona
+
+### 1. A IA gera questões já preparadas para o diagnóstico
+
+Cada questão tem várias etapas (`camposValidacao`). Para cada etapa, a IA informa a causa mais provável de erro
+(`erroProvavel`), os erros típicos (`errosComuns`) e uma árvore de perguntas para testar essa hipótese (`diagnostico`):
 
 ```json
 {
   "enunciado": "Uma loja oferece 15% de desconto num produto de R$ 300,00...",
   "camposValidacao": [
-    { "id": "desconto",   "label": "Valor do desconto (R$)", "respostaCorreta": "45"  },
-    { "id": "precoFinal", "label": "Preço final (R$)",        "respostaCorreta": "255" }
+    { "id": "desconto", "label": "Valor do desconto (R$)", "tipo": "numero", "respostaCorreta": "45" }
   ],
   "mapeamentoDeErros": [
-    { "id": "desconto",   "erroProvavel": "Porcentagem"           },
-    { "id": "precoFinal", "erroProvavel": "Operações com Decimais" }
+    {
+      "id": "desconto",
+      "erroProvavel": "Porcentagem",
+      "errosComuns": [{ "valor": "15", "causa": "Interpretação de Enunciado" }],
+      "diagnostico": {
+        "hipotese": "Porcentagem",
+        "pergunta": "Quanto é 10% de 50?",
+        "respostaCorreta": "5",
+        "confirmacao": { "pergunta": "Quanto é 20% de 30?", "respostaCorreta": "6" },
+        "seErrar": { "hipotese": "Operações Básicas", "pergunta": "Quanto é 50 ÷ 10?", "respostaCorreta": "5" }
+      }
+    }
   ]
 }
 ```
 
-Cada campo de `camposValidacao` tem exatamente um item correspondente em `mapeamentoDeErros` com o mesmo `id`. Quando o aluno erra o campo `desconto`, o sistema registra automaticamente `"Porcentagem"` como causa raiz daquele erro.
+Depois que a IA responde, o servidor **valida e normaliza** tudo (`normalizarQuestoesGeradas`):
+ids únicos, uma causa para cada etapa e nomes de causa padronizados. Por exemplo, "Soma de Fração", "soma frações" e
+"Adição de Frações" viram todos "Soma de Frações", para o diagnóstico não se fragmentar.
 
-### A camada de normalização
+As questões são geradas em lotes de 3, em paralelo, cada uma com um contexto diferente (compras, viagem, esporte...).
+Se o banco de questões já tem questões bem votadas sobre o tema, elas são reaproveitadas e só o que falta vai para a IA.
 
-A IA cria os rótulos livremente. O problema: ela pode gerar `"Soma de Fração"`, `"Adição de Frações"` ou `"soma frações"` para o mesmo conceito. Tratados como itens distintos, o diagnóstico se fragmenta.
+### 2. Durante a prova, o erro vira uma investigação
 
-A solução é uma camada de canonicalização que opera antes do armazenamento:
+O aluno erra uma etapa → o sistema trata o erro como **sintoma** e não como veredito. Várias causas competem para explicá-lo:
 
-1. **Remove acentos** via `NFD` + regex Unicode
-2. **Normaliza plural/singular** em português com regras morfológicas (`-ões → -ão`, `-ais → -al`, `-s final` etc.)
-3. **Filtra preposições e conectores** (`de`, `da`, `do`, `com`, `para`...)
-4. **Mapeia para um rótulo canônico** quando há correspondência
+- **lacuna de conteúdo** (ex.: não sabe porcentagem);
+- **lacuna mais básica** (ex.: a dificuldade com porcentagem vem de divisão) — testada pelos pré-requisitos do catálogo;
+- **interpretação de enunciado** (ex.: respondeu com um número copiado do enunciado);
+- **erro de procedimento** (ex.: acertou as etapas anteriores e errou uma conta depois);
+- **possível chute** (ex.: respondeu rápido demais para o seu próprio ritmo, ou repetiu a mesma resposta).
+
+Cada hipótese tem uma "crença" que sobe quando o aluno erra uma pergunta sobre ela e desce quando acerta.
+Um erro isolado não confirma nada: é preciso uma pergunta de confirmação. Ao final, cada conclusão tem uma **confiança**
+(alta, média ou baixa). No relatório, só confiança alta conta como lacuna; confiança média aparece como **suspeita**.
+
+Toda a investigação roda no servidor (`src/lib/diagnosticoAdaptativo.ts`), **sem chamar a IA**. O navegador só envia o
+histórico de respostas; o servidor refaz o fluxo do zero a cada passo, então o resultado nunca depende do que o cliente diz.
+
+### 3. O professor vê o resultado consolidado
+
+O relatório de cada avaliação cruza as respostas com o diagnóstico salvo e mostra, por aluno e por turma:
+% de acerto, lacunas confirmadas, suspeitas e, campo a campo, a dificuldade observada e sua possível origem.
+
+---
+
+## Como o código está organizado
 
 ```
-"Soma de Fração"      → chave: "soma fracao"    → "Soma de Frações"
-"Equações 2º grau"    → chave: "equacao 2 grau" → "Equação de 2º Grau"
-"Interpretação enunciado" → chave: "interpretacao enunciado" → "Interpretação de Enunciado"
-"Cálculo de Volume"   → chave: "calculo volume" → mantida como nova causa raiz
+app/                  rotas do Next.js: cada página tem page.tsx (servidor) + XView.tsx (tela)
+app/actions/          server actions: checam sessão e permissão, validam a entrada e chamam src/
+src/componentes/      componentes React reaproveitados (DashboardChrome é a moldura das telas logadas)
+src/lib/              regras de negócio puras e testáveis: correção, diagnóstico, relatório, prompts da IA
+src/db/               acesso ao banco: conexão e consultas compartilhadas
+src/types/            tipos comuns (questão, avaliação, perfil)
+drizzle/              esquema do banco (schema.ts) e migrações SQL
+scripts/              script que aplica as migrações
 ```
 
-Causas raiz inéditas (que a IA cria para conteúdos específicos do professor) são preservadas. O sistema não impõe um catálogo fixo — ele apenas evita fragmentação por variação de escrita.
+Arquivos centrais, para quem está começando:
 
-### O que o professor vê
-
-Ao abrir uma avaliação:
-
-**Lacunas da turma** — ranking dinâmico de causas raiz, ordenado por ocorrências totais:
-```
-Fórmula de Bhaskara      ████████████  12 ocorrências
-Soma de Frações          ████████      8 ocorrências
-Interpretação de Enunciado ██████      6 ocorrências
-```
-
-**Por aluno** — cada respondente expande para mostrar:
-- % de acerto geral
-- Lista de `lacunasIdentificadas` (apenas os campos que errou)
-- Diagnóstico questão a questão, campo a campo
-
-**Faixas de desempenho automáticas:**
-| Faixa | Critério |
+| Arquivo | Responsabilidade |
 |---|---|
-| `consolidado` | ≥ 80% de acerto |
-| `em desenvolvimento` | 50–79% |
-| `precisa de apoio` | < 50% |
+| `app/actions/gerarAvaliacao.ts` | Gera uma avaliação (banco de questões + IA) e grava no banco |
+| `src/lib/promptQuestoes.ts` | O texto enviado à IA e a validação do que ela devolve |
+| `src/lib/sessaoAdaptativa.ts` | O fluxo "uma questão por vez" do aluno |
+| `src/lib/diagnosticoAdaptativo.ts` | A investigação das causas de cada erro |
+| `src/lib/relatorioAvaliacao.ts` | A correção e o relatório consolidado que o professor vê |
+| `src/lib/causasRaiz.ts` | O catálogo de dificuldades e a padronização dos nomes |
+| `src/lib/session.ts` | Login: cookie assinado com HMAC-SHA256, validade de 7 dias |
 
-**Exportação JSON** — estrutura completa `RelatorioConsolidado` com todos os dados para análise externa ou integração com outros sistemas.
-
-### O que o aluno recebe
-
-Após enviar as respostas, o aluno vê imediatamente quais campos acertou ou errou e qual a causa raiz de cada erro.
-
-Além disso, um modelo Groq analisa o padrão de erros individuais e gera **insights pedagógicos personalizados** — sem comparar com colegas, sem rótulos de desempenho:
-
-- **Resumo** das dificuldades identificadas (≤ 25 palavras)
-- **Conteúdos para retomar** (máx. 3 itens, baseados nos erros reais)
-- **Recomendações de estudo** concretas: recuperação ativa, prática espaçada, autoexplicação, exemplos resolvidos com retirada gradual de apoio
-- **Próxima prática sugerida** (≤ 30 palavras)
-
-O prompt do Groq é construído com as evidências individuais do aluno (erros, campos em branco, formato das questões) e instrui o modelo a não inventar dificuldades, não usar linguagem avaliativa e falar diretamente com o estudante em linguagem acolhedora.
+**Regra de segurança importante:** tudo que é exportado de um arquivo `"use server"` vira um endpoint que qualquer pessoa
+pode chamar. Por isso toda action checa a sessão logo no início, e funções que não checam (como
+`buscarQuestoesParaReaproveitar`, que devolve gabaritos) ficam em `src/db`, fora de `app/actions`.
 
 ---
 
-## Fluxo Completo
+## Como configurar e rodar
 
-### Perfil Professor
+### Pré-requisitos
 
-```
-1. Cadastro/Login  →  painel de turmas
+- **Node.js 20** ou mais novo
+- **PostgreSQL** — recomendado: [Neon](https://neon.tech) (o plano gratuito basta)
+- **Chave da API do Groq** — crie em [console.groq.com](https://console.groq.com)
 
-2. Cria turma
-   • turma recebe código único (ex: "ab3f7c2e")
-   • professor repassa o código para os alunos
+### 1. Instalar as dependências
 
-3. Abre o Gerador de Avaliação
-   • informa tema principal e orientações detalhadas
-   • define quantidade de questões
-   • sistema verifica banco comunitário:
-     → se há questões compatíveis, as reaprovita (zero tokens)
-     → questões faltantes são geradas pelo Groq
-   • Groq gera questões estilo vestibular (ENEM, FUVEST, ETEC)
-     com enunciados contextualizados, mínimo 3 etapas por questão,
-     mapeamento de erros em cada campo
-   • sistema normaliza e valida os rótulos de causas raiz
-
-4. Avaliação publicada para a turma
-
-5. Acompanha em tempo real:
-   • quantos alunos responderam
-   • lacunas de aprendizagem agregadas da turma
-   • diagnóstico individual por aluno
-   • histórico de evolução (% médio por avaliação)
-   • pode exportar JSON completo
-
-6. Gerencia o banco de questões da comunidade
-   • publica questões geradas para outros professores usarem
-   • avalia questões com 👍 / 👎
-   • busca por tema
-   • cria avaliações diretamente do banco (sem acionar a IA)
-
-7. Lixeira com restauração
-   • turmas, avaliações e alunos vão para lixeira antes de excluir
-   • pode restaurar ou excluir permanentemente
+```bash
+npm install
 ```
 
-### Perfil Aluno
+### 2. Criar o arquivo `.env`
 
-```
-1. Cadastro com código da turma + matrícula
+Crie um arquivo `.env` na raiz do projeto (ele já está no `.gitignore` e não vai para o repositório):
 
-2. Vê avaliações ativas da sua turma
-
-3. Responde questão a questão
-   • campos texto, número ou alternativa
-   • sem gabarito visível durante a resolução
-
-4. Envia respostas
-   → recebe feedback imediato campo a campo
-   → vê quais causas raiz estão nos seus erros
-   → recebe insights personalizados gerados pela IA
+```env
+DATABASE_URL=postgresql://usuario:senha@host/banco?sslmode=require
+GROQ_API_KEY=gsk_...
+SESSION_SECRET=uma-string-aleatoria-longa
 ```
 
----
-
-## Arquitetura Técnica
-
-### Estrutura de dados central
-
-```
-avaliacoes
-├── id (UUID)
-├── professor_id → professores
-├── turma_id → turmas
-├── conteudo (JSONB)          ← questoes[] com camposValidacao + mapeamentoDeErros
-├── ativo (boolean)
-└── lixeira_id (UUID, nullable)
-
-respostas_avaliacoes
-├── avaliacao_id → avaliacoes
-├── aluno_id → alunos
-└── respostas (JSONB)         ← { [campoId]: valorRespondido }
-```
-
-O diagnóstico é **calculado em tempo de execução** (não armazenado): ao abrir o modal de respostas, o servidor cruza `conteudo` da avaliação com `respostas` de cada aluno e computa lacunas, faixas e rankings na hora.
-
-### Pipeline de geração de questão
-
-```
-Professor informa tema
-        ↓
-Verifica banco comunitário (SQL fulltext)
-        ↓
-Calcula qtd faltante
-        ↓
-Monta prompt para Groq (openai/gpt-oss-120b)
-  · estilo vestibular, múltiplas etapas, mapeamento de erros
-  · lista canônica de causas raiz no prompt (orientação, não restrição)
-  · response_format: json_object, temperature: 0.2
-        ↓
-Groq retorna JSON
-        ↓
-normalizarQuestoesGeradas()
-  · corrige IDs ausentes
-  · canonicaliza causas raiz
-  · garante 1-para-1 entre camposValidacao e mapeamentoDeErros
-        ↓
-Persiste em avaliacoes.conteudo (JSONB)
-```
-
-### Autenticação
-
-Sessão própria sem dependência de biblioteca externa: token `base64url(payload).HMAC-SHA256(payload)`, armazenado em cookie HttpOnly, validade de 7 dias. Senhas com bcrypt custo 10.
-
-### Pipeline de análise de causas raiz
-
-```
-Para cada resposta do aluno:
-  Para cada campo da questão:
-    verificarAcerto(respostaCorreta, respostaDada)
-      · comparação normalizada (lowercase, vírgula→ponto)
-      · suporte a frações ("1/2" == "0.5", tolerância 0.0001)
-    
-    Se errou:
-      obterCausaRaiz(questao, campoId)
-        → questao.mapeamentoDeErros.find(id == campoId).erroProvavel
-        → canonicalizarCausaRaiz(erroProvavel)
-      
-      errosPorCausa.set(causaRaiz, count + 1)
-
-agruparCausasRaiz(errosPorCausa)
-  · filtra causas com < 2 ocorrências (MINIMO_ERROS_CAUSA_RAIZ)
-  · ordena por totalErros DESC
-  · calcula percentualSobreErros
-```
-
----
-
-## Stack Completa
-
-| Camada | Tecnologia | Detalhe |
+| Variável | Obrigatória | Para que serve |
 |---|---|---|
-| Framework | Next.js 16 | App Router, Server Actions, RSC |
-| UI | React 19 + Tailwind CSS v4 | Design system Playful Neo-Brutalism |
-| Banco | PostgreSQL (Neon serverless) | Drizzle ORM, migrações versionadas |
-| IA | Groq SDK | `openai/gpt-oss-120b`, `response_format: json_object` |
-| Auth | bcryptjs + cookie HMAC | Sessão própria, sem NextAuth |
-| Deploy | Vercel | Edge-ready, Neon serverless driver |
-| Testes | Vitest + Stryker | Mutation testing na camada de lógica |
+| `DATABASE_URL` | Sim | Conexão com o PostgreSQL. No Neon, copie a *connection string* do painel. |
+| `GROQ_API_KEY` | Sim, para gerar avaliações e insights | Chamadas à IA. Sem ela, o resto do sistema funciona, mas não gera questões nem insights. |
+| `SESSION_SECRET` | **Sim em produção** | Chave que assina o cookie de login. Em desenvolvimento, se faltar, usa uma chave padrão; **em produção, sem ela ninguém consegue entrar**. |
+
+Para gerar um `SESSION_SECRET` seguro:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+```
+
+Use uma chave diferente em cada ambiente (local, produção). Trocar a chave desloga todo mundo.
+
+### 3. Preparar o banco de dados
+
+```bash
+npm run db:migrate
+```
+
+Esse comando aplica as migrações de `drizzle/0001` a `drizzle/0004` (lixeira, avatares de perfil) dentro de uma transação.
+As migrações são idempotentes: pode rodar de novo sem problema.
+
+A tabela `respostas_avaliacoes` é criada sozinha na primeira vez que alguém abre as avaliações.
+
+> **Atenção, banco novo:** as migrações acima **alteram** tabelas que já existem (`professores`, `alunos`, `turmas`,
+> `avaliacoes`, `questoes`...). O SQL que cria essas tabelas base não está versionado no repositório; o esquema delas
+> está descrito em `drizzle/schema.ts`. O caminho mais simples é usar uma cópia do banco do time (no Neon, crie um
+> *branch* do banco existente). Note que a tabela `turmas` usa a função `gerar_codigo_turma()` para criar os códigos,
+> que também precisa existir no banco.
+
+### 4. Rodar
+
+```bash
+npm run dev
+```
+
+Abra [http://localhost:3000](http://localhost:3000).
+
+### 5. Criar os primeiros usuários
+
+1. Acesse `/register`, escolha **Professor** e cadastre-se.
+2. No dashboard, crie uma turma e copie o código dela.
+3. Volte a `/register`, escolha **Aluno** e cadastre-se com esse código e uma matrícula.
+
+### Comandos disponíveis
+
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento em `localhost:3000` |
+| `npm run build` | Build de produção |
+| `npm start` | Sobe o build de produção |
+| `npm run lint` | ESLint |
+| `npm test` | Testes (Vitest) |
+| `npm run test:coverage` | Testes com cobertura → `coverage/` |
+| `npm run test:mutation` | Testes de mutação (Stryker) → `reports/mutation/` |
+| `npm run db:migrate` | Aplica as migrações SQL |
 
 ---
 
 ## Testes
 
-A lógica de negócio — causas raiz, desempenho, estatísticas, filtros — é coberta por testes unitários com Vitest e validada contra mutation testing com Stryker.
+As regras de negócio (`src/lib`) e as server actions têm testes unitários com Vitest. O banco e a API do Groq são
+substituídos por *mocks*, então os testes não precisam de `.env` nem de internet.
 
 ```bash
-npm test                  # Suíte completa Vitest
-npm run test:coverage     # Cobertura V8 → coverage/
-npm run test:mutation     # Stryker → reports/mutation/
+npm test
 ```
 
-Limiares Stryker: **85%** (alerta alto) · **70%** (alerta baixo) · **60%** (falha de build).  
-Escopo: `app/src/lib/**/*.ts` — a camada onde vivem `causasRaiz`, `desempenho`, `estatisticasAluno`, `insightsPedagogicos` e os filtros.
+A camada `src/lib` também passa por **testes de mutação** com Stryker: ele altera o código de propósito e confere se
+algum teste percebe. Limiares: 85% (bom), 70% (alerta), abaixo de 60% o comando falha.
 
 ---
 
-## Executar Localmente
+## Deploy
 
-### Pré-requisitos
-- Node.js 20+
-- PostgreSQL (recomendado: [Neon](https://neon.tech) — plano free suficiente)
-- Chave de API Groq ([console.groq.com](https://console.groq.com))
+O projeto roda na **Vercel**. Para publicar:
 
-### Configuração
+1. Importe o repositório na Vercel.
+2. Em **Settings → Environment Variables**, cadastre `DATABASE_URL`, `GROQ_API_KEY` e `SESSION_SECRET`
+   (gere um `SESSION_SECRET` novo, diferente do usado localmente).
+3. Faça o deploy. Variáveis novas só valem a partir do próximo deploy.
 
-```env
-# .env
-DATABASE_URL=postgresql://usuario:senha@host/banco
-GROQ_API_KEY=gsk_...
-SESSION_SECRET=string-aleatoria-longa
-```
-
-```bash
-npm install
-npm run db:migrate   # aplica as migrações incrementais
-npm run dev          # http://localhost:3000
-```
-
-### Criar primeiro professor
-
-Acesse `/register`, selecione perfil **Professor** e cadastre-se.  
-Para criar alunos: crie uma turma no dashboard, copie o código e cadastre via `/register` com perfil **Aluno**.
+Se alterar o banco, rode `npm run db:migrate` apontando o `.env` para o banco de produção.
 
 ---
 
-## Acesso de Demonstração
+## Stack
+
+| Camada | Tecnologia | Detalhe |
+|---|---|---|
+| Framework | Next.js 16 | App Router, Server Actions, React Server Components |
+| UI | React 19 + Tailwind CSS v4 | Ícones com lucide-react |
+| Banco | PostgreSQL | Driver `pg`; esquema documentado com Drizzle (`drizzle/schema.ts`) |
+| IA | Groq SDK | `openai/gpt-oss-120b`, respostas em JSON validadas e com nova tentativa automática |
+| Login | bcryptjs + cookie HMAC | Sessão própria, sem bibliotecas de autenticação |
+| Testes | Vitest + Stryker | Unitários e de mutação |
+| Deploy | Vercel | |
+
+---
+
+## Acesso de demonstração
 
 **URL:** [iteach-hackbrasil.vercel.app](https://iteach-hackbrasil.vercel.app)
 
