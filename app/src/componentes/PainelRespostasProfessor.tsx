@@ -117,6 +117,19 @@ function PopupAluno({ item, onFechar }: { item: AnaliseAluno; onFechar: () => vo
           </div>
         )}
 
+        {(item.suspeitas ?? []).length > 0 && (
+          <div>
+            <p className="mb-1.5 font-extrabold text-[#4A6B85]">Suspeitas (ainda sem evidência forte)</p>
+            <div className="flex flex-wrap gap-1.5">
+              {item.suspeitas.map((l) => (
+                <span key={l} className="rounded-full border border-dashed border-[#0A2E4A]/40 bg-white px-2.5 py-0.5 font-bold text-[#4A6B85]">
+                  {l}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
         {item.diagnostico.map((q) => (
           <div key={q.questaoIndex} className="rounded-xl border border-[#0A2E4A]/15 bg-[#F9FBFC] p-3">
             <p className="mb-2 font-extrabold text-[#14507F]">
@@ -201,6 +214,7 @@ export default function PainelRespostasProfessor({ avaliacaoId, onFechar }: Pain
   const precisamApoio = alunos.filter((a) => a.porcentagemAcerto < 50).length;
   const lacunas = Object.entries(relatorio?.lacunasGeraisTurma ?? {}).sort((a, b) => b[1] - a[1]);
   const maiorLacuna = lacunas[0]?.[1] ?? 1;
+  const suspeitas = Object.entries(relatorio?.suspeitasGeraisTurma ?? {}).sort((a, b) => b[1] - a[1]);
 
   return (
     <div className="rounded-[40px_34px_42px_36px] border-[3px] border-[#0A2E4A] bg-white p-6 font-sans text-[#0A2E4A] shadow-[0_8px_0_0_#0A2E4A] sm:p-8">
@@ -265,7 +279,7 @@ export default function PainelRespostasProfessor({ avaliacaoId, onFechar }: Pain
             <div className="rounded-[22px] border-2 border-[#0A2E4A] bg-[#FFF8E7] p-4 shadow-[0_4px_0_0_#0A2E4A]">
               <h4 className="flex items-center gap-1.5 text-sm font-extrabold text-[#9A6200]">
                 <Sparkles className="h-4 w-4" />
-                Onde a turma mais errou
+                Dificuldades confirmadas na turma
               </h4>
               <ul className="mt-3 space-y-2">
                 {lacunas.map(([lacuna, total]) => (
@@ -285,6 +299,23 @@ export default function PainelRespostasProfessor({ avaliacaoId, onFechar }: Pain
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {/* Suspeitas: indícios de confiança média, separados das dificuldades confirmadas */}
+          {suspeitas.length > 0 && (
+            <div className="rounded-[22px] border-2 border-dashed border-[#0A2E4A]/40 bg-[#F4FAFF] p-4">
+              <h4 className="text-sm font-extrabold text-[#14507F]">Suspeitas (ainda sem evidência forte)</h4>
+              <p className="text-xs font-semibold text-[#4A6B85]">
+                Indícios que o diagnóstico não conseguiu confirmar. Vale observar, mas não são dificuldades confirmadas.
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {suspeitas.map(([s, total]) => (
+                  <span key={s} className="rounded-full border border-dashed border-[#0A2E4A]/40 bg-white px-2.5 py-0.5 text-xs font-bold">
+                    {s} · {total} aluno(s)
+                  </span>
+                ))}
+              </div>
             </div>
           )}
 
