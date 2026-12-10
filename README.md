@@ -183,7 +183,7 @@ GROQ_API_KEY=gsk_...
 npm run db:migrate
 ```
 
-Esse comando aplica as migrações de `drizzle/0001` a `drizzle/0004` (lixeira, avatares de perfil) dentro de uma transação.
+Esse comando aplica as migrações de `drizzle/0001` a `drizzle/0005` (lixeira, avatares de perfil e matrícula única por turma) dentro de uma transação.
 As migrações são idempotentes: pode rodar de novo sem problema.
 
 A tabela `respostas_avaliacoes` é criada sozinha na primeira vez que alguém abre as avaliações.
@@ -208,6 +208,17 @@ Abra [http://localhost:3000](http://localhost:3000).
 2. No dashboard, crie uma turma e copie o código dela.
 3. Volte a `/register`, escolha **Aluno** e cadastre-se com esse código e uma matrícula.
 
+### Contas fictícias para teste
+
+Na tela de login em desenvolvimento, há três contas demonstrativas para o perfil selecionado. Clique em uma para preencher e-mail e senha. Para que elas consigam entrar, prepare um banco de teste separado: configure `DATABASE_URL` e `DEMO_DATABASE_URL` apontando para esse mesmo banco (nunca para produção), rode as migrações e execute:
+
+```powershell
+$env:ALLOW_DEMO_USERS = "true"
+npm run db:seed:demo
+```
+
+O script cria/atualiza três professores, uma turma de demonstração e três alunos. Por segurança, ele recusa execução em produção, exige confirmação explícita e usa `DEMO_DATABASE_URL`; para um banco remoto de teste, também é necessário definir `ALLOW_REMOTE_DEMO_DATABASE=true`. As credenciais de teste só aparecem na interface fora do ambiente de produção.
+
 ### Comandos disponíveis
 
 | Comando | O que faz |
@@ -220,6 +231,7 @@ Abra [http://localhost:3000](http://localhost:3000).
 | `npm run test:coverage` | Testes com cobertura → `coverage/` |
 | `npm run test:mutation` | Testes de mutação (Stryker) → `reports/mutation/` |
 | `npm run db:migrate` | Aplica as migrações SQL |
+| `npm run db:seed:demo` | Cria/atualiza as contas fictícias em banco separado de teste |
 
 ---
 

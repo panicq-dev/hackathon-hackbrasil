@@ -26,6 +26,7 @@ if (!process.env.DATABASE_URL) {
         '0002_corrigir_alunos_de_turmas_arquivadas.sql',
         '0003_avatares_perfil.sql',
         '0004_expandir_catalogo_avatares.sql',
+        '0005_matricula_unica_por_turma.sql',
       ]) {
         const sql = fs.readFileSync(path.join(scriptDir, '..', 'drizzle', migration), 'utf8');
         await client.query(sql);
@@ -44,7 +45,7 @@ if (!process.env.DATABASE_URL) {
   }
 
   aplicarMigracao().catch((error) => {
-    console.error('Falha ao aplicar a migração da lixeira:', error.message);
+    console.error('Falha ao aplicar as migrações do banco:', error.message);
     process.exitCode = 1;
   });
 }

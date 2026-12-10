@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { CheckCircle2, AlertCircle, Share2, Check, Globe } from 'lucide-react';
-import { Avaliacoes, EstruturaQuestao, QuestaoSemGabarito } from '@/src/types';
+import { CheckCircle2, AlertCircle, Share2, Check, Globe, ChevronDown } from 'lucide-react';
+import { Avaliacoes, EstruturaQuestao, MapeamentoErro, NoDiagnostico, QuestaoSemGabarito } from '@/src/types';
 import { publicarQuestaoComunidade } from '@/app/actions/questoes';
 import InvestigacaoDiagnostica from './InvestigacaoDiagnostica';
 import FluxoAvaliacaoAluno from './FluxoAvaliacaoAluno';
@@ -11,6 +11,70 @@ const LIMITE_CARACTERES_RESPOSTA = 100;
 
 const comGabarito = (q: EstruturaQuestao | QuestaoSemGabarito): q is EstruturaQuestao =>
   'mapeamentoDeErros' in q;
+
+function QuestaoDiagnostica({ no }: { no: NoDiagnostico }) {
+  const [expandida, setExpandida] = useState(false);
+  const temDetalhes = Boolean(no.confirmacao || no.seErrar || no.seAcertar);
+
+  return (
+    <div className="rounded-lg border border-[#0A2E4A]/15 bg-white text-xs">
+      <button
+        type="button"
+        aria-expanded={expandida}
+        onClick={() => setExpandida((atual) => !atual)}
+        className="flex w-full items-center justify-between gap-3 rounded-lg p-3 text-left outline-none transition hover:bg-[#F4FAFF] focus-visible:ring-4 focus-visible:ring-[#1D63ED]/30"
+      >
+        <span>
+          <span className="block font-extrabold text-[#14507F]">{no.hipotese}</span>
+          <span className="mt-1 block"><strong>Pergunta:</strong> {no.pergunta}</span>
+          <span className="mt-1 block text-[11px] font-bold text-[#4A6B85]">
+            {expandida
+              ? 'Clique para recolher'
+              : temDetalhes
+                ? 'Clique para ver questão(ões) de aprofundamento'
+                : 'Clique para ver a resposta esperada'}
+          </span>
+        </span>
+        <ChevronDown
+          aria-hidden="true"
+          className={`h-4 w-4 shrink-0 transition-transform ${expandida ? 'rotate-180' : ''}`}
+        />
+      </button>
+
+      {expandida && (
+        <div className="space-y-2 border-t border-[#0A2E4A]/10 p-3">
+          <p><strong>Resposta esperada:</strong> {String(no.respostaCorreta)}</p>
+          {no.confirmacao && (
+            <details className="rounded-lg border border-[#0A2E4A]/10 bg-[#F4FAFF] p-2">
+              <summary className="cursor-pointer font-bold">
+                Questão de confirmação: {no.confirmacao.pergunta}
+              </summary>
+              <p className="mt-2 text-[#4A6B85]">
+                <strong>Resposta esperada:</strong> {String(no.confirmacao.respostaCorreta)}
+              </p>
+            </details>
+          )}
+          {(no.seErrar || no.seAcertar) && (
+            <div className="space-y-2 border-l-2 border-[#2496ED]/40 pl-3">
+              {no.seErrar && (
+                <div>
+                  <p className="mb-1 font-extrabold text-[#8A1F1F]">Se errar:</p>
+                  <QuestaoDiagnostica no={no.seErrar} />
+                </div>
+              )}
+              {no.seAcertar && (
+                <div>
+                  <p className="mb-1 font-extrabold text-[#0F5132]">Se acertar:</p>
+                  <QuestaoDiagnostica no={no.seAcertar} />
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export type AvaliacaoCompleta = Omit<Avaliacoes, 'questoes'> & {
   /** Para o aluno chegam sem gabarito. */
@@ -180,9 +244,9 @@ export default function Avaliacao({
 
       {(isProfessor || enviada) && avaliacao.questoes.map((item, index: number) => {
         const questao = comGabarito(item) ? item : null;
-        const errosMap = new Map<string, string>();
+        const errosMap = new Map<string, MapeamentoErro>();
         questao?.mapeamentoDeErros?.forEach((m) => {
-          errosMap.set(m.id, m.erroProvavel);
+          errosMap.set(m.id, m);
         });
 
         const jaPublicada = publicadas[index] || questao?.publicadaNaComunidade || Boolean(questao?.bancoId);
@@ -237,7 +301,7 @@ export default function Avaliacao({
 
                         {erroMapeado && (
                           <span className="rounded-md border border-[#0A2E4A]/30 bg-[#FFF3E0] px-2 py-1 text-[#E65100]">
-                            <strong>Gap de aprendizagem mapeado:</strong> {erroMapeado}
+                            <strong>Gap de aprendizagem mapeado:</strong> {erroMapeado.erroProvavel}
                           </span>
                         )}
                       </div>
@@ -257,6 +321,54 @@ export default function Avaliacao({
                           jaRespondida ? 'cursor-not-allowed opacity-70 bg-[#F4FAFF]' : '',
                         ].join(' ')}
                       />
+                    )}
+
+                    {isProfessor && erroMapeado && (
+                      <div className="mt-3 space-y-3 rounded-xl border border-[#0A2E4A]/15 bg-[#FFFDF7] p-3">
+                        {Boolean(erroMapeado.errosComuns?.length) && (
+                          <div>
+                            <p className="mb-2 text-xs font-extrabold text-[#0A2E4A]">
+                              Alternativas incorretas e erros que identificam
+                            </p>
+                            <ul className="space-y-1.5">
+                              {erroMapeado.errosComuns?.map((erroComum, erroIndex) => (
+                                <li
+                                  key={`${campo.id}-erro-${erroIndex}`}
+                                  className="rounded-lg border border-[#0A2E4A]/10 bg-white px-3 py-2 text-xs"
+                                >
+                                  <strong>{String(erroComum.valor)}</strong>
+                                  <span className="text-[#4A6B85]"> — {erroComum.causa}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                        {erroMapeado.diagnostico && (
+                          <div>
+                            <p className="mb-2 text-xs font-extrabold text-[#0A2E4A]">
+                              Questões diagnósticas geradas
+                            </p>
+                            <QuestaoDiagnostica no={erroMapeado.diagnostico} />
+                          </div>
+                        )}
+
+                        {Boolean(erroMapeado.perguntasPrerequisito?.length) && (
+                          <div>
+                            <p className="mb-2 text-xs font-extrabold text-[#0A2E4A]">
+                              Questões de pré-requisito geradas
+                            </p>
+                            <div className="space-y-2">
+                              {erroMapeado.perguntasPrerequisito?.map((no, noIndex) => (
+                                <QuestaoDiagnostica
+                                  key={`${campo.id}-prerequisito-${noIndex}`}
+                                  no={no}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     )}
                   </div>
                 );

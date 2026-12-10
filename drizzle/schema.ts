@@ -71,7 +71,7 @@ export const alunos = pgTable("alunos", {
 			foreignColumns: [avataresPerfil.id],
 			name: "alunos_avatar_id_fkey"
 		}),
-	unique("alunos_matricula_key").on(table.matricula),
+	unique("alunos_turma_matricula_key").on(table.turmaId, table.matricula),
 ]);
 
 export const materiasTag = pgTable("materias_tag", {

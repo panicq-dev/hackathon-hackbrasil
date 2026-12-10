@@ -61,7 +61,7 @@ function identificarErroBanco(e: unknown): Resultado {
     }
 
     if (constraint.includes("matricula")) {
-      return erro("Esta matrícula já está cadastrada.");
+      return erro("Esta matrícula já está cadastrada nesta turma.");
     }
 
     return erro("Já existe um registro com esses dados.");
