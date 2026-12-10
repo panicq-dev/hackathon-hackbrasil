@@ -298,12 +298,12 @@ describe("diagnóstico adaptativo", () => {
   describe("pré-requisitos: dificuldade observada × origem", () => {
     // a árvore de juros não tem pergunta de potência; a de outra questão da prova tem
     const potencia: EstruturaQuestao = {
-      enunciado: "Calcule 4²",
+      enunciado: "Calcule 10% de 160",
       camposValidacao: [{ id: "pot", label: "Resultado", tipo: "numero", respostaCorreta: "16" }],
       mapeamentoDeErros: [{
         id: "pot",
-        erroProvavel: "Potenciação",
-        diagnostico: { hipotese: "Potenciação", pergunta: "Quanto é 5²?", respostaCorreta: "25" },
+        erroProvavel: "Porcentagem",
+        diagnostico: { hipotese: "Porcentagem", pergunta: "Quanto é 10% de 250?", respostaCorreta: "25" },
       }],
     };
     const juros: EstruturaQuestao = {
@@ -320,15 +320,15 @@ describe("diagnóstico adaptativo", () => {
       let estado = adicionarQuestao(estadoVazio(), potencia, { pot: "16" }, 30_000); // acertou: banco ganha a pergunta
       estado = adicionarQuestao(estado, juros, { montante: "120" }, 60_000);
       estado = responderDiagnostico(estado, "12", 5000); // errou juros compostos
-      expect(perguntaAtual(estado)).toBeNull(); // acertou potência na prova: a origem perdeu força
+      expect(perguntaAtual(estado)).toBeNull(); // acertou porcentagem na prova: a origem perdeu força
       expect(estado.concluidas[0].causaRaiz).toBe("Juros Compostos");
 
       let semEvidencia = adicionarQuestao(estadoVazio(), { ...potencia, camposValidacao: [] }, {}, 30_000);
       semEvidencia = adicionarQuestao(semEvidencia, juros, { montante: "120" }, 60_000);
       semEvidencia = responderDiagnostico(semEvidencia, "12", 5000);
-      expect(perguntaAtual(semEvidencia)).toBe("Quanto é 5²?"); // investiga o pré-requisito
+      expect(perguntaAtual(semEvidencia)).toBe("Quanto é 10% de 250?"); // investiga o pré-requisito
       semEvidencia = responderDiagnostico(semEvidencia, "10", 5000);
-      expect(semEvidencia.concluidas[0]).toMatchObject({ causaRaiz: "Potenciação", observada: "Juros Compostos" });
+      expect(semEvidencia.concluidas[0]).toMatchObject({ causaRaiz: "Porcentagem", observada: "Juros Compostos" });
     });
 
     it("não refaz uma pergunta já usada na prova", () => {
@@ -337,7 +337,7 @@ describe("diagnóstico adaptativo", () => {
       estado = adicionarQuestao(estado, juros, { montante: "120" }, 60_000);
       estado = responderDiagnostico(estado, "12", 5000);
       expect(perguntaAtual(estado)).toBeNull();
-      expect(estado.memoria?.usadas.filter((q) => q === "Quanto é 5²?")).toHaveLength(1);
+      expect(estado.memoria?.usadas.filter((q) => q === "Quanto é 10% de 250?")).toHaveLength(1);
     });
   });
 

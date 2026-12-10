@@ -1,3 +1,5 @@
+import baseCurricular from "./causasRaizBase.json";
+
 export const MINIMO_ERROS_CAUSA_RAIZ = 2;
 
 /**
@@ -171,40 +173,10 @@ export function agruparCausasRaiz(
 }
 
 /**
- * Pré-requisitos por código: a lacuna mais fundamental que pode estar por trás de cada dificuldade.
- * Escrito à mão e revisável; o teste garante que os códigos existem e que não há ciclos.
+ * Pré-requisitos por código, derivados do grafo de habilidades BNCC/Saeb da base curricular.
+ * Não edite o JSON à mão: rode "DADOS - iTeach/base_matematica/scripts/gerar_causas_raiz.py".
  */
-export const PREREQUISITOS: Readonly<Record<string, readonly string[]>> = {
-  REGRA_SINAIS: ["OPER_BASICAS"],
-  FRAC_SOMA: ["OPER_BASICAS"],
-  FRAC_MULT: ["OPER_BASICAS"],
-  FRAC_DIV: ["FRAC_MULT"],
-  DECIMAIS: ["OPER_BASICAS"],
-  RAZAO_PROP: ["OPER_BASICAS"],
-  REGRA_TRES: ["RAZAO_PROP"],
-  PORCENTAGEM: ["DECIMAIS", "RAZAO_PROP"],
-  JUROS_SIMPLES: ["PORCENTAGEM"],
-  JUROS_COMPOSTOS: ["PORCENTAGEM", "POTENCIACAO"],
-  EQ_1GRAU: ["OPER_BASICAS", "REGRA_SINAIS"],
-  EQ_2GRAU: ["BHASKARA", "FATORACAO"],
-  BHASKARA: ["DISCRIMINANTE", "RADICIACAO"],
-  DISCRIMINANTE: ["POTENCIACAO", "REGRA_SINAIS"],
-  SISTEMAS: ["EQ_1GRAU"],
-  FUNC_AFIM: ["EQ_1GRAU"],
-  FUNC_QUAD: ["EQ_2GRAU"],
-  POTENCIACAO: ["OPER_BASICAS"],
-  RADICIACAO: ["POTENCIACAO"],
-  FATORACAO: ["POTENCIACAO"],
-  PITAGORAS: ["POTENCIACAO", "RADICIACAO"],
-  SEMELHANCA: ["RAZAO_PROP"],
-  AREA: ["OPER_BASICAS"],
-  PERIMETRO: ["OPER_BASICAS"],
-  VOLUME: ["AREA"],
-  UNIDADES: ["DECIMAIS"],
-  ESTATISTICA: ["DECIMAIS"],
-  PROBABILIDADE: ["RAZAO_PROP"],
-  COMBINATORIA: ["OPER_BASICAS"],
-};
+export const PREREQUISITOS: Readonly<Record<string, readonly string[]>> = baseCurricular.prerequisitos;
 
 const NOME_POR_CODIGO = new Map(CATALOGO_DIFICULDADES.map((d) => [d.codigo, d.nome]));
 

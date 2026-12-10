@@ -21,20 +21,20 @@ const bancoMemoria = (inicial: NoDiagnostico[] = []) => {
 };
 const variacao = (i: number): NoDiagnostico => ({ ...operacoes, pergunta: `Quanto é ${i} × ${i}?`, respostaCorreta: String(i * i) });
 
-// Árvore só com Potenciação: o pré-requisito Operações Básicas não tem pergunta.
+// Árvore só com Operações com Decimais: o pré-requisito Operações Básicas não tem pergunta.
 const prova = (): EstruturaQuestao[] => [
   {
-    enunciado: "Lado de um quadrado de 2³ cm",
+    enunciado: "Lado de um quadrado de perímetro 3,2 cm, em mm",
     camposValidacao: [{ id: "lado", label: "Lado", tipo: "numero", respostaCorreta: "8" }],
     mapeamentoDeErros: [
       {
         id: "lado",
-        erroProvavel: "Potenciação",
+        erroProvavel: "Operações com Decimais",
         diagnostico: {
-          hipotese: "Potenciação",
+          hipotese: "Operações com Decimais",
           pergunta: "Quanto é 2³?",
           respostaCorreta: "8",
-          confirmacao: { pergunta: "Quanto é 3²?", respostaCorreta: "9" },
+          confirmacao: { pergunta: "Quanto é 0,3 × 30?", respostaCorreta: "9" },
         },
       },
     ],
