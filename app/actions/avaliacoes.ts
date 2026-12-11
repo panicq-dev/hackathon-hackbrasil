@@ -1,9 +1,10 @@
 "use server";
 
 import { pool } from "@/src/db";
-import { alunoEstaAtivo, garantirTabelaRespostas } from "@/src/db/consultas";
+import { alunoEstaAtivo, buscarAvaliacaoEditavel, garantirTabelaRespostas } from "@/src/db/consultas";
 import { obterSessao, exigirSessao } from "@/src/lib/session";
 import { EstruturaQuestao, QuestaoSemGabarito, semGabarito } from "@/src/types";
+import { normalizarIds } from "@/src/lib/normalizarIds";
 import type { EstadoDiagnostico } from "@/src/lib/diagnosticoAdaptativo";
 import { EntradaHistorico, ItemSessao, reproduzirSessao } from "@/src/lib/sessaoAdaptativa";
 import {
@@ -19,6 +20,8 @@ export type AvaliacaoResumida = {
   turmaId?: string | null;
   criadoEm: string;
   ativo: boolean;
+  /** Rascunho: só o professor vê; alunos não. */
+  rascunho?: boolean;
   /** Professor recebe a questão completa; aluno, só o enunciado e os campos. */
   questoes: (EstruturaQuestao | QuestaoSemGabarito)[];
   totalRespostas?: number;
@@ -31,6 +34,7 @@ type LinhaAvaliacao = {
   professor_id: number | null;
   turma_id: string | null;
   ativo: boolean;
+  rascunho?: boolean;
   criado_em: string;
   conteudo: { questoes?: EstruturaQuestao[] };
 };
@@ -41,6 +45,7 @@ function resumir(row: LinhaAvaliacao): AvaliacaoResumida {
     professorId: row.professor_id,
     turmaId: row.turma_id,
     ativo: row.ativo,
+    rascunho: row.rascunho ?? false,
     criadoEm: new Date(row.criado_em).toISOString(),
     questoes: row.conteudo?.questoes ?? [],
   };
@@ -54,7 +59,7 @@ async function listarAvaliacoesDoAluno(alunoId: number, turmaId: string): Promis
        FROM avaliacoes a
   LEFT JOIN respostas_avaliacoes r
          ON r.avaliacao_id = a.id AND r.aluno_id = $1
-      WHERE a.ativo = true
+      WHERE a.ativo = true AND a.rascunho = false
         AND (
           (LENGTH($2) > 0 AND LOWER(TRIM(a.turma_id)) = LOWER($2))
           OR a.turma_id IS NULL
@@ -84,7 +89,7 @@ async function listarAvaliacoesDoAluno(alunoId: number, turmaId: string): Promis
 /** Professor vê as que criou e as das suas turmas, com o total de respostas. */
 async function listarAvaliacoesDoProfessor(professorId: number): Promise<AvaliacaoResumida[]> {
   const res = await pool.query<LinhaAvaliacao & { total_respostas: string }>(
-    `SELECT a.id, a.professor_id, a.turma_id, a.ativo, a.criado_em, a.conteudo,
+    `SELECT a.id, a.professor_id, a.turma_id, a.ativo, a.rascunho, a.criado_em, a.conteudo,
             (SELECT COUNT(*)::text
                FROM respostas_avaliacoes r
                JOIN alunos al ON al.id = r.aluno_id AND al.ativo = true
@@ -147,8 +152,8 @@ async function carregarAvaliacaoParaResponder(
     return { erro: "Sua conta ou turma está inativa." };
   }
 
-  const avaliacaoRes = await pool.query<{ ativo: boolean; conteudo: { questoes?: EstruturaQuestao[] } }>(
-    `SELECT ativo, conteudo FROM avaliacoes
+  const avaliacaoRes = await pool.query<{ ativo: boolean; rascunho: boolean; conteudo: { questoes?: EstruturaQuestao[] } }>(
+    `SELECT ativo, rascunho, conteudo FROM avaliacoes
       WHERE id = $1
         AND (
           turma_id IS NULL
@@ -159,7 +164,7 @@ async function carregarAvaliacaoParaResponder(
     [avaliacaoId, sessao.turmaId ?? ""]
   );
   const avaliacao = avaliacaoRes.rows[0];
-  if (!avaliacao) return { erro: "Avaliação não encontrada." };
+  if (!avaliacao || avaliacao.rascunho) return { erro: "Avaliação não encontrada." };
   if (!avaliacao.ativo) return { erro: "Esta avaliação não está mais ativa." };
 
   // Regra de negócio: uma vez respondida, nunca pode ser refeita
@@ -294,5 +299,45 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
   } catch (e: unknown) {
     console.error("Erro ao consolidar análise:", e);
     return { erro: "Erro ao preparar os dados de análise." };
+  }
+}
+
+/** Publica (rascunho = false) ou volta para rascunho (rascunho = true) uma avaliação do professor. */
+export async function definirRascunho(avaliacaoId: string, rascunho: boolean): Promise<{ ok?: boolean; erro?: string }> {
+  try {
+    const sessao = await exigirSessao("professor");
+    const avaliacao = await buscarAvaliacaoEditavel(avaliacaoId, Number(sessao.id));
+    if (!avaliacao) return { erro: "Avaliação não encontrada." };
+    if (!rascunho && avaliacao.questoes.length === 0) return { erro: "Adicione ao menos uma questão antes de publicar." };
+    await pool.query(`UPDATE avaliacoes SET rascunho = $2 WHERE id = $1`, [avaliacaoId, rascunho === true]);
+    return { ok: true };
+  } catch (e: unknown) {
+    console.error("Erro ao alterar rascunho:", e);
+    return { erro: "Não foi possível atualizar a avaliação." };
+  }
+}
+
+/** Tira uma questão (pela posição) de uma avaliação em rascunho. */
+export async function removerQuestaoDoRascunho(
+  avaliacaoId: string,
+  indice: number
+): Promise<{ ok?: boolean; erro?: string; questoes?: EstruturaQuestao[] }> {
+  try {
+    const sessao = await exigirSessao("professor");
+    const avaliacao = await buscarAvaliacaoEditavel(avaliacaoId, Number(sessao.id));
+    if (!avaliacao) return { erro: "Avaliação não encontrada." };
+    if (!avaliacao.rascunho) return { erro: "Coloque a avaliação em edição antes de alterar as questões." };
+    if (!Number.isSafeInteger(indice) || indice < 0 || indice >= avaliacao.questoes.length) {
+      return { erro: "Questão inválida." };
+    }
+    const questoes = normalizarIds(avaliacao.questoes.filter((_, i) => i !== indice));
+    await pool.query(`UPDATE avaliacoes SET conteudo = $2::jsonb WHERE id = $1`, [
+      avaliacaoId,
+      JSON.stringify({ ...avaliacao.conteudo, questoes }),
+    ]);
+    return { ok: true, questoes };
+  } catch (e: unknown) {
+    console.error("Erro ao remover questão:", e);
+    return { erro: "Não foi possível remover a questão." };
   }
 }

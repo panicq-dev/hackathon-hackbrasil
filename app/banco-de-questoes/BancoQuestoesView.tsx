@@ -26,6 +26,7 @@ import {
   votarQuestao,
   despublicarQuestaoComunidade,
   criarAvaliacaoComQuestoesBanco,
+  adicionarQuestoesBancoAoRascunho,
 } from '@/app/actions/questoes';
 import { listarTurmasProfessor, TurmaItem } from '@/app/actions/turmas';
 
@@ -40,6 +41,8 @@ type BancoQuestoesViewProps = {
     apenasMinhas: boolean;
     ordenacao: 'populares' | 'recentes';
   };
+  /** Id da avaliação em rascunho que vai receber as questões selecionadas. */
+  avaliacaoDestino?: string;
 };
 
 export default function BancoQuestoesView({
@@ -48,6 +51,7 @@ export default function BancoQuestoesView({
   turmasIniciais,
   erroInicial,
   filtrosIniciais,
+  avaliacaoDestino,
 }: BancoQuestoesViewProps) {
   const router = useRouter();
   const [questoes, setQuestoes] = useState<QuestaoComunidade[]>(questoesIniciais);
@@ -401,19 +405,20 @@ export default function BancoQuestoesView({
     setMensagemSucesso('');
 
     try {
-      const res = await criarAvaliacaoComQuestoesBanco(
-        questoesSelecionadas,
-        turmaDestino || undefined
-      );
+      const res = avaliacaoDestino
+        ? await adicionarQuestoesBancoAoRascunho(avaliacaoDestino, questoesSelecionadas)
+        : await criarAvaliacaoComQuestoesBanco(questoesSelecionadas, turmaDestino || undefined);
 
-      if (res.sucesso && res.avaliacaoId) {
+      if (res.sucesso) {
         setMensagemSucesso(
-          `Avaliação criada com sucesso com ${questoesSelecionadas.length} questão(ões) selecionadas.`
+          avaliacaoDestino
+            ? `${questoesSelecionadas.length} questão(ões) adicionada(s) ao rascunho.`
+            : `Avaliação criada como rascunho com ${questoesSelecionadas.length} questão(ões) selecionadas.`
         );
         setQuestoesSelecionadas([]);
         setModalCriacaoAberto(false);
         setTimeout(() => {
-          router.push('/');
+          router.push(avaliacaoDestino ? `/avaliacoes?editar=${encodeURIComponent(avaliacaoDestino)}` : '/avaliacoes');
         }, 1500);
       } else {
         setErro(res.erro || 'Erro ao criar avaliação.');
@@ -598,7 +603,7 @@ export default function BancoQuestoesView({
                   {questoesSelecionadas.length} questão(ões) selecionada(s)
                 </p>
                 <p className="text-xs font-semibold text-[#0A2E4A]/80">
-                  Prontas para compor uma nova avaliação
+                  {avaliacaoDestino ? 'Prontas para entrar no rascunho' : 'Prontas para compor uma nova avaliação'}
                 </p>
               </div>
             </div>
@@ -613,11 +618,12 @@ export default function BancoQuestoesView({
               </button>
               <button
                 type="button"
-                onClick={() => setModalCriacaoAberto(true)}
-                className="flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-[#0A2E4A] bg-[#0A2E4A] px-4 py-2 font-sans text-xs font-extrabold text-white shadow-[0_2px_0_0_#0A2E4A] hover:brightness-125 active:translate-y-0.5"
+                disabled={criandoAvaliacao}
+                onClick={() => (avaliacaoDestino ? void handleCriarAvaliacao() : setModalCriacaoAberto(true))}
+                className="flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-[#0A2E4A] bg-[#0A2E4A] px-4 py-2 font-sans text-xs font-extrabold text-white shadow-[0_2px_0_0_#0A2E4A] hover:brightness-125 active:translate-y-0.5 disabled:opacity-60"
               >
                 <Sparkles className="h-4 w-4 text-[#FFC53D]" />
-                <span>Criar Avaliação com Selecionadas</span>
+                <span>{avaliacaoDestino ? (criandoAvaliacao ? 'Adicionando...' : 'Adicionar ao Rascunho') : 'Criar Avaliação com Selecionadas'}</span>
               </button>
             </div>
           </div>
