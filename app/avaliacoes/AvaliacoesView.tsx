@@ -28,6 +28,12 @@ import { UsuarioSessao } from '@/src/lib/session';
 import { enviarParaLixeira } from '@/app/actions/lixeira';
 import DashboardChrome from '@/src/componentes/DashboardChrome';
 
+const ICONE_ACAO =
+  'flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 transition active:translate-y-0.5 disabled:opacity-50';
+const SELO = 'whitespace-nowrap rounded-full border-2 border-[#0A2E4A] px-2.5 py-0.5 text-xs font-extrabold';
+const BOTAO_RODAPE =
+  'flex flex-1 basis-32 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-[#0A2E4A] px-2 py-2 font-sans text-xs font-extrabold shadow-[0_2px_0_0_#0A2E4A] transition active:translate-y-0.5 disabled:opacity-50';
+
 const FORMAS = [
   'rounded-[30px_38px_28px_40px]',
   'rounded-[38px_28px_40px_30px]',
@@ -315,119 +321,112 @@ export default function AvaliacoesView({ usuario }: { usuario: UsuarioSessao }) 
                 />
 
                 <div>
+                  {/* topo: só gerenciamento (editar, lixeira); o conteúdo e as ações principais ficam abaixo */}
                   <div className="mb-3 flex items-center justify-between">
                     <span className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#0A2E4A] bg-[#4ECDC4]">
                       <FileText className="h-4 w-4" />
                     </span>
 
-                    <div className="flex items-center gap-1.5">
-                      {isProfessor ? (
-                        item.rascunho ? (
-                          <span className="rounded-full border-2 border-[#0A2E4A] bg-[#FFEFC2] px-2.5 py-0.5 text-xs font-extrabold text-[#0A2E4A]">
-                            Rascunho
-                          </span>
-                        ) : (
-                          <span className="rounded-full border-2 border-[#0A2E4A] bg-[#EBF5FF] px-2.5 py-0.5 text-xs font-extrabold text-[#14507F]">
-                            {item.totalRespostas ?? 0} respondente(s)
-                          </span>
-                        )
-                      ) : (
-                        <span
-                          className={`rounded-full border-2 border-[#0A2E4A] px-2.5 py-0.5 text-xs font-extrabold ${
-                            item.respondidaPorMim
-                              ? 'bg-[#D1F2D9] text-[#0F5132]'
-                              : 'bg-[#FFEFC2] text-[#0A2E4A]'
-                          }`}
-                        >
-                          {item.respondidaPorMim ? 'Respondida' : 'Pendente'}
-                        </span>
-                      )}
-
-                      <span className="rounded-full border-2 border-[#0A2E4A] bg-[#FFEFC2] px-2 py-0.5 text-xs font-extrabold">
-                        {item.questoes?.length ?? 0} Q
-                      </span>
-                      {isProfessor && (item.professorId === Number(usuario.id) || Boolean(item.turmaId)) && (
+                    {isProfessor && (item.professorId === Number(usuario.id) || Boolean(item.turmaId)) && (
+                      <div className="flex items-center gap-2">
+                        {!item.rascunho && (
+                          <button
+                            type="button"
+                            aria-label={`Editar avaliação ${item.id.slice(0, 8)}`}
+                            title="Editar (volta para o rascunho)"
+                            disabled={avaliacaoEmOperacao === item.id}
+                            onClick={() => void alterarRascunho(item, true)}
+                            className={`${ICONE_ACAO} border-[#0A2E4A] bg-white text-[#0A2E4A] shadow-[0_2px_0_0_#0A2E4A] hover:bg-[#EBF5FF]`}
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </button>
+                        )}
                         <button
                           type="button"
                           aria-label={`Mover avaliação ${item.id.slice(0, 8)} para a lixeira`}
-                          title="Mover avaliação para a lixeira"
+                          title="Mover para a lixeira"
                           disabled={avaliacaoEmOperacao === item.id}
                           onClick={() => void arquivarAvaliacao(item)}
-                          className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-red-700 bg-red-100 text-red-700 shadow-[0_2px_0_0_#991B1B] transition hover:bg-red-200 disabled:opacity-50"
+                          className={`${ICONE_ACAO} border-red-700 bg-red-100 text-red-700 shadow-[0_2px_0_0_#991B1B] hover:bg-red-200`}
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
 
                   <h3 className="font-sans text-xl font-extrabold">
                     Avaliação #{item.id ? item.id.slice(0, 8) : idx + 1}
                   </h3>
 
-                  <p className="mt-1 line-clamp-2 text-sm font-semibold text-[#4A6B85]">
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {isProfessor ? (
+                      item.rascunho ? (
+                        <span className={`${SELO} bg-[#FFEFC2] text-[#0A2E4A]`}>Rascunho</span>
+                      ) : (
+                        <span className={`${SELO} bg-[#D1F2D9] text-[#0F5132]`}>Publicada</span>
+                      )
+                    ) : (
+                      <span className={`${SELO} ${item.respondidaPorMim ? 'bg-[#D1F2D9] text-[#0F5132]' : 'bg-[#FFEFC2] text-[#0A2E4A]'}`}>
+                        {item.respondidaPorMim ? 'Respondida' : 'Pendente'}
+                      </span>
+                    )}
+                    <span className={`${SELO} bg-[#EBF5FF] text-[#14507F]`}>
+                      {item.questoes?.length ?? 0} {(item.questoes?.length ?? 0) === 1 ? 'questão' : 'questões'}
+                    </span>
+                  </div>
+
+                  <p className="mt-3 line-clamp-2 text-sm font-semibold text-[#4A6B85]">
                     {item.questoes?.[0]?.enunciado ?? 'Abra para visualizar as questões.'}
                   </p>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#0A2E4A]/10 pt-3">
+                {/* lado a lado quando cabem; em cards estreitos, um embaixo do outro com a mesma largura */}
+                <div className="mt-5 flex flex-wrap gap-2 border-t border-[#0A2E4A]/10 pt-3">
                   {isProfessor && item.rascunho ? (
                     <>
                       <button
                         type="button"
                         onClick={() => setEditandoId(item.id)}
-                        className="flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-xl border-2 border-[#0A2E4A] bg-[#EBF5FF] py-2 font-sans text-xs font-extrabold text-[#1D63ED] shadow-[0_2px_0_0_#0A2E4A] transition hover:bg-[#BFE3F7] active:translate-y-0.5"
+                        className={`${BOTAO_RODAPE} bg-[#EBF5FF] text-[#1D63ED] hover:bg-[#BFE3F7]`}
                       >
-                        <Pencil className="h-3.5 w-3.5" />
+                        <Pencil className="h-3.5 w-3.5 shrink-0" />
                         Editar
                       </button>
                       <button
                         type="button"
                         disabled={avaliacaoEmOperacao === item.id || (item.questoes?.length ?? 0) === 0}
                         onClick={() => void alterarRascunho(item, false)}
-                        className="flex cursor-pointer items-center justify-center gap-1 rounded-xl border-2 border-[#0A2E4A] bg-[#4ECDC4] px-3 py-2 font-sans text-xs font-extrabold shadow-[0_2px_0_0_#0A2E4A] transition hover:brightness-105 active:translate-y-0.5 disabled:opacity-50"
+                        className={`${BOTAO_RODAPE} bg-[#4ECDC4] text-[#0A2E4A] hover:brightness-105`}
                       >
-                        <Send className="h-3.5 w-3.5" />
+                        <Send className="h-3.5 w-3.5 shrink-0" />
                         Publicar
                       </button>
                     </>
                   ) : (
-                  <>
-                  {/* Aluno: Abrir para responder */}
-                  <button
-                    type="button"
-                    onClick={() => setAvaliacaoSelecionada(item)}
-                    className="flex-1 cursor-pointer rounded-xl border-2 border-[#0A2E4A] bg-[#EBF5FF] py-2 text-center font-sans text-xs font-extrabold text-[#1D63ED] shadow-[0_2px_0_0_#0A2E4A] transition hover:bg-[#BFE3F7] active:translate-y-0.5"
-                  >
-                    {isProfessor ? 'Ver Questões' : item.respondidaPorMim ? 'Ver Respostas' : 'Responder Questão'}
-                  </button>
-
-                  {/* Professor: Visualizar quem respondeu e dados de análise */}
-                  {isProfessor && (
                     <>
                       <button
                         type="button"
-                        onClick={() => {
-                          setAvaliacaoRespostasAberta(item.id);
-                          window.scrollTo({ top: 0, behavior: 'smooth' });
-                        }}
-                        className="flex cursor-pointer items-center justify-center gap-1 rounded-xl border-2 border-[#0A2E4A] bg-[#FFC53D] px-3 py-2 font-sans text-xs font-extrabold text-[#0A2E4A] shadow-[0_2px_0_0_#0A2E4A] transition hover:brightness-105 active:translate-y-0.5"
+                        onClick={() => setAvaliacaoSelecionada(item)}
+                        className={`${BOTAO_RODAPE} bg-[#EBF5FF] text-[#1D63ED] hover:bg-[#BFE3F7]`}
                       >
-                        <Users className="h-3.5 w-3.5" />
-                        <span>Quem respondeu ({item.totalRespostas ?? 0})</span>
+                        <FileText className="h-3.5 w-3.5 shrink-0" />
+                        {isProfessor ? 'Ver questões' : item.respondidaPorMim ? 'Ver respostas' : 'Responder'}
                       </button>
-                      <button
-                        type="button"
-                        disabled={avaliacaoEmOperacao === item.id}
-                        onClick={() => void alterarRascunho(item, true)}
-                        className="flex cursor-pointer items-center justify-center gap-1 rounded-xl border-2 border-[#0A2E4A] bg-white px-3 py-2 font-sans text-xs font-extrabold text-[#0A2E4A] shadow-[0_2px_0_0_#0A2E4A] transition hover:bg-gray-100 active:translate-y-0.5 disabled:opacity-50"
-                      >
-                        <Pencil className="h-3.5 w-3.5" />
-                        <span>Editar</span>
-                      </button>
+                      {isProfessor && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAvaliacaoRespostasAberta(item.id);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          className={`${BOTAO_RODAPE} bg-[#FFC53D] text-[#0A2E4A] hover:brightness-105`}
+                        >
+                          <Users className="h-3.5 w-3.5 shrink-0" />
+                          Respostas ({item.totalRespostas ?? 0})
+                        </button>
+                      )}
                     </>
-                  )}
-                  </>
                   )}
                 </div>
               </div>
