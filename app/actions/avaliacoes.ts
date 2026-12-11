@@ -51,31 +51,29 @@ function resumir(row: LinhaAvaliacao): AvaliacaoResumida {
   };
 }
 
-/** Aluno vê as avaliações da própria turma (ou gerais), sem o gabarito. */
-async function listarAvaliacoesDoAluno(alunoId: number, turmaId: string): Promise<AvaliacaoResumida[]> {
+/**
+ * Avaliações que o aluno $1 pode ver: publicadas, fora da lixeira e da turma atual dele (lida do banco,
+ * não da sessão, que pode estar velha). As "gerais" (sem turma) só valem para alunos do professor que as criou.
+ */
+const AVALIACOES_DO_ALUNO_SQL = `
+       FROM avaliacoes a
+       JOIN alunos al ON al.id = $1 AND al.ativo = true
+       JOIN turmas t ON t.id = al.turma_id AND t.arquivada_em IS NULL
+  LEFT JOIN respostas_avaliacoes r ON r.avaliacao_id = a.id AND r.aluno_id = al.id
+      WHERE a.ativo = true AND a.rascunho = false
+        AND (
+          LOWER(TRIM(a.turma_id)) = LOWER(t.id)
+          OR ((a.turma_id IS NULL OR TRIM(a.turma_id) = '') AND a.professor_id = t.professor_id)
+        )`;
+
+/** Aluno vê as avaliações da própria turma (ou gerais do seu professor), sem o gabarito. */
+async function listarAvaliacoesDoAluno(alunoId: number): Promise<AvaliacaoResumida[]> {
   const res = await pool.query<LinhaAvaliacao & { respostas_aluno: Record<string, string | number> | null }>(
     `SELECT a.id, a.professor_id, a.turma_id, a.ativo, a.criado_em, a.conteudo,
             r.respostas as respostas_aluno
-       FROM avaliacoes a
-  LEFT JOIN respostas_avaliacoes r
-         ON r.avaliacao_id = a.id AND r.aluno_id = $1
-      WHERE a.ativo = true AND a.rascunho = false
-        AND (
-          (LENGTH($2) > 0 AND LOWER(TRIM(a.turma_id)) = LOWER($2))
-          OR a.turma_id IS NULL
-          OR TRIM(a.turma_id) = ''
-        )
-        AND (
-          a.turma_id IS NULL
-          OR TRIM(a.turma_id) = ''
-          OR EXISTS (
-            SELECT 1 FROM turmas t
-             WHERE LOWER(t.id) = LOWER(TRIM(a.turma_id))
-               AND t.arquivada_em IS NULL
-          )
-        )
+       ${AVALIACOES_DO_ALUNO_SQL}
       ORDER BY a.criado_em DESC`,
-    [alunoId, turmaId]
+    [alunoId]
   );
 
   return res.rows.map((row) => ({
@@ -130,7 +128,7 @@ export async function listarAvaliacoes(): Promise<{
 
     const alunoId = Number(sessao.id);
     if (!(await alunoEstaAtivo(alunoId))) return { erro: "Sua conta ou turma está inativa." };
-    return { ok: true, avaliacoes: await listarAvaliacoesDoAluno(alunoId, (sessao.turmaId ?? "").trim()) };
+    return { ok: true, avaliacoes: await listarAvaliacoesDoAluno(alunoId) };
   } catch (e) {
     console.error("Erro ao listar avaliações:", e);
     return { erro: "Não foi possível carregar as avaliações." };
@@ -152,20 +150,12 @@ async function carregarAvaliacaoParaResponder(
     return { erro: "Sua conta ou turma está inativa." };
   }
 
-  const avaliacaoRes = await pool.query<{ ativo: boolean; rascunho: boolean; conteudo: { questoes?: EstruturaQuestao[] } }>(
-    `SELECT ativo, rascunho, conteudo FROM avaliacoes
-      WHERE id = $1
-        AND (
-          turma_id IS NULL
-          OR TRIM(turma_id) = ''
-          OR LOWER(TRIM(turma_id)) = LOWER($2)
-        )
-      LIMIT 1`,
-    [avaliacaoId, sessao.turmaId ?? ""]
+  const avaliacaoRes = await pool.query<{ conteudo: { questoes?: EstruturaQuestao[] } }>(
+    `SELECT a.conteudo ${AVALIACOES_DO_ALUNO_SQL} AND a.id = $2 LIMIT 1`,
+    [alunoId, avaliacaoId]
   );
   const avaliacao = avaliacaoRes.rows[0];
-  if (!avaliacao || avaliacao.rascunho) return { erro: "Avaliação não encontrada." };
-  if (!avaliacao.ativo) return { erro: "Esta avaliação não está mais ativa." };
+  if (!avaliacao) return { erro: "Esta avaliação não existe mais ou não está disponível." };
 
   // Regra de negócio: uma vez respondida, nunca pode ser refeita
   const jaRespondida = await pool.query(
