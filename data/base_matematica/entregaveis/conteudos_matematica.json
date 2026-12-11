@@ -1,0 +1,6856 @@
+{
+ "natureza": "objetos de conhecimento e habilidades: BNCC oficial; conteúdos e subconteúdos: decomposição proposta pelo iTeach para organizar as habilidades. Os pré-requisitos ficam no nível das habilidades (relacionamentos_curriculares.json).",
+ "eixos": [
+  {
+   "eixo": "Números",
+   "objetos_conhecimento": [
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Contagem de rotina",
+     "habilidades": [
+      "EF01MA01"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Contagem ascendente e descendente",
+     "habilidades": [
+      "EF01MA01"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Reconhecimento de números no contexto diário: indicação de quantidades, indicação de ordem ou indicação de código para a organização de informações",
+     "habilidades": [
+      "EF01MA01"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Quantificação de elementos de uma coleção: estimativas, contagem um a um, pareamento ou outros agrupamentos e comparação",
+     "habilidades": [
+      "EF01MA02",
+      "EF01MA03"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Leitura, escrita e comparação de números naturais (até 100)",
+     "habilidades": [
+      "EF01MA04",
+      "EF01MA05"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Reta numérica",
+     "habilidades": [
+      "EF01MA04",
+      "EF01MA05"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Construção de fatos básicos da adição",
+     "habilidades": [
+      "EF01MA06"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Composição e decomposição de números naturais",
+     "habilidades": [
+      "EF01MA07"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Problemas envolvendo diferentes significados da adição e da subtração (juntar, acrescentar, separar, retirar)",
+     "habilidades": [
+      "EF01MA08"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Leitura, escrita, comparação e ordenação de números de até três ordens pela compreensão de características do sistema de numeração decimal (valor posicional e papel do zero)",
+     "habilidades": [
+      "EF02MA01",
+      "EF02MA02",
+      "EF02MA03"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Composição e decomposição de números naturais (até 1000)",
+     "habilidades": [
+      "EF02MA04"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Construção de fatos fundamentais da adição e da subtração",
+     "habilidades": [
+      "EF02MA05"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Problemas envolvendo diferentes significados da adição e da subtração (juntar, acrescentar, separar, retirar)",
+     "habilidades": [
+      "EF02MA06"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Problemas envolvendo adição de parcelas iguais (multiplicação)",
+     "habilidades": [
+      "EF02MA07"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Problemas envolvendo significados de dobro, metade, triplo e terça parte",
+     "habilidades": [
+      "EF02MA08"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Leitura, escrita, comparação e ordenação de números naturais de quatro ordens",
+     "habilidades": [
+      "EF03MA01"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Composição e decomposição de números naturais",
+     "habilidades": [
+      "EF03MA02"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Construção de fatos fundamentais da adição, subtração e multiplicação",
+     "habilidades": [
+      "EF03MA03",
+      "EF03MA04"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Reta numérica",
+     "habilidades": [
+      "EF03MA03",
+      "EF03MA04"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Procedimentos de cálculo (mental e escrito) com números naturais: adição e subtração",
+     "habilidades": [
+      "EF03MA05"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Problemas envolvendo significados da adição e da subtração: juntar, acrescentar, separar, retirar, comparar e completar quantidades",
+     "habilidades": [
+      "EF03MA06"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Problemas envolvendo diferentes significados da multiplicação e da divisão: adição de parcelas iguais, configuração retangular, repartição em partes iguais e medida",
+     "habilidades": [
+      "EF03MA07",
+      "EF03MA08"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Significados de metade, terça parte, quarta parte, quinta parte e décima parte",
+     "habilidades": [
+      "EF03MA09"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Sistema de numeração decimal: leitura, escrita, comparação e ordenação de números naturais de até cinco ordens",
+     "habilidades": [
+      "EF04MA01"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Composição e decomposição de um número natural de até cinco ordens, por meio de adições e multiplicações por potências de 10",
+     "habilidades": [
+      "EF04MA02"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Propriedades das operações para o desenvolvimento de diferentes estratégias de cálculo com números naturais",
+     "habilidades": [
+      "EF04MA03",
+      "EF04MA04",
+      "EF04MA05"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Problemas envolvendo diferentes significados da multiplicação e da divisão: adição de parcelas iguais, configuração retangular, proporcionalidade, repartição equitativa e medida",
+     "habilidades": [
+      "EF04MA06",
+      "EF04MA07"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Problemas de contagem",
+     "habilidades": [
+      "EF04MA08"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Números racionais: frações unitárias mais usuais (1/2, 1/3, 1/4, 1/5, 1/10 e 1/100)",
+     "habilidades": [
+      "EF04MA09"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Números racionais: representação decimal para escrever valores do sistema monetário brasileiro",
+     "habilidades": [
+      "EF04MA10"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Sistema de numeração decimal: leitura, escrita e ordenação de números naturais (de até seis ordens)",
+     "habilidades": [
+      "EF05MA01"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Números racionais expressos na forma decimal e sua representação na reta numérica",
+     "habilidades": [
+      "EF05MA02"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Representação fracionária dos números racionais: reconhecimento, significados, leitura e representação na reta numérica",
+     "habilidades": [
+      "EF05MA03"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Comparação e ordenação de números racionais na representação decimal e na fracionária utilizando a noção de equivalência",
+     "habilidades": [
+      "EF05MA04",
+      "EF05MA05"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Cálculo de porcentagens e representação fracionária",
+     "habilidades": [
+      "EF05MA06"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Problemas: adição e subtração de números naturais e números racionais cuja representação decimal é finita",
+     "habilidades": [
+      "EF05MA07"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Problemas: multiplicação e divisão de números racionais cuja representação decimal é finita por números naturais",
+     "habilidades": [
+      "EF05MA08"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Problemas de contagem do tipo: “Se cada objeto de uma coleção A for combinado com todos os elementos de uma coleção B, quantos agrupamentos desse tipo podem ser formados?”",
+     "habilidades": [
+      "EF05MA09"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Sistema de numeração decimal: características, leitura, escrita e comparação de números naturais e de números racionais representados na forma decimal",
+     "habilidades": [
+      "EF06MA01",
+      "EF06MA02"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Operações (adição, subtração, multiplicação, divisão e potenciação) com números naturais",
+     "habilidades": [
+      "EF06MA03"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Divisão euclidiana",
+     "habilidades": [
+      "EF06MA03"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Fluxograma para determinar a paridade de um número natural",
+     "habilidades": [
+      "EF06MA04",
+      "EF06MA05",
+      "EF06MA06"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Múltiplos e divisores de um número natural",
+     "habilidades": [
+      "EF06MA04",
+      "EF06MA05",
+      "EF06MA06"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Números primos e compostos",
+     "habilidades": [
+      "EF06MA04",
+      "EF06MA05",
+      "EF06MA06"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Frações: significados (parte/todo, quociente), equivalência, comparação, adição e subtração; cálculo da fração de um número natural; adição e subtração de frações",
+     "habilidades": [
+      "EF06MA07",
+      "EF06MA08",
+      "EF06MA09",
+      "EF06MA10"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Operações (adição, subtração, multiplicação, divisão e potenciação) com números racionais",
+     "habilidades": [
+      "EF06MA11"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Aproximação de números para múltiplos de potências de 10",
+     "habilidades": [
+      "EF06MA12"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Cálculo de porcentagens por meio de estratégias diversas, sem fazer uso da “regra de três”",
+     "habilidades": [
+      "EF06MA13"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Múltiplos e divisores de um número natural",
+     "habilidades": [
+      "EF07MA01"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Cálculo de porcentagens e de acréscimos e decréscimos simples",
+     "habilidades": [
+      "EF07MA02"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Números inteiros: usos, história, ordenação, associação com pontos da reta numérica e operações",
+     "habilidades": [
+      "EF07MA03",
+      "EF07MA04"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Fração e seus significados: como parte de inteiros, resultado da divisão, razão e operador",
+     "habilidades": [
+      "EF07MA05",
+      "EF07MA06",
+      "EF07MA07",
+      "EF07MA08",
+      "EF07MA09"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Números racionais na representação fracionária e na decimal: usos, ordenação e associação com pontos da reta numérica e operações",
+     "habilidades": [
+      "EF07MA10",
+      "EF07MA11",
+      "EF07MA12"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Notação científica",
+     "habilidades": [
+      "EF08MA01"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Potenciação e radiciação",
+     "habilidades": [
+      "EF08MA02"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "O princípio multiplicativo da contagem",
+     "habilidades": [
+      "EF08MA03"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Porcentagens",
+     "habilidades": [
+      "EF08MA04"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Dízimas periódicas: fração geratriz",
+     "habilidades": [
+      "EF08MA05"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Necessidade dos números reais para medir qualquer segmento de reta",
+     "habilidades": [
+      "EF09MA01",
+      "EF09MA02"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Números irracionais: reconhecimento e localização de alguns na reta numérica",
+     "habilidades": [
+      "EF09MA01",
+      "EF09MA02"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Potências com expoentes negativos e fracionários",
+     "habilidades": [
+      "EF09MA03"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Números reais: notação científica e problemas",
+     "habilidades": [
+      "EF09MA04"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Porcentagens: problemas que envolvem cálculo de percentuais sucessivos",
+     "habilidades": [
+      "EF09MA05"
+     ]
+    }
+   ],
+   "conteudos": [
+    {
+     "id": "N01",
+     "nome": "Funções sociais do número: quantidade, ordem e código",
+     "anos": [
+      1
+     ],
+     "habilidades_bncc": [
+      "EF01MA01"
+     ],
+     "saeb": [
+      "2N1.1",
+      "2N1.2"
+     ],
+     "subconteudos": [
+      {
+       "id": "N01.1",
+       "nome": "Número como quantidade (cardinal)"
+      },
+      {
+       "id": "N01.2",
+       "nome": "Número como posição (ordinal)"
+      },
+      {
+       "id": "N01.3",
+       "nome": "Número como código de identificação"
+      },
+      {
+       "id": "N01.4",
+       "nome": "Número como medida"
+      }
+     ]
+    },
+    {
+     "id": "N02",
+     "nome": "Contagem e quantificação de coleções",
+     "anos": [
+      1,
+      2
+     ],
+     "habilidades_bncc": [
+      "EF01MA02",
+      "EF01MA04",
+      "EF02MA02"
+     ],
+     "saeb": [
+      "2N1.3",
+      "2N1.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "N02.1",
+       "nome": "Correspondência um a um (pareamento)"
+      },
+      {
+       "id": "N02.2",
+       "nome": "Sequência numérica oral"
+      },
+      {
+       "id": "N02.3",
+       "nome": "Contagem por agrupamentos (2 em 2, 5 em 5, 10 em 10)"
+      },
+      {
+       "id": "N02.4",
+       "nome": "Estimativa de quantidades"
+      },
+      {
+       "id": "N02.5",
+       "nome": "Registro da contagem"
+      }
+     ]
+    },
+    {
+     "id": "N03",
+     "nome": "Comparação de quantidades",
+     "anos": [
+      1,
+      2
+     ],
+     "habilidades_bncc": [
+      "EF01MA03",
+      "EF02MA03"
+     ],
+     "saeb": [
+      "2N1.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "N03.1",
+       "nome": "Correspondência um a um entre coleções"
+      },
+      {
+       "id": "N03.2",
+       "nome": "Ideias de 'mais', 'menos' e 'mesma quantidade'"
+      },
+      {
+       "id": "N03.3",
+       "nome": "Comparação por estimativa"
+      }
+     ]
+    },
+    {
+     "id": "N04",
+     "nome": "Leitura e escrita de números naturais",
+     "anos": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "habilidades_bncc": [
+      "EF01MA04",
+      "EF03MA01",
+      "EF04MA01",
+      "EF05MA01"
+     ],
+     "saeb": [
+      "2N1.3",
+      "5N1.1",
+      "5N1.2",
+      "5N1.3",
+      "SAEB5_D13"
+     ],
+     "subconteudos": [
+      {
+       "id": "N04.1",
+       "nome": "Escrita com algarismos"
+      },
+      {
+       "id": "N04.2",
+       "nome": "Escrita por extenso (língua materna)"
+      },
+      {
+       "id": "N04.3",
+       "nome": "Relação entre fala e escrita numérica"
+      },
+      {
+       "id": "N04.4",
+       "nome": "Leitura de números com zeros intercalados"
+      }
+     ]
+    },
+    {
+     "id": "N05",
+     "nome": "Sistema de numeração decimal: agrupamentos e valor posicional",
+     "anos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF01MA07",
+      "EF02MA01",
+      "EF03MA02",
+      "EF04MA02",
+      "EF05MA01",
+      "EF06MA02"
+     ],
+     "saeb": [
+      "2N1.3",
+      "2N1.5",
+      "2N1.6",
+      "2N1.8",
+      "5N1.1",
+      "5N1.2",
+      "5N1.3",
+      "5N1.4",
+      "9N1.2",
+      "SAEB5_D13",
+      "SAEB5_D15",
+      "SAEB5_D16"
+     ],
+     "subconteudos": [
+      {
+       "id": "N05.1",
+       "nome": "Agrupamentos e trocas na base 10"
+      },
+      {
+       "id": "N05.2",
+       "nome": "Valor posicional (valor relativo) e valor absoluto"
+      },
+      {
+       "id": "N05.3",
+       "nome": "Papel do zero"
+      },
+      {
+       "id": "N05.4",
+       "nome": "Ordens e classes"
+      },
+      {
+       "id": "N05.5",
+       "nome": "Comparação com outros sistemas de numeração (romano, egípcio, babilônico)"
+      }
+     ]
+    },
+    {
+     "id": "N06",
+     "nome": "Composição e decomposição de números naturais",
+     "anos": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "habilidades_bncc": [
+      "EF01MA07",
+      "EF02MA04",
+      "EF03MA02",
+      "EF04MA02"
+     ],
+     "saeb": [
+      "2N1.8",
+      "5N1.2",
+      "5N1.4",
+      "SAEB5_D13",
+      "SAEB5_D15",
+      "SAEB5_D16"
+     ],
+     "subconteudos": [
+      {
+       "id": "N06.1",
+       "nome": "Decomposição aditiva (35 = 30 + 5)"
+      },
+      {
+       "id": "N06.2",
+       "nome": "Decomposição em ordens (3 dezenas e 5 unidades)"
+      },
+      {
+       "id": "N06.3",
+       "nome": "Diferentes decomposições do mesmo número"
+      },
+      {
+       "id": "N06.4",
+       "nome": "Decomposição polinomial (3×10 + 5; potências de 10)"
+      }
+     ]
+    },
+    {
+     "id": "N07",
+     "nome": "Comparação e ordenação de números naturais",
+     "anos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF01MA05",
+      "EF02MA01",
+      "EF03MA01",
+      "EF04MA01",
+      "EF05MA01",
+      "EF06MA01"
+     ],
+     "saeb": [
+      "2N1.3",
+      "2N1.5",
+      "2N1.6",
+      "5N1.1",
+      "5N1.2",
+      "5N1.3",
+      "9N1.1",
+      "SAEB5_D13",
+      "SAEB9_D17",
+      "SAEB9_D24"
+     ],
+     "subconteudos": [
+      {
+       "id": "N07.1",
+       "nome": "Comparação pela quantidade de algarismos"
+      },
+      {
+       "id": "N07.2",
+       "nome": "Comparação ordem a ordem"
+      },
+      {
+       "id": "N07.3",
+       "nome": "Ordem crescente e decrescente"
+      },
+      {
+       "id": "N07.4",
+       "nome": "Sinais >, < e ="
+      }
+     ]
+    },
+    {
+     "id": "N08",
+     "nome": "Reta numérica com números naturais",
+     "anos": [
+      1,
+      3
+     ],
+     "habilidades_bncc": [
+      "EF01MA05",
+      "EF03MA04"
+     ],
+     "saeb": [
+      "2N1.5",
+      "SAEB5_D14"
+     ],
+     "subconteudos": [
+      {
+       "id": "N08.1",
+       "nome": "Origem, sentido e unidade da reta"
+      },
+      {
+       "id": "N08.2",
+       "nome": "Localização de naturais"
+      },
+      {
+       "id": "N08.3",
+       "nome": "Distância entre pontos e contagem de intervalos"
+      },
+      {
+       "id": "N08.4",
+       "nome": "Uso da reta para adição e subtração"
+      }
+     ]
+    },
+    {
+     "id": "N09",
+     "nome": "Fatos básicos de adição e subtração",
+     "anos": [
+      1,
+      2,
+      3
+     ],
+     "habilidades_bncc": [
+      "EF01MA06",
+      "EF02MA05",
+      "EF03MA03"
+     ],
+     "saeb": [
+      "2N1.7",
+      "5N1.6",
+      "SAEB5_D18"
+     ],
+     "subconteudos": [
+      {
+       "id": "N09.1",
+       "nome": "Somas até 10 e até 20"
+      },
+      {
+       "id": "N09.2",
+       "nome": "Complementos de 10"
+      },
+      {
+       "id": "N09.3",
+       "nome": "Dobros e quase dobros"
+      },
+      {
+       "id": "N09.4",
+       "nome": "Subtração como fato inverso da adição"
+      }
+     ]
+    },
+    {
+     "id": "N10",
+     "nome": "Significados da adição e da subtração",
+     "anos": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "habilidades_bncc": [
+      "EF01MA08",
+      "EF02MA06",
+      "EF03MA06",
+      "EF04MA03"
+     ],
+     "saeb": [
+      "2N1.7",
+      "2N2.1",
+      "2N2.3",
+      "5N1.5",
+      "5N2.1",
+      "SAEB5_D17",
+      "SAEB5_D19"
+     ],
+     "subconteudos": [
+      {
+       "id": "N10.1",
+       "nome": "Juntar e acrescentar"
+      },
+      {
+       "id": "N10.2",
+       "nome": "Separar e retirar"
+      },
+      {
+       "id": "N10.3",
+       "nome": "Comparar (quanto a mais/a menos)"
+      },
+      {
+       "id": "N10.4",
+       "nome": "Completar (quanto falta)"
+      },
+      {
+       "id": "N10.5",
+       "nome": "Transformações sucessivas"
+      }
+     ]
+    },
+    {
+     "id": "N11",
+     "nome": "Cálculo de adição e subtração com naturais (mental e escrito)",
+     "anos": [
+      3,
+      4,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF03MA05",
+      "EF04MA03",
+      "EF06MA03"
+     ],
+     "saeb": [
+      "5N1.5",
+      "5N2.1",
+      "SAEB5_D17",
+      "SAEB5_D19",
+      "SAEB9_D19"
+     ],
+     "subconteudos": [
+      {
+       "id": "N11.1",
+       "nome": "Estratégias de cálculo mental (decomposição, arredondamento)"
+      },
+      {
+       "id": "N11.2",
+       "nome": "Algoritmo convencional da adição com reagrupamento"
+      },
+      {
+       "id": "N11.3",
+       "nome": "Algoritmo da subtração com recurso (desagrupamento)"
+      },
+      {
+       "id": "N11.4",
+       "nome": "Verificação pela operação inversa"
+      }
+     ]
+    },
+    {
+     "id": "N12",
+     "nome": "Multiplicação como adição de parcelas iguais",
+     "anos": [
+      2,
+      3
+     ],
+     "habilidades_bncc": [
+      "EF02MA07",
+      "EF03MA07"
+     ],
+     "saeb": [
+      "2N2.2",
+      "2N2.3",
+      "5N2.2"
+     ],
+     "subconteudos": [
+      {
+       "id": "N12.1",
+       "nome": "Grupos com a mesma quantidade"
+      },
+      {
+       "id": "N12.2",
+       "nome": "Escrita multiplicativa (3 × 4)"
+      },
+      {
+       "id": "N12.3",
+       "nome": "Contagem em saltos"
+      }
+     ]
+    },
+    {
+     "id": "N13",
+     "nome": "Dobro, metade, triplo e terça parte",
+     "anos": [
+      2
+     ],
+     "habilidades_bncc": [
+      "EF02MA08"
+     ],
+     "saeb": [
+      "2N2.2",
+      "2N2.3"
+     ],
+     "subconteudos": [
+      {
+       "id": "N13.1",
+       "nome": "Dobro e triplo como multiplicação por 2 e 3"
+      },
+      {
+       "id": "N13.2",
+       "nome": "Metade e terça parte como divisão em 2 e 3 partes iguais"
+      }
+     ]
+    },
+    {
+     "id": "N14",
+     "nome": "Fatos básicos da multiplicação (tabuadas)",
+     "anos": [
+      3,
+      4
+     ],
+     "habilidades_bncc": [
+      "EF03MA03",
+      "EF04MA05"
+     ],
+     "saeb": [
+      "5N1.6",
+      "SAEB5_D18"
+     ],
+     "subconteudos": [
+      {
+       "id": "N14.1",
+       "nome": "Tabuadas de 2, 3, 4, 5 e 10"
+      },
+      {
+       "id": "N14.2",
+       "nome": "Tabuadas até 9 × 9"
+      },
+      {
+       "id": "N14.3",
+       "nome": "Relação entre tabuadas (dobro da de 2 = de 4)"
+      },
+      {
+       "id": "N14.4",
+       "nome": "Comutatividade dos fatos"
+      }
+     ]
+    },
+    {
+     "id": "N15",
+     "nome": "Significados da multiplicação (configuração retangular, proporcionalidade, combinatória)",
+     "anos": [
+      3,
+      4
+     ],
+     "habilidades_bncc": [
+      "EF03MA07",
+      "EF04MA06"
+     ],
+     "saeb": [
+      "5N1.6",
+      "5N2.2",
+      "SAEB5_D18",
+      "SAEB5_D20"
+     ],
+     "subconteudos": [
+      {
+       "id": "N15.1",
+       "nome": "Disposição retangular"
+      },
+      {
+       "id": "N15.2",
+       "nome": "Proporcionalidade (se 1 custa x, 3 custam 3x)"
+      },
+      {
+       "id": "N15.3",
+       "nome": "Comparação (vezes mais)"
+      },
+      {
+       "id": "N15.4",
+       "nome": "Combinatória (primeiras ideias)"
+      }
+     ]
+    },
+    {
+     "id": "N16",
+     "nome": "Divisão: repartição equitativa, medida e resto",
+     "anos": [
+      3,
+      4
+     ],
+     "habilidades_bncc": [
+      "EF03MA08",
+      "EF04MA07"
+     ],
+     "saeb": [
+      "5N1.6",
+      "5N2.2",
+      "SAEB5_D18",
+      "SAEB5_D20"
+     ],
+     "subconteudos": [
+      {
+       "id": "N16.1",
+       "nome": "Divisão como partilha (quanto cada um recebe)"
+      },
+      {
+       "id": "N16.2",
+       "nome": "Divisão como medida (quantas vezes cabe)"
+      },
+      {
+       "id": "N16.3",
+       "nome": "Resto e sua interpretação"
+      },
+      {
+       "id": "N16.4",
+       "nome": "Relação divisão–multiplicação"
+      }
+     ]
+    },
+    {
+     "id": "N17",
+     "nome": "Partes do inteiro pela divisão (metade, terça, quarta, quinta e décima partes)",
+     "anos": [
+      3
+     ],
+     "habilidades_bncc": [
+      "EF03MA09"
+     ],
+     "saeb": [
+      "5N1.7"
+     ],
+     "subconteudos": [
+      {
+       "id": "N17.1",
+       "nome": "Quociente como parte de um todo"
+      },
+      {
+       "id": "N17.2",
+       "nome": "Nomes das partes (meio, terço, quarto, quinto, décimo)"
+      }
+     ]
+    },
+    {
+     "id": "N18",
+     "nome": "Propriedades das operações e relações inversas no cálculo",
+     "anos": [
+      4
+     ],
+     "habilidades_bncc": [
+      "EF04MA04",
+      "EF04MA05"
+     ],
+     "saeb": [
+      "5N1.5",
+      "5N1.6",
+      "SAEB5_D18"
+     ],
+     "subconteudos": [
+      {
+       "id": "N18.1",
+       "nome": "Comutativa e associativa"
+      },
+      {
+       "id": "N18.2",
+       "nome": "Distributiva da multiplicação em relação à adição"
+      },
+      {
+       "id": "N18.3",
+       "nome": "Elemento neutro"
+      },
+      {
+       "id": "N18.4",
+       "nome": "Adição/subtração e multiplicação/divisão como operações inversas"
+      }
+     ]
+    },
+    {
+     "id": "N19",
+     "nome": "Algoritmos da multiplicação e da divisão",
+     "anos": [
+      4,
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF04MA06",
+      "EF04MA07",
+      "EF05MA08",
+      "EF06MA03"
+     ],
+     "saeb": [
+      "5N1.6",
+      "5N2.2",
+      "5N2.4",
+      "SAEB5_D18",
+      "SAEB5_D20",
+      "SAEB9_D19"
+     ],
+     "subconteudos": [
+      {
+       "id": "N19.1",
+       "nome": "Multiplicação por decomposição"
+      },
+      {
+       "id": "N19.2",
+       "nome": "Algoritmo convencional da multiplicação"
+      },
+      {
+       "id": "N19.3",
+       "nome": "Divisão por estimativas sucessivas"
+      },
+      {
+       "id": "N19.4",
+       "nome": "Algoritmo da divisão (chave) com divisor de até dois algarismos"
+      }
+     ]
+    },
+    {
+     "id": "N20",
+     "nome": "Problemas de contagem e princípio multiplicativo",
+     "anos": [
+      4,
+      5,
+      8
+     ],
+     "habilidades_bncc": [
+      "EF04MA08",
+      "EF05MA09",
+      "EF08MA03"
+     ],
+     "saeb": [
+      "5N2.6",
+      "9N2.2"
+     ],
+     "subconteudos": [
+      {
+       "id": "N20.1",
+       "nome": "Combinações de elementos de duas coleções"
+      },
+      {
+       "id": "N20.2",
+       "nome": "Árvore de possibilidades e tabela"
+      },
+      {
+       "id": "N20.3",
+       "nome": "Princípio multiplicativo"
+      },
+      {
+       "id": "N20.4",
+       "nome": "Contagem com restrições"
+      }
+     ]
+    },
+    {
+     "id": "N21",
+     "nome": "Frações unitárias como unidades de medida",
+     "anos": [
+      4
+     ],
+     "habilidades_bncc": [
+      "EF04MA09"
+     ],
+     "saeb": [
+      "5N1.8",
+      "SAEB5_D24"
+     ],
+     "subconteudos": [
+      {
+       "id": "N21.1",
+       "nome": "1/2, 1/3, 1/4, 1/5, 1/10 e 1/100"
+      },
+      {
+       "id": "N21.2",
+       "nome": "Fração unitária na reta numérica"
+      },
+      {
+       "id": "N21.3",
+       "nome": "Quanto maior o denominador, menor a parte"
+      }
+     ]
+    },
+    {
+     "id": "N22",
+     "nome": "Fração: significados parte-todo e quociente; frações maiores que a unidade",
+     "anos": [
+      5,
+      6,
+      7
+     ],
+     "habilidades_bncc": [
+      "EF05MA03",
+      "EF06MA07",
+      "EF07MA08"
+     ],
+     "saeb": [
+      "5N1.1",
+      "5N1.8",
+      "5N2.5",
+      "9N1.7",
+      "9N1.8",
+      "SAEB5_D21",
+      "SAEB5_D24",
+      "SAEB9_D21",
+      "SAEB9_D22",
+      "SAEB9_D23"
+     ],
+     "subconteudos": [
+      {
+       "id": "N22.1",
+       "nome": "Numerador e denominador"
+      },
+      {
+       "id": "N22.2",
+       "nome": "Parte de um todo contínuo e de um conjunto discreto"
+      },
+      {
+       "id": "N22.3",
+       "nome": "Fração como resultado de divisão (3 ÷ 4 = 3/4)"
+      },
+      {
+       "id": "N22.4",
+       "nome": "Frações impróprias e números mistos"
+      },
+      {
+       "id": "N22.5",
+       "nome": "Fração na reta numérica"
+      }
+     ]
+    },
+    {
+     "id": "N23",
+     "nome": "Frações equivalentes e simplificação",
+     "anos": [
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF05MA04",
+      "EF06MA07"
+     ],
+     "saeb": [
+      "5N1.9",
+      "9N1.7",
+      "9N1.8",
+      "SAEB5_D21",
+      "SAEB9_D22",
+      "SAEB9_D23"
+     ],
+     "subconteudos": [
+      {
+       "id": "N23.1",
+       "nome": "Equivalência por representação de área e na reta"
+      },
+      {
+       "id": "N23.2",
+       "nome": "Multiplicar/dividir numerador e denominador pelo mesmo número"
+      },
+      {
+       "id": "N23.3",
+       "nome": "Simplificação e fração irredutível"
+      }
+     ]
+    },
+    {
+     "id": "N24",
+     "nome": "Comparação e ordenação de frações",
+     "anos": [
+      5,
+      6,
+      7
+     ],
+     "habilidades_bncc": [
+      "EF05MA05",
+      "EF06MA07",
+      "EF07MA08"
+     ],
+     "saeb": [
+      "5N1.3",
+      "9N1.7",
+      "9N1.8",
+      "SAEB5_D22",
+      "SAEB9_D21",
+      "SAEB9_D22",
+      "SAEB9_D23"
+     ],
+     "subconteudos": [
+      {
+       "id": "N24.1",
+       "nome": "Mesmo denominador"
+      },
+      {
+       "id": "N24.2",
+       "nome": "Mesmo numerador"
+      },
+      {
+       "id": "N24.3",
+       "nome": "Denominadores diferentes (redução ao mesmo denominador)"
+      },
+      {
+       "id": "N24.4",
+       "nome": "Comparação com referenciais (1/2, 1)"
+      }
+     ]
+    },
+    {
+     "id": "N25",
+     "nome": "Representação decimal: décimos, centésimos e milésimos",
+     "anos": [
+      4,
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF04MA10",
+      "EF05MA02",
+      "EF06MA01"
+     ],
+     "saeb": [
+      "5N1.1",
+      "5N1.3",
+      "9N1.1",
+      "SAEB5_D21",
+      "SAEB5_D22",
+      "SAEB9_D17",
+      "SAEB9_D24"
+     ],
+     "subconteudos": [
+      {
+       "id": "N25.1",
+       "nome": "Extensão do sistema de numeração decimal à direita da vírgula"
+      },
+      {
+       "id": "N25.2",
+       "nome": "Décimos, centésimos e milésimos"
+      },
+      {
+       "id": "N25.3",
+       "nome": "Relação com o sistema monetário (centavos)"
+      },
+      {
+       "id": "N25.4",
+       "nome": "Relação com medidas (cm, mm)"
+      }
+     ]
+    },
+    {
+     "id": "N26",
+     "nome": "Comparação, ordenação e reta numérica de números racionais positivos",
+     "anos": [
+      5,
+      6,
+      7
+     ],
+     "habilidades_bncc": [
+      "EF05MA02",
+      "EF05MA05",
+      "EF06MA01",
+      "EF07MA10"
+     ],
+     "saeb": [
+      "5N1.1",
+      "5N1.3",
+      "9N1.1",
+      "9N1.4",
+      "SAEB5_D22",
+      "SAEB9_D17",
+      "SAEB9_D24"
+     ],
+     "subconteudos": [
+      {
+       "id": "N26.1",
+       "nome": "Comparação de decimais ordem a ordem"
+      },
+      {
+       "id": "N26.2",
+       "nome": "Localização de decimais e frações na reta"
+      },
+      {
+       "id": "N26.3",
+       "nome": "Densidade (sempre há um número entre dois racionais)"
+      }
+     ]
+    },
+    {
+     "id": "N27",
+     "nome": "Relações entre representações fracionária, decimal e percentual",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA08"
+     ],
+     "saeb": [
+      "9N1.9",
+      "SAEB9_D21"
+     ],
+     "subconteudos": [
+      {
+       "id": "N27.1",
+       "nome": "Fração decimal ↔ número decimal"
+      },
+      {
+       "id": "N27.2",
+       "nome": "Conversão de fração em decimal pela divisão"
+      },
+      {
+       "id": "N27.3",
+       "nome": "Fração, decimal e porcentagem como representações do mesmo número"
+      }
+     ]
+    },
+    {
+     "id": "N28",
+     "nome": "Adição e subtração com números decimais",
+     "anos": [
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF05MA07",
+      "EF06MA11"
+     ],
+     "saeb": [
+      "5N1.5",
+      "5N2.1",
+      "5N2.3",
+      "9N2.1",
+      "SAEB5_D23",
+      "SAEB5_D25",
+      "SAEB9_D19",
+      "SAEB9_D25",
+      "SAEB9_D26"
+     ],
+     "subconteudos": [
+      {
+       "id": "N28.1",
+       "nome": "Alinhamento das vírgulas (mesma ordem)"
+      },
+      {
+       "id": "N28.2",
+       "nome": "Cálculo mental com decimais"
+      },
+      {
+       "id": "N28.3",
+       "nome": "Problemas com dinheiro e medidas"
+      }
+     ]
+    },
+    {
+     "id": "N29",
+     "nome": "Multiplicação e divisão com números decimais",
+     "anos": [
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF05MA08",
+      "EF06MA11"
+     ],
+     "saeb": [
+      "5N1.6",
+      "5N2.2",
+      "5N2.4",
+      "9N2.1",
+      "SAEB5_D18",
+      "SAEB5_D20",
+      "SAEB9_D19",
+      "SAEB9_D25",
+      "SAEB9_D26"
+     ],
+     "subconteudos": [
+      {
+       "id": "N29.1",
+       "nome": "Decimal × natural e decimal ÷ natural"
+      },
+      {
+       "id": "N29.2",
+       "nome": "Multiplicação e divisão por 10, 100 e 1000"
+      },
+      {
+       "id": "N29.3",
+       "nome": "Decimal × decimal (posição da vírgula)"
+      },
+      {
+       "id": "N29.4",
+       "nome": "Divisão com quociente decimal"
+      }
+     ]
+    },
+    {
+     "id": "N30",
+     "nome": "Fração de uma quantidade",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA09"
+     ],
+     "saeb": [
+      "9N2.1",
+      "SAEB9_D26"
+     ],
+     "subconteudos": [
+      {
+       "id": "N30.1",
+       "nome": "Fração unitária de uma quantidade (1/4 de 20)"
+      },
+      {
+       "id": "N30.2",
+       "nome": "Fração não unitária de uma quantidade (3/4 de 20)"
+      },
+      {
+       "id": "N30.3",
+       "nome": "Uso da calculadora"
+      }
+     ]
+    },
+    {
+     "id": "N31",
+     "nome": "Adição e subtração de frações",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA10"
+     ],
+     "saeb": [
+      "9N1.5",
+      "9N2.1",
+      "SAEB9_D25",
+      "SAEB9_D26"
+     ],
+     "subconteudos": [
+      {
+       "id": "N31.1",
+       "nome": "Mesmo denominador"
+      },
+      {
+       "id": "N31.2",
+       "nome": "Denominadores diferentes (equivalentes/mmc)"
+      },
+      {
+       "id": "N31.3",
+       "nome": "Números mistos"
+      }
+     ]
+    },
+    {
+     "id": "N32",
+     "nome": "Multiplicação e divisão de frações",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA11",
+      "EF07MA12"
+     ],
+     "saeb": [
+      "9N1.5",
+      "9N2.1",
+      "SAEB9_D25",
+      "SAEB9_D26"
+     ],
+     "subconteudos": [
+      {
+       "id": "N32.1",
+       "nome": "Fração × natural e fração de fração"
+      },
+      {
+       "id": "N32.2",
+       "nome": "Fração × fração"
+      },
+      {
+       "id": "N32.3",
+       "nome": "Divisão de frações (quantas vezes cabe; inverso multiplicativo)"
+      },
+      {
+       "id": "N32.4",
+       "nome": "Propriedades operatórias nos racionais"
+      }
+     ]
+    },
+    {
+     "id": "N33",
+     "nome": "Fração como razão e como operador",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA08",
+      "EF07MA09"
+     ],
+     "saeb": [
+      "SAEB9_D21",
+      "SAEB9_D22"
+     ],
+     "subconteudos": [
+      {
+       "id": "N33.1",
+       "nome": "Razão parte-parte e parte-todo"
+      },
+      {
+       "id": "N33.2",
+       "nome": "Fração como operador multiplicativo"
+      },
+      {
+       "id": "N33.3",
+       "nome": "Comparação de razões"
+      }
+     ]
+    },
+    {
+     "id": "N34",
+     "nome": "Porcentagem: noções e representações (10%, 25%, 50%, 75%, 100%)",
+     "anos": [
+      5
+     ],
+     "habilidades_bncc": [
+      "EF05MA06"
+     ],
+     "saeb": [
+      "5N2.7",
+      "SAEB5_D26"
+     ],
+     "subconteudos": [
+      {
+       "id": "N34.1",
+       "nome": "Porcentagem como fração de denominador 100"
+      },
+      {
+       "id": "N34.2",
+       "nome": "10% = décima parte, 25% = quarta parte, 50% = metade, 75% = três quartos"
+      },
+      {
+       "id": "N34.3",
+       "nome": "Cálculo mental de porcentagens simples"
+      }
+     ]
+    },
+    {
+     "id": "N35",
+     "nome": "Porcentagem por proporcionalidade (sem regra de três)",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA13"
+     ],
+     "saeb": [
+      "9N2.3",
+      "SAEB9_D28"
+     ],
+     "subconteudos": [
+      {
+       "id": "N35.1",
+       "nome": "Cálculo de 1%, 10%, 5% e composições"
+      },
+      {
+       "id": "N35.2",
+       "nome": "Porcentagem de uma quantidade"
+      },
+      {
+       "id": "N35.3",
+       "nome": "Uso de calculadora e educação financeira"
+      }
+     ]
+    },
+    {
+     "id": "N36",
+     "nome": "Acréscimos e decréscimos percentuais simples",
+     "anos": [
+      7,
+      8
+     ],
+     "habilidades_bncc": [
+      "EF07MA02",
+      "EF08MA04"
+     ],
+     "saeb": [
+      "9N2.3",
+      "SAEB9_D28"
+     ],
+     "subconteudos": [
+      {
+       "id": "N36.1",
+       "nome": "Aumento e desconto percentual"
+      },
+      {
+       "id": "N36.2",
+       "nome": "Fator multiplicativo (1,1 para +10%)"
+      },
+      {
+       "id": "N36.3",
+       "nome": "Uso de tecnologias digitais"
+      }
+     ]
+    },
+    {
+     "id": "N37",
+     "nome": "Percentuais sucessivos e taxas percentuais",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA05"
+     ],
+     "saeb": [
+      "9N2.3",
+      "SAEB9_D28"
+     ],
+     "subconteudos": [
+      {
+       "id": "N37.1",
+       "nome": "Aplicação de percentuais sucessivos"
+      },
+      {
+       "id": "N37.2",
+       "nome": "Determinação da taxa percentual"
+      },
+      {
+       "id": "N37.3",
+       "nome": "Juros simples e compostos (contexto de educação financeira)"
+      }
+     ]
+    },
+    {
+     "id": "N38",
+     "nome": "Múltiplos, divisores e critérios de divisibilidade",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA04",
+      "EF06MA05",
+      "EF06MA06"
+     ],
+     "saeb": [
+      "9N1.11",
+      "9N2.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "N38.1",
+       "nome": "Múltiplos de um número"
+      },
+      {
+       "id": "N38.2",
+       "nome": "Divisores de um número"
+      },
+      {
+       "id": "N38.3",
+       "nome": "Relações 'é múltiplo de', 'é divisor de', 'é fator de'"
+      },
+      {
+       "id": "N38.4",
+       "nome": "Critérios de divisibilidade (2, 3, 4, 5, 6, 8, 9, 10, 100, 1000)"
+      },
+      {
+       "id": "N38.5",
+       "nome": "Paridade"
+      }
+     ]
+    },
+    {
+     "id": "N39",
+     "nome": "Números primos e compostos; decomposição em fatores primos",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA05"
+     ],
+     "saeb": [
+      "9N1.11"
+     ],
+     "subconteudos": [
+      {
+       "id": "N39.1",
+       "nome": "Definição de número primo"
+      },
+      {
+       "id": "N39.2",
+       "nome": "Crivo de Eratóstenes"
+      },
+      {
+       "id": "N39.3",
+       "nome": "Decomposição em fatores primos"
+      },
+      {
+       "id": "N39.4",
+       "nome": "1 não é primo nem composto"
+      }
+     ]
+    },
+    {
+     "id": "N40",
+     "nome": "Máximo divisor comum e mínimo múltiplo comum",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA01"
+     ],
+     "saeb": [
+      "9N2.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "N40.1",
+       "nome": "Divisores e múltiplos comuns"
+      },
+      {
+       "id": "N40.2",
+       "nome": "mdc e mmc por listagem e por decomposição"
+      },
+      {
+       "id": "N40.3",
+       "nome": "Problemas de encontros periódicos e partilhas"
+      }
+     ]
+    },
+    {
+     "id": "N41",
+     "nome": "Potenciação com números naturais e racionais",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA03",
+      "EF06MA11"
+     ],
+     "saeb": [
+      "9N2.1",
+      "SAEB9_D19",
+      "SAEB9_D25",
+      "SAEB9_D26"
+     ],
+     "subconteudos": [
+      {
+       "id": "N41.1",
+       "nome": "Potência como multiplicação de fatores iguais"
+      },
+      {
+       "id": "N41.2",
+       "nome": "Base e expoente"
+      },
+      {
+       "id": "N41.3",
+       "nome": "Quadrados e cubos"
+      },
+      {
+       "id": "N41.4",
+       "nome": "Potências de 10"
+      }
+     ]
+    },
+    {
+     "id": "N42",
+     "nome": "Estimativas e arredondamento",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA12"
+     ],
+     "saeb": [
+      "9N1.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "N42.1",
+       "nome": "Arredondamento para múltiplos de 10, 100, 1000"
+      },
+      {
+       "id": "N42.2",
+       "nome": "Estimativa do resultado de operações"
+      },
+      {
+       "id": "N42.3",
+       "nome": "Ordem de grandeza"
+      }
+     ]
+    },
+    {
+     "id": "N43",
+     "nome": "Algoritmos e fluxogramas na resolução de problemas",
+     "anos": [
+      6,
+      7
+     ],
+     "habilidades_bncc": [
+      "EF06MA04",
+      "EF07MA05",
+      "EF07MA06",
+      "EF07MA07"
+     ],
+     "saeb": [],
+     "subconteudos": [
+      {
+       "id": "N43.1",
+       "nome": "Algoritmo em linguagem natural"
+      },
+      {
+       "id": "N43.2",
+       "nome": "Fluxograma (início, decisão, repetição, fim)"
+      },
+      {
+       "id": "N43.3",
+       "nome": "Diferentes algoritmos para um mesmo problema"
+      },
+      {
+       "id": "N43.4",
+       "nome": "Problemas de mesma estrutura"
+      }
+     ]
+    },
+    {
+     "id": "N44",
+     "nome": "Números inteiros: significado, ordenação e reta numérica",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA03"
+     ],
+     "saeb": [
+      "SAEB9_D16"
+     ],
+     "subconteudos": [
+      {
+       "id": "N44.1",
+       "nome": "Números negativos em contextos (temperatura, saldo, altitude)"
+      },
+      {
+       "id": "N44.2",
+       "nome": "Simétrico e módulo"
+      },
+      {
+       "id": "N44.3",
+       "nome": "Ordenação de inteiros"
+      },
+      {
+       "id": "N44.4",
+       "nome": "Reta numérica com negativos"
+      }
+     ]
+    },
+    {
+     "id": "N45",
+     "nome": "Operações com números inteiros",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA04"
+     ],
+     "saeb": [
+      "9N1.5",
+      "SAEB9_D18",
+      "SAEB9_D20"
+     ],
+     "subconteudos": [
+      {
+       "id": "N45.1",
+       "nome": "Adição e subtração (deslocamentos na reta)"
+      },
+      {
+       "id": "N45.2",
+       "nome": "Subtração como adição do oposto"
+      },
+      {
+       "id": "N45.3",
+       "nome": "Multiplicação e divisão (regra de sinais)"
+      },
+      {
+       "id": "N45.4",
+       "nome": "Expressões numéricas com inteiros"
+      }
+     ]
+    },
+    {
+     "id": "N46",
+     "nome": "Operações com números racionais (positivos e negativos)",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA10",
+      "EF07MA11",
+      "EF07MA12"
+     ],
+     "saeb": [
+      "9N1.4",
+      "9N1.5",
+      "9N2.1",
+      "SAEB9_D17",
+      "SAEB9_D25",
+      "SAEB9_D26"
+     ],
+     "subconteudos": [
+      {
+       "id": "N46.1",
+       "nome": "Racionais negativos na reta"
+      },
+      {
+       "id": "N46.2",
+       "nome": "Quatro operações com racionais"
+      },
+      {
+       "id": "N46.3",
+       "nome": "Expressões numéricas com frações e decimais"
+      },
+      {
+       "id": "N46.4",
+       "nome": "Resolução de problemas"
+      }
+     ]
+    },
+    {
+     "id": "N47",
+     "nome": "Potências de expoente inteiro e propriedades",
+     "anos": [
+      8
+     ],
+     "habilidades_bncc": [
+      "EF08MA01"
+     ],
+     "saeb": [
+      "9N1.6",
+      "9N2.1",
+      "SAEB9_D18"
+     ],
+     "subconteudos": [
+      {
+       "id": "N47.1",
+       "nome": "Propriedades (produto e quociente de mesma base, potência de potência)"
+      },
+      {
+       "id": "N47.2",
+       "nome": "Expoente zero"
+      },
+      {
+       "id": "N47.3",
+       "nome": "Expoente negativo"
+      },
+      {
+       "id": "N47.4",
+       "nome": "Potências de base negativa"
+      }
+     ]
+    },
+    {
+     "id": "N48",
+     "nome": "Notação científica",
+     "anos": [
+      8,
+      9
+     ],
+     "habilidades_bncc": [
+      "EF08MA01",
+      "EF09MA04"
+     ],
+     "saeb": [
+      "9N1.6",
+      "9N2.1",
+      "SAEB9_D18"
+     ],
+     "subconteudos": [
+      {
+       "id": "N48.1",
+       "nome": "Forma a × 10ⁿ com 1 ≤ a < 10"
+      },
+      {
+       "id": "N48.2",
+       "nome": "Números muito grandes e muito pequenos"
+      },
+      {
+       "id": "N48.3",
+       "nome": "Operações em notação científica"
+      }
+     ]
+    },
+    {
+     "id": "N49",
+     "nome": "Radiciação e relação com potenciação; expoente fracionário",
+     "anos": [
+      8,
+      9
+     ],
+     "habilidades_bncc": [
+      "EF08MA02",
+      "EF09MA03"
+     ],
+     "saeb": [
+      "9N1.5",
+      "9N1.6",
+      "SAEB9_D27"
+     ],
+     "subconteudos": [
+      {
+       "id": "N49.1",
+       "nome": "Raiz quadrada e cúbica como operação inversa"
+      },
+      {
+       "id": "N49.2",
+       "nome": "Quadrados perfeitos e estimativa de raízes"
+      },
+      {
+       "id": "N49.3",
+       "nome": "Raiz como potência de expoente fracionário"
+      },
+      {
+       "id": "N49.4",
+       "nome": "Propriedades de radicais"
+      }
+     ]
+    },
+    {
+     "id": "N50",
+     "nome": "Dízimas periódicas e fração geratriz",
+     "anos": [
+      8
+     ],
+     "habilidades_bncc": [
+      "EF08MA05"
+     ],
+     "saeb": [
+      "9N1.10"
+     ],
+     "subconteudos": [
+      {
+       "id": "N50.1",
+       "nome": "Período e anteperíodo"
+      },
+      {
+       "id": "N50.2",
+       "nome": "Dízimas originadas de frações"
+      },
+      {
+       "id": "N50.3",
+       "nome": "Procedimento para obter a fração geratriz"
+      }
+     ]
+    },
+    {
+     "id": "N51",
+     "nome": "Números irracionais",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA01",
+      "EF09MA02"
+     ],
+     "saeb": [
+      "9N1.3",
+      "9N1.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "N51.1",
+       "nome": "Segmentos incomensuráveis (diagonal do quadrado)"
+      },
+      {
+       "id": "N51.2",
+       "nome": "Representação decimal infinita não periódica"
+      },
+      {
+       "id": "N51.3",
+       "nome": "π e √2 como exemplos"
+      },
+      {
+       "id": "N51.4",
+       "nome": "Localização aproximada na reta"
+      }
+     ]
+    },
+    {
+     "id": "N52",
+     "nome": "Números reais: reta, operações e problemas",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA02",
+      "EF09MA03",
+      "EF09MA04"
+     ],
+     "saeb": [
+      "9N1.3",
+      "9N1.4",
+      "9N1.5",
+      "9N1.6",
+      "9N2.1",
+      "SAEB9_D27"
+     ],
+     "subconteudos": [
+      {
+       "id": "N52.1",
+       "nome": "Conjunto dos reais e subconjuntos (N, Z, Q, I)"
+      },
+      {
+       "id": "N52.2",
+       "nome": "Reta real"
+      },
+      {
+       "id": "N52.3",
+       "nome": "Operações com reais e aproximações"
+      },
+      {
+       "id": "N52.4",
+       "nome": "Problemas com notação científica"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "eixo": "Álgebra",
+   "objetos_conhecimento": [
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Padrões figurais e numéricos: investigação de regularidades ou padrões em sequências",
+     "habilidades": [
+      "EF01MA09"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Sequências recursivas: observação de regras usadas utilizadas em seriações numéricas (mais 1, mais 2, menos 1, menos 2, por exemplo)",
+     "habilidades": [
+      "EF01MA10"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Construção de sequências repetitivas e de sequências recursivas",
+     "habilidades": [
+      "EF02MA09"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Identificação de regularidade de sequências e determinação de elementos ausentes na sequência",
+     "habilidades": [
+      "EF02MA10",
+      "EF02MA11"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Identificação e descrição de regularidades em sequências numéricas recursivas",
+     "habilidades": [
+      "EF03MA10"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Relação de igualdade",
+     "habilidades": [
+      "EF03MA11"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Sequência numérica recursiva formada por múltiplos de um número natural",
+     "habilidades": [
+      "EF04MA11"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Sequência numérica recursiva formada por números que deixam o mesmo resto ao ser divididos por um mesmo número natural diferente de zero",
+     "habilidades": [
+      "EF04MA12"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Relações entre adição e subtração e entre multiplicação e divisão",
+     "habilidades": [
+      "EF04MA13"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Propriedades da igualdade",
+     "habilidades": [
+      "EF04MA14",
+      "EF04MA15"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Propriedades da igualdade e noção de equivalência",
+     "habilidades": [
+      "EF05MA10",
+      "EF05MA11"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Grandezas diretamente proporcionais",
+     "habilidades": [
+      "EF05MA12",
+      "EF05MA13"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Problemas envolvendo a partição de um todo em duas partes proporcionais",
+     "habilidades": [
+      "EF05MA12",
+      "EF05MA13"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Propriedades da igualdade",
+     "habilidades": [
+      "EF06MA14"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Problemas que tratam da partição de um todo em duas partes desiguais, envolvendo razões entre as partes e entre uma das partes e o todo",
+     "habilidades": [
+      "EF06MA15"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Linguagem algébrica: variável e incógnita",
+     "habilidades": [
+      "EF07MA13",
+      "EF07MA14",
+      "EF07MA15"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Equivalência de expressões algébricas: identificação da regularidade de uma sequência numérica",
+     "habilidades": [
+      "EF07MA16"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Problemas envolvendo grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+     "habilidades": [
+      "EF07MA17"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Equações polinomiais do 1º grau",
+     "habilidades": [
+      "EF07MA18"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Valor numérico de expressões algébricas",
+     "habilidades": [
+      "EF08MA06"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Associação de uma equação linear de 1º grau a uma reta no plano cartesiano",
+     "habilidades": [
+      "EF08MA07"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Sistema de equações polinomiais de 1º grau: resolução algébrica e representação no plano cartesiano",
+     "habilidades": [
+      "EF08MA08"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Equação polinomial de 2º grau do tipo ax2 = b",
+     "habilidades": [
+      "EF08MA09"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Sequências recursivas e não recursivas",
+     "habilidades": [
+      "EF08MA10",
+      "EF08MA11"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Variação de grandezas: diretamente proporcionais, inversamente proporcionais ou não proporcionais",
+     "habilidades": [
+      "EF08MA12",
+      "EF08MA13"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Funções: representações numérica, algébrica e gráfica",
+     "habilidades": [
+      "EF09MA06"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Razão entre grandezas de espécies diferentes",
+     "habilidades": [
+      "EF09MA07"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Grandezas diretamente proporcionais e grandezas inversamente proporcionais",
+     "habilidades": [
+      "EF09MA08"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Expressões algébricas: fatoração e produtos notáveis",
+     "habilidades": [
+      "EF09MA09"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Resolução de equações polinomiais do 2º grau por meio de fatorações",
+     "habilidades": [
+      "EF09MA09"
+     ]
+    }
+   ],
+   "conteudos": [
+    {
+     "id": "A01",
+     "nome": "Classificação e ordenação por atributos",
+     "anos": [
+      1
+     ],
+     "habilidades_bncc": [
+      "EF01MA09"
+     ],
+     "saeb": [
+      "2A1.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "A01.1",
+       "nome": "Atributos (cor, forma, tamanho, medida)"
+      },
+      {
+       "id": "A01.2",
+       "nome": "Critério de classificação"
+      },
+      {
+       "id": "A01.3",
+       "nome": "Ordenação segundo um atributo"
+      }
+     ]
+    },
+    {
+     "id": "A02",
+     "nome": "Sequências repetitivas (padrões)",
+     "anos": [
+      1,
+      2
+     ],
+     "habilidades_bncc": [
+      "EF01MA10",
+      "EF02MA10",
+      "EF02MA11"
+     ],
+     "saeb": [
+      "2A1.2",
+      "2A1.3",
+      "2A1.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "A02.1",
+       "nome": "Unidade que se repete"
+      },
+      {
+       "id": "A02.2",
+       "nome": "Descrição do padrão com palavras, símbolos ou desenhos"
+      },
+      {
+       "id": "A02.3",
+       "nome": "Elementos ausentes"
+      }
+     ]
+    },
+    {
+     "id": "A03",
+     "nome": "Sequências recursivas de números naturais",
+     "anos": [
+      1,
+      2,
+      3
+     ],
+     "habilidades_bncc": [
+      "EF01MA10",
+      "EF02MA09",
+      "EF02MA10",
+      "EF02MA11",
+      "EF03MA10"
+     ],
+     "saeb": [
+      "2A1.2",
+      "2A1.3",
+      "2A1.4",
+      "5A1.1",
+      "5A1.2",
+      "5A1.3"
+     ],
+     "subconteudos": [
+      {
+       "id": "A03.1",
+       "nome": "Regra de formação (mais 1, mais 2, menos 1...)"
+      },
+      {
+       "id": "A03.2",
+       "nome": "Sequências crescentes e decrescentes"
+      },
+      {
+       "id": "A03.3",
+       "nome": "Adições ou subtrações sucessivas por um mesmo número"
+      },
+      {
+       "id": "A03.4",
+       "nome": "Elementos ausentes"
+      }
+     ]
+    },
+    {
+     "id": "A04",
+     "nome": "Sequências de múltiplos e regularidade dos restos",
+     "anos": [
+      4
+     ],
+     "habilidades_bncc": [
+      "EF04MA11",
+      "EF04MA12"
+     ],
+     "saeb": [
+      "5A1.1",
+      "5A1.2",
+      "5A1.3"
+     ],
+     "subconteudos": [
+      {
+       "id": "A04.1",
+       "nome": "Sequência dos múltiplos de um número"
+      },
+      {
+       "id": "A04.2",
+       "nome": "Números que deixam o mesmo resto na divisão"
+      },
+      {
+       "id": "A04.3",
+       "nome": "Investigação com calculadora"
+      }
+     ]
+    },
+    {
+     "id": "A05",
+     "nome": "Ideia de igualdade (equivalência)",
+     "anos": [
+      3
+     ],
+     "habilidades_bncc": [
+      "EF03MA11"
+     ],
+     "saeb": [
+      "5A1.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "A05.1",
+       "nome": "Sinal de = como relação de equivalência (não 'dá o resultado')"
+      },
+      {
+       "id": "A05.2",
+       "nome": "Diferentes sentenças com mesma soma ou diferença"
+      }
+     ]
+    },
+    {
+     "id": "A06",
+     "nome": "Relações inversas entre as operações",
+     "anos": [
+      4
+     ],
+     "habilidades_bncc": [
+      "EF04MA13"
+     ],
+     "saeb": [
+      "5A1.5"
+     ],
+     "subconteudos": [
+      {
+       "id": "A06.1",
+       "nome": "Adição e subtração como inversas"
+      },
+      {
+       "id": "A06.2",
+       "nome": "Multiplicação e divisão como inversas"
+      },
+      {
+       "id": "A06.3",
+       "nome": "Uso da calculadora para verificar"
+      }
+     ]
+    },
+    {
+     "id": "A07",
+     "nome": "Propriedades da igualdade (princípio de equivalência)",
+     "anos": [
+      4,
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF04MA14",
+      "EF05MA10",
+      "EF06MA14"
+     ],
+     "saeb": [
+      "5A1.4",
+      "5A1.5",
+      "9A1.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "A07.1",
+       "nome": "Somar/subtrair o mesmo número nos dois membros"
+      },
+      {
+       "id": "A07.2",
+       "nome": "Multiplicar/dividir os dois membros pelo mesmo número"
+      },
+      {
+       "id": "A07.3",
+       "nome": "Igualdade preservada"
+      }
+     ]
+    },
+    {
+     "id": "A08",
+     "nome": "Termo desconhecido em sentenças matemáticas",
+     "anos": [
+      4,
+      5
+     ],
+     "habilidades_bncc": [
+      "EF04MA15",
+      "EF05MA11"
+     ],
+     "saeb": [
+      "5A1.5",
+      "5A1.6"
+     ],
+     "subconteudos": [
+      {
+       "id": "A08.1",
+       "nome": "Sentenças com lacuna (□ + 7 = 15)"
+      },
+      {
+       "id": "A08.2",
+       "nome": "Tradução de problemas em sentença com termo desconhecido"
+      },
+      {
+       "id": "A08.3",
+       "nome": "Resolução por operação inversa ou tentativa e verificação"
+      }
+     ]
+    },
+    {
+     "id": "A09",
+     "nome": "Proporcionalidade direta (noção)",
+     "anos": [
+      5
+     ],
+     "habilidades_bncc": [
+      "EF05MA12"
+     ],
+     "saeb": [
+      "5A2.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "A09.1",
+       "nome": "Relação quantidade × preço"
+      },
+      {
+       "id": "A09.2",
+       "nome": "Receitas e escalas simples"
+      },
+      {
+       "id": "A09.3",
+       "nome": "Tabelas de proporcionalidade (dobro → dobro)"
+      }
+     ]
+    },
+    {
+     "id": "A10",
+     "nome": "Partilha em partes desiguais e razão entre as partes",
+     "anos": [
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF05MA13",
+      "EF06MA15"
+     ],
+     "saeb": [
+      "5A2.2",
+      "9A2.1",
+      "SAEB5_D20"
+     ],
+     "subconteudos": [
+      {
+       "id": "A10.1",
+       "nome": "Partilha com uma parte o dobro/triplo da outra"
+      },
+      {
+       "id": "A10.2",
+       "nome": "Razão entre as partes e entre parte e todo"
+      },
+      {
+       "id": "A10.3",
+       "nome": "Relações aditivas e multiplicativas na partilha"
+      }
+     ]
+    },
+    {
+     "id": "A11",
+     "nome": "Linguagem algébrica: variável e incógnita",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA13"
+     ],
+     "saeb": [
+      "9A1.2",
+      "9A1.3",
+      "SAEB9_D33"
+     ],
+     "subconteudos": [
+      {
+       "id": "A11.1",
+       "nome": "Letra como incógnita (valor fixo desconhecido)"
+      },
+      {
+       "id": "A11.2",
+       "nome": "Letra como variável (relação entre grandezas)"
+      },
+      {
+       "id": "A11.3",
+       "nome": "Tradução da linguagem natural para a algébrica"
+      }
+     ]
+    },
+    {
+     "id": "A12",
+     "nome": "Expressões algébricas para regularidades de sequências",
+     "anos": [
+      7,
+      8
+     ],
+     "habilidades_bncc": [
+      "EF07MA14",
+      "EF07MA15",
+      "EF08MA10",
+      "EF08MA11"
+     ],
+     "saeb": [
+      "9A1.3",
+      "SAEB9_D32"
+     ],
+     "subconteudos": [
+      {
+       "id": "A12.1",
+       "nome": "Sequências recursivas e não recursivas"
+      },
+      {
+       "id": "A12.2",
+       "nome": "Termo geral em função da posição"
+      },
+      {
+       "id": "A12.3",
+       "nome": "Fluxograma que gera a sequência"
+      },
+      {
+       "id": "A12.4",
+       "nome": "Recursão em outras áreas"
+      }
+     ]
+    },
+    {
+     "id": "A13",
+     "nome": "Equivalência de expressões algébricas",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA16"
+     ],
+     "saeb": [
+      "9A1.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "A13.1",
+       "nome": "Expressões diferentes para a mesma regularidade"
+      },
+      {
+       "id": "A13.2",
+       "nome": "Verificação por substituição"
+      },
+      {
+       "id": "A13.3",
+       "nome": "Equivalência via propriedades das operações"
+      }
+     ]
+    },
+    {
+     "id": "A14",
+     "nome": "Grandezas diretamente e inversamente proporcionais",
+     "anos": [
+      7,
+      8,
+      9
+     ],
+     "habilidades_bncc": [
+      "EF07MA17",
+      "EF08MA12",
+      "EF08MA13",
+      "EF09MA08"
+     ],
+     "saeb": [
+      "9A2.1",
+      "SAEB9_D29"
+     ],
+     "subconteudos": [
+      {
+       "id": "A14.1",
+       "nome": "Tabelas e sentenças algébricas de proporcionalidade"
+      },
+      {
+       "id": "A14.2",
+       "nome": "Proporcionalidade inversa (produto constante)"
+      },
+      {
+       "id": "A14.3",
+       "nome": "Grandezas não proporcionais"
+      },
+      {
+       "id": "A14.4",
+       "nome": "Gráfico de grandezas proporcionais"
+      }
+     ]
+    },
+    {
+     "id": "A15",
+     "nome": "Equações polinomiais do 1º grau",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA18"
+     ],
+     "saeb": [
+      "9A1.1",
+      "9A1.2",
+      "SAEB9_D33"
+     ],
+     "subconteudos": [
+      {
+       "id": "A15.1",
+       "nome": "Equação ax + b = c"
+      },
+      {
+       "id": "A15.2",
+       "nome": "Resolução pelas propriedades da igualdade"
+      },
+      {
+       "id": "A15.3",
+       "nome": "Verificação da solução"
+      },
+      {
+       "id": "A15.4",
+       "nome": "Problemas representados por equações"
+      }
+     ]
+    },
+    {
+     "id": "A16",
+     "nome": "Valor numérico de expressões algébricas",
+     "anos": [
+      8
+     ],
+     "habilidades_bncc": [
+      "EF08MA06"
+     ],
+     "saeb": [
+      "9A2.2",
+      "SAEB9_D30"
+     ],
+     "subconteudos": [
+      {
+       "id": "A16.1",
+       "nome": "Substituição de variáveis"
+      },
+      {
+       "id": "A16.2",
+       "nome": "Ordem das operações"
+      },
+      {
+       "id": "A16.3",
+       "nome": "Uso das propriedades das operações"
+      },
+      {
+       "id": "A16.4",
+       "nome": "Fórmulas de outras áreas"
+      }
+     ]
+    },
+    {
+     "id": "A17",
+     "nome": "Cálculo algébrico: termos semelhantes e propriedade distributiva",
+     "anos": [
+      8,
+      9
+     ],
+     "habilidades_bncc": [
+      "EF08MA06",
+      "EF09MA09"
+     ],
+     "saeb": [
+      "9A1.4",
+      "9A1.6",
+      "9A1.7",
+      "9A2.2",
+      "9A2.4",
+      "SAEB9_D30",
+      "SAEB9_D31"
+     ],
+     "subconteudos": [
+      {
+       "id": "A17.1",
+       "nome": "Redução de termos semelhantes"
+      },
+      {
+       "id": "A17.2",
+       "nome": "Distributiva com expressões algébricas"
+      },
+      {
+       "id": "A17.3",
+       "nome": "Multiplicação de polinômios simples"
+      }
+     ]
+    },
+    {
+     "id": "A18",
+     "nome": "Equação linear com duas incógnitas e reta no plano cartesiano",
+     "anos": [
+      8
+     ],
+     "habilidades_bncc": [
+      "EF08MA07"
+     ],
+     "saeb": [
+      "9A1.5",
+      "SAEB9_D35",
+      "SAEB9_D9"
+     ],
+     "subconteudos": [
+      {
+       "id": "A18.1",
+       "nome": "Pares ordenados que satisfazem a equação"
+      },
+      {
+       "id": "A18.2",
+       "nome": "Infinitas soluções"
+      },
+      {
+       "id": "A18.3",
+       "nome": "Gráfico da equação é uma reta"
+      }
+     ]
+    },
+    {
+     "id": "A19",
+     "nome": "Sistemas de equações do 1º grau com duas incógnitas",
+     "anos": [
+      8
+     ],
+     "habilidades_bncc": [
+      "EF08MA08"
+     ],
+     "saeb": [
+      "9A1.2",
+      "9A2.3",
+      "SAEB9_D34",
+      "SAEB9_D35"
+     ],
+     "subconteudos": [
+      {
+       "id": "A19.1",
+       "nome": "Modelagem com duas condições"
+      },
+      {
+       "id": "A19.2",
+       "nome": "Método da substituição"
+      },
+      {
+       "id": "A19.3",
+       "nome": "Método da adição"
+      },
+      {
+       "id": "A19.4",
+       "nome": "Interpretação gráfica (interseção de retas)"
+      }
+     ]
+    },
+    {
+     "id": "A20",
+     "nome": "Equação do 2º grau do tipo ax² = b",
+     "anos": [
+      8
+     ],
+     "habilidades_bncc": [
+      "EF08MA09"
+     ],
+     "saeb": [
+      "9A1.6",
+      "9A1.7",
+      "9A2.4",
+      "SAEB9_D31"
+     ],
+     "subconteudos": [
+      {
+       "id": "A20.1",
+       "nome": "Isolar x²"
+      },
+      {
+       "id": "A20.2",
+       "nome": "Duas soluções simétricas"
+      },
+      {
+       "id": "A20.3",
+       "nome": "Uso de tecnologias"
+      }
+     ]
+    },
+    {
+     "id": "A21",
+     "nome": "Produtos notáveis e fatoração",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA09"
+     ],
+     "saeb": [
+      "9A1.4",
+      "9A1.6",
+      "9A1.7",
+      "9A2.4",
+      "SAEB9_D31"
+     ],
+     "subconteudos": [
+      {
+       "id": "A21.1",
+       "nome": "Quadrado da soma e da diferença"
+      },
+      {
+       "id": "A21.2",
+       "nome": "Produto da soma pela diferença"
+      },
+      {
+       "id": "A21.3",
+       "nome": "Fator comum em evidência"
+      },
+      {
+       "id": "A21.4",
+       "nome": "Trinômio quadrado perfeito e diferença de quadrados"
+      }
+     ]
+    },
+    {
+     "id": "A22",
+     "nome": "Equações do 2º grau por fatoração",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA09"
+     ],
+     "saeb": [
+      "9A1.4",
+      "9A1.6",
+      "9A1.7",
+      "9A2.4",
+      "SAEB9_D31"
+     ],
+     "subconteudos": [
+      {
+       "id": "A22.1",
+       "nome": "Produto nulo (ab = 0 ⇒ a = 0 ou b = 0)"
+      },
+      {
+       "id": "A22.2",
+       "nome": "Resolução por fator comum e por produtos notáveis"
+      },
+      {
+       "id": "A22.3",
+       "nome": "Problemas modelados por equações do 2º grau"
+      }
+     ]
+    },
+    {
+     "id": "A23",
+     "nome": "Inequações do 1º grau (presente no Saeb, sem habilidade específica na BNCC EF)",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [],
+     "saeb": [
+      "9A1.2",
+      "SAEB9_D33"
+     ],
+     "subconteudos": [
+      {
+       "id": "A23.1",
+       "nome": "Desigualdades e propriedades"
+      },
+      {
+       "id": "A23.2",
+       "nome": "Inversão do sinal ao multiplicar por negativo"
+      }
+     ]
+    },
+    {
+     "id": "A24",
+     "nome": "Funções: dependência unívoca e representações",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA06"
+     ],
+     "saeb": [
+      "9A1.8",
+      "9A2.5"
+     ],
+     "subconteudos": [
+      {
+       "id": "A24.1",
+       "nome": "Variável dependente e independente"
+      },
+      {
+       "id": "A24.2",
+       "nome": "Representações numérica (tabela), algébrica (lei) e gráfica"
+      },
+      {
+       "id": "A24.3",
+       "nome": "Função afim e linear como exemplos"
+      }
+     ]
+    },
+    {
+     "id": "A25",
+     "nome": "Razão entre grandezas de espécies diferentes",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA07"
+     ],
+     "saeb": [
+      "9A2.1",
+      "SAEB9_D29"
+     ],
+     "subconteudos": [
+      {
+       "id": "A25.1",
+       "nome": "Velocidade média"
+      },
+      {
+       "id": "A25.2",
+       "nome": "Densidade demográfica"
+      },
+      {
+       "id": "A25.3",
+       "nome": "Consumo e outras taxas"
+      }
+     ]
+    },
+    {
+     "id": "A26",
+     "nome": "Proporcionalidade com várias grandezas: escalas, divisão proporcional e taxa de variação",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA08"
+     ],
+     "saeb": [
+      "9A2.1",
+      "SAEB9_D29"
+     ],
+     "subconteudos": [
+      {
+       "id": "A26.1",
+       "nome": "Escalas em mapas e plantas"
+      },
+      {
+       "id": "A26.2",
+       "nome": "Divisão em partes proporcionais"
+      },
+      {
+       "id": "A26.3",
+       "nome": "Taxa de variação"
+      },
+      {
+       "id": "A26.4",
+       "nome": "Proporcionalidade com mais de duas grandezas"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "eixo": "Geometria",
+   "objetos_conhecimento": [
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Localização de objetos e de pessoas no espaço, utilizando diversos pontos de referência e vocabulário apropriado",
+     "habilidades": [
+      "EF01MA11",
+      "EF01MA12"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Figuras geométricas espaciais: reconhecimento e relações com objetos familiares do mundo físico",
+     "habilidades": [
+      "EF01MA13"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Figuras geométricas planas: reconhecimento do formato das faces de figuras geométricas espaciais",
+     "habilidades": [
+      "EF01MA14"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Localização e movimentação de pessoas e objetos no espaço, segundo pontos de referência, e indicação de mudanças de direção e sentido",
+     "habilidades": [
+      "EF02MA12"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Esboço de roteiros e de plantas simples",
+     "habilidades": [
+      "EF02MA13"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Figuras geométricas espaciais (cubo, bloco retangular, pirâmide, cone, cilindro e esfera): reconhecimento e características",
+     "habilidades": [
+      "EF02MA14"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Figuras geométricas planas (círculo, quadrado, retângulo e triângulo): reconhecimento e características",
+     "habilidades": [
+      "EF02MA15"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Localização e movimentação: representação de objetos e pontos de referência",
+     "habilidades": [
+      "EF03MA12"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Figuras geométricas espaciais (cubo, bloco retangular, pirâmide, cone, cilindro e esfera): reconhecimento, análise de características e planificações",
+     "habilidades": [
+      "EF03MA13",
+      "EF03MA14"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Figuras geométricas planas (triângulo, quadrado, retângulo, trapézio e paralelogramo): reconhecimento e análise de características",
+     "habilidades": [
+      "EF03MA15"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Congruência de figuras geométricas planas",
+     "habilidades": [
+      "EF03MA16"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Localização e movimentação: pontos de referência, direção e sentido",
+     "habilidades": [
+      "EF04MA16"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Paralelismo e perpendicularismo",
+     "habilidades": [
+      "EF04MA16"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Figuras geométricas espaciais (prismas e pirâmides): reconhecimento, representações, planificações e características",
+     "habilidades": [
+      "EF04MA17"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Ângulos retos e não retos: uso de dobraduras, esquadros e softwares",
+     "habilidades": [
+      "EF04MA18"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Simetria de reflexão",
+     "habilidades": [
+      "EF04MA19"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Plano cartesiano: coordenadas cartesianas (1º quadrante) e representação de deslocamentos no plano cartesiano",
+     "habilidades": [
+      "EF05MA14",
+      "EF05MA15"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Figuras geométricas espaciais: reconhecimento, representações, planificações e características",
+     "habilidades": [
+      "EF05MA16"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Figuras geométricas planas: características, representações e ângulos",
+     "habilidades": [
+      "EF05MA17"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Ampliação e redução de figuras poligonais em malhas quadriculadas: reconhecimento da congruência dos ângulos e da proporcionalidade dos lados correspondentes",
+     "habilidades": [
+      "EF05MA18"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Plano cartesiano: associação dos vértices de um polígono a pares ordenados",
+     "habilidades": [
+      "EF06MA16"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Prismas e pirâmides: planificações e relações entre seus elementos (vértices, faces e arestas)",
+     "habilidades": [
+      "EF06MA17"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Polígonos: classificações quanto ao número de vértices, às medidas de lados e ângulos e ao paralelismo e perpendicularismo dos lados",
+     "habilidades": [
+      "EF06MA18",
+      "EF06MA19",
+      "EF06MA20"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Construção de figuras semelhantes: ampliação e redução de figuras planas em malhas quadriculadas",
+     "habilidades": [
+      "EF06MA21"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Construção de retas paralelas e perpendiculares, fazendo uso de réguas, esquadros e softwares",
+     "habilidades": [
+      "EF06MA22",
+      "EF06MA23"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Transformações geométricas de polígonos no plano cartesiano: multiplicação das coordenadas por um número inteiro e obtenção de simétricos em relação aos eixos e à origem",
+     "habilidades": [
+      "EF07MA19",
+      "EF07MA20"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Simetrias de translação, rotação e reflexão",
+     "habilidades": [
+      "EF07MA21"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "A circunferência como lugar geométrico",
+     "habilidades": [
+      "EF07MA22"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Relações entre os ângulos formados por retas paralelas intersectadas por uma transversal",
+     "habilidades": [
+      "EF07MA23"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Triângulos: construção, condição de existência e soma das medidas dos ângulos internos",
+     "habilidades": [
+      "EF07MA24",
+      "EF07MA25",
+      "EF07MA26"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Polígonos regulares: quadrado e triângulo equilátero",
+     "habilidades": [
+      "EF07MA27",
+      "EF07MA28"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Congruência de triângulos e demonstrações de propriedades de quadriláteros",
+     "habilidades": [
+      "EF08MA14"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Construções geométricas: ângulos de 90°, 60°, 45° e 30° e polígonos regulares",
+     "habilidades": [
+      "EF08MA15",
+      "EF08MA16"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Mediatriz e bissetriz como lugares geométricos: construção e problemas",
+     "habilidades": [
+      "EF08MA17"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Transformações geométricas: simetrias de translação, reflexão e rotação",
+     "habilidades": [
+      "EF08MA18"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Demonstrações de relações entre os ângulos formados por retas paralelas intersectadas por uma transversal",
+     "habilidades": [
+      "EF09MA10"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Relações entre arcos e ângulos na circunferência de um círculo",
+     "habilidades": [
+      "EF09MA11"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Semelhança de triângulos",
+     "habilidades": [
+      "EF09MA12"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Relações métricas no triângulo retângulo",
+     "habilidades": [
+      "EF09MA13",
+      "EF09MA14"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Teorema de Pitágoras: verificações experimentais e demonstração",
+     "habilidades": [
+      "EF09MA13",
+      "EF09MA14"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Retas paralelas cortadas por transversais: teoremas de proporcionalidade e verificações experimentais",
+     "habilidades": [
+      "EF09MA13",
+      "EF09MA14"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Polígonos regulares",
+     "habilidades": [
+      "EF09MA15"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Distância entre pontos no plano cartesiano",
+     "habilidades": [
+      "EF09MA16"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Vistas ortogonais de figuras espaciais",
+     "habilidades": [
+      "EF09MA17"
+     ]
+    }
+   ],
+   "conteudos": [
+    {
+     "id": "G01",
+     "nome": "Localização de pessoas e objetos a partir de pontos de referência",
+     "anos": [
+      1
+     ],
+     "habilidades_bncc": [
+      "EF01MA11",
+      "EF01MA12"
+     ],
+     "saeb": [
+      "2G1.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "G01.1",
+       "nome": "Termos de posição (direita, esquerda, frente, atrás, acima, abaixo)"
+      },
+      {
+       "id": "G01.2",
+       "nome": "Localização em relação a si"
+      },
+      {
+       "id": "G01.3",
+       "nome": "Localização em relação a outro ponto de referência"
+      },
+      {
+       "id": "G01.4",
+       "nome": "Lateralidade relativa ao referencial"
+      }
+     ]
+    },
+    {
+     "id": "G02",
+     "nome": "Deslocamentos, trajetos, roteiros e esboços de plantas",
+     "anos": [
+      2,
+      3
+     ],
+     "habilidades_bncc": [
+      "EF02MA12",
+      "EF02MA13",
+      "EF03MA12"
+     ],
+     "saeb": [
+      "2G1.1",
+      "2G2.1",
+      "5G1.1",
+      "5G2.1",
+      "SAEB5_D1"
+     ],
+     "subconteudos": [
+      {
+       "id": "G02.1",
+       "nome": "Mais de um ponto de referência"
+      },
+      {
+       "id": "G02.2",
+       "nome": "Mudanças de direção e sentido"
+      },
+      {
+       "id": "G02.3",
+       "nome": "Roteiros e croquis"
+      },
+      {
+       "id": "G02.4",
+       "nome": "Maquetes e plantas de ambientes familiares"
+      }
+     ]
+    },
+    {
+     "id": "G03",
+     "nome": "Localização e deslocamento em malhas quadriculadas, mapas e plantas",
+     "anos": [
+      4
+     ],
+     "habilidades_bncc": [
+      "EF04MA16"
+     ],
+     "saeb": [
+      "5G1.1",
+      "5G2.1",
+      "SAEB5_D1"
+     ],
+     "subconteudos": [
+      {
+       "id": "G03.1",
+       "nome": "Malha quadriculada"
+      },
+      {
+       "id": "G03.2",
+       "nome": "Giros de 1/4, 1/2 e volta completa"
+      },
+      {
+       "id": "G03.3",
+       "nome": "Direção e sentido"
+      },
+      {
+       "id": "G03.4",
+       "nome": "Representações cartográficas"
+      }
+     ]
+    },
+    {
+     "id": "G04",
+     "nome": "Representações para localizar objetos no plano: mapas, células de planilha e coordenadas",
+     "anos": [
+      5
+     ],
+     "habilidades_bncc": [
+      "EF05MA14"
+     ],
+     "saeb": [
+      "5G1.1",
+      "SAEB5_D1",
+      "SAEB9_D1"
+     ],
+     "subconteudos": [
+      {
+       "id": "G04.1",
+       "nome": "Coordenadas alfanuméricas (B3)"
+      },
+      {
+       "id": "G04.2",
+       "nome": "Células de planilhas eletrônicas"
+      },
+      {
+       "id": "G04.3",
+       "nome": "Coordenadas geográficas (noção)"
+      }
+     ]
+    },
+    {
+     "id": "G05",
+     "nome": "Algoritmos para deslocamentos e construções passo a passo",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA23"
+     ],
+     "saeb": [
+      "9G2.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "G05.1",
+       "nome": "Instruções ordenadas"
+      },
+      {
+       "id": "G05.2",
+       "nome": "Deslocamento no plano segundo pontos de referência e distâncias"
+      },
+      {
+       "id": "G05.3",
+       "nome": "Fluxogramas de construção"
+      }
+     ]
+    },
+    {
+     "id": "G06",
+     "nome": "Plano cartesiano (1º quadrante) e pares ordenados",
+     "anos": [
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF05MA15",
+      "EF06MA16"
+     ],
+     "saeb": [
+      "5G1.2",
+      "SAEB9_D9"
+     ],
+     "subconteudos": [
+      {
+       "id": "G06.1",
+       "nome": "Eixos, origem e coordenadas"
+      },
+      {
+       "id": "G06.2",
+       "nome": "Par ordenado (x, y)"
+      },
+      {
+       "id": "G06.3",
+       "nome": "Localização de vértices de polígonos"
+      },
+      {
+       "id": "G06.4",
+       "nome": "Mudanças de direção e sentido no plano"
+      }
+     ]
+    },
+    {
+     "id": "G07",
+     "nome": "Plano cartesiano nos quatro quadrantes e transformações por coordenadas",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA19",
+      "EF07MA20"
+     ],
+     "saeb": [
+      "9G1.1",
+      "SAEB9_D7",
+      "SAEB9_D9"
+     ],
+     "subconteudos": [
+      {
+       "id": "G07.1",
+       "nome": "Coordenadas negativas"
+      },
+      {
+       "id": "G07.2",
+       "nome": "Simétrico em relação aos eixos e à origem"
+      },
+      {
+       "id": "G07.3",
+       "nome": "Multiplicação das coordenadas por um inteiro (ampliação/redução e reflexão)"
+      }
+     ]
+    },
+    {
+     "id": "G08",
+     "nome": "Distância entre dois pontos e ponto médio no plano cartesiano",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA16"
+     ],
+     "saeb": [
+      "9G2.8",
+      "SAEB9_D9"
+     ],
+     "subconteudos": [
+      {
+       "id": "G08.1",
+       "nome": "Distância entre pontos (via Pitágoras, sem fórmula pronta)"
+      },
+      {
+       "id": "G08.2",
+       "nome": "Ponto médio de um segmento"
+      },
+      {
+       "id": "G08.3",
+       "nome": "Cálculo de perímetros e áreas a partir de coordenadas"
+      }
+     ]
+    },
+    {
+     "id": "G09",
+     "nome": "Figuras geométricas espaciais: reconhecimento e nomeação",
+     "anos": [
+      1,
+      2,
+      3
+     ],
+     "habilidades_bncc": [
+      "EF01MA13",
+      "EF02MA14",
+      "EF03MA13"
+     ],
+     "saeb": [
+      "2G1.2",
+      "5G1.3"
+     ],
+     "subconteudos": [
+      {
+       "id": "G09.1",
+       "nome": "Cubo, bloco retangular, pirâmide, cone, cilindro, esfera"
+      },
+      {
+       "id": "G09.2",
+       "nome": "Relação com objetos do mundo físico"
+      },
+      {
+       "id": "G09.3",
+       "nome": "Superfícies planas e arredondadas"
+      }
+     ]
+    },
+    {
+     "id": "G10",
+     "nome": "Características de figuras espaciais e planificações",
+     "anos": [
+      3,
+      4,
+      5
+     ],
+     "habilidades_bncc": [
+      "EF03MA14",
+      "EF04MA17",
+      "EF05MA16"
+     ],
+     "saeb": [
+      "5G1.3",
+      "5G1.4",
+      "5G1.5",
+      "9G1.3",
+      "SAEB5_D2"
+     ],
+     "subconteudos": [
+      {
+       "id": "G10.1",
+       "nome": "Faces, vértices e arestas"
+      },
+      {
+       "id": "G10.2",
+       "nome": "Prismas retos, pirâmides, cilindros e cones"
+      },
+      {
+       "id": "G10.3",
+       "nome": "Planificações"
+      },
+      {
+       "id": "G10.4",
+       "nome": "Relações entre representações planas e espaciais"
+      }
+     ]
+    },
+    {
+     "id": "G11",
+     "nome": "Relação entre vértices, faces e arestas de prismas e pirâmides",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA17"
+     ],
+     "saeb": [
+      "9G1.2",
+      "SAEB9_D2"
+     ],
+     "subconteudos": [
+      {
+       "id": "G11.1",
+       "nome": "Polígono da base determina V, F e A"
+      },
+      {
+       "id": "G11.2",
+       "nome": "Generalização para prismas e pirâmides de n lados"
+      }
+     ]
+    },
+    {
+     "id": "G12",
+     "nome": "Vistas ortogonais e perspectiva",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA17"
+     ],
+     "saeb": [
+      "9G1.3",
+      "9G2.1",
+      "SAEB9_D2"
+     ],
+     "subconteudos": [
+      {
+       "id": "G12.1",
+       "nome": "Vistas frontal, lateral e superior"
+      },
+      {
+       "id": "G12.2",
+       "nome": "Desenho em perspectiva"
+      }
+     ]
+    },
+    {
+     "id": "G13",
+     "nome": "Figuras planas: reconhecimento e nomeação",
+     "anos": [
+      1,
+      2
+     ],
+     "habilidades_bncc": [
+      "EF01MA14",
+      "EF02MA15"
+     ],
+     "saeb": [
+      "2G1.3"
+     ],
+     "subconteudos": [
+      {
+       "id": "G13.1",
+       "nome": "Círculo, quadrado, retângulo e triângulo"
+      },
+      {
+       "id": "G13.2",
+       "nome": "Figuras em diferentes disposições"
+      },
+      {
+       "id": "G13.3",
+       "nome": "Contornos de faces de sólidos"
+      }
+     ]
+    },
+    {
+     "id": "G14",
+     "nome": "Classificação de figuras planas quanto aos lados",
+     "anos": [
+      3
+     ],
+     "habilidades_bncc": [
+      "EF03MA15"
+     ],
+     "saeb": [
+      "5G1.6",
+      "5G1.7",
+      "SAEB5_D3",
+      "SAEB5_D4"
+     ],
+     "subconteudos": [
+      {
+       "id": "G14.1",
+       "nome": "Quantidade de lados"
+      },
+      {
+       "id": "G14.2",
+       "nome": "Posição relativa dos lados (paralelos)"
+      },
+      {
+       "id": "G14.3",
+       "nome": "Comprimento dos lados"
+      },
+      {
+       "id": "G14.4",
+       "nome": "Vértices"
+      }
+     ]
+    },
+    {
+     "id": "G15",
+     "nome": "Congruência de figuras planas",
+     "anos": [
+      3
+     ],
+     "habilidades_bncc": [
+      "EF03MA16"
+     ],
+     "saeb": [
+      "5G1.8"
+     ],
+     "subconteudos": [
+      {
+       "id": "G15.1",
+       "nome": "Sobreposição"
+      },
+      {
+       "id": "G15.2",
+       "nome": "Malhas quadriculadas e triangulares"
+      },
+      {
+       "id": "G15.3",
+       "nome": "Tecnologias digitais"
+      }
+     ]
+    },
+    {
+     "id": "G16",
+     "nome": "Ângulos retos e não retos",
+     "anos": [
+      4
+     ],
+     "habilidades_bncc": [
+      "EF04MA18"
+     ],
+     "saeb": [
+      "SAEB9_D6"
+     ],
+     "subconteudos": [
+      {
+       "id": "G16.1",
+       "nome": "Ângulo como giro e como abertura"
+      },
+      {
+       "id": "G16.2",
+       "nome": "Ângulo reto (dobradura, esquadro)"
+      },
+      {
+       "id": "G16.3",
+       "nome": "Ângulos maiores e menores que o reto"
+      }
+     ]
+    },
+    {
+     "id": "G17",
+     "nome": "Simetria de reflexão",
+     "anos": [
+      4
+     ],
+     "habilidades_bncc": [
+      "EF04MA19"
+     ],
+     "saeb": [
+      "5G1.8",
+      "5G2.2"
+     ],
+     "subconteudos": [
+      {
+       "id": "G17.1",
+       "nome": "Eixo de simetria"
+      },
+      {
+       "id": "G17.2",
+       "nome": "Figuras simétricas e pares de figuras"
+      },
+      {
+       "id": "G17.3",
+       "nome": "Construção em malha e software"
+      }
+     ]
+    },
+    {
+     "id": "G18",
+     "nome": "Polígonos: elementos, nomeação e classificação (regulares e não regulares)",
+     "anos": [
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF05MA17",
+      "EF06MA18"
+     ],
+     "saeb": [
+      "5G1.6",
+      "5G1.7",
+      "5G2.2",
+      "9G1.4",
+      "SAEB5_D3"
+     ],
+     "subconteudos": [
+      {
+       "id": "G18.1",
+       "nome": "Lados, vértices e ângulos"
+      },
+      {
+       "id": "G18.2",
+       "nome": "Nomeação pelo número de lados"
+      },
+      {
+       "id": "G18.3",
+       "nome": "Polígonos regulares"
+      },
+      {
+       "id": "G18.4",
+       "nome": "Desenho com instrumentos e tecnologias"
+      }
+     ]
+    },
+    {
+     "id": "G19",
+     "nome": "Ampliação e redução de figuras (semelhança intuitiva)",
+     "anos": [
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF05MA18",
+      "EF06MA21"
+     ],
+     "saeb": [
+      "5G1.9",
+      "9G1.7",
+      "9G2.5",
+      "SAEB5_D5",
+      "SAEB9_D5",
+      "SAEB9_D7"
+     ],
+     "subconteudos": [
+      {
+       "id": "G19.1",
+       "nome": "Congruência de ângulos correspondentes"
+      },
+      {
+       "id": "G19.2",
+       "nome": "Proporcionalidade entre lados"
+      },
+      {
+       "id": "G19.3",
+       "nome": "Malhas quadriculadas e plano cartesiano"
+      }
+     ]
+    },
+    {
+     "id": "G20",
+     "nome": "Triângulos: características e classificação",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA19"
+     ],
+     "saeb": [
+      "9G1.5",
+      "9G1.6",
+      "SAEB9_D3"
+     ],
+     "subconteudos": [
+      {
+       "id": "G20.1",
+       "nome": "Quanto aos lados (equilátero, isósceles, escaleno)"
+      },
+      {
+       "id": "G20.2",
+       "nome": "Quanto aos ângulos (acutângulo, retângulo, obtusângulo)"
+      }
+     ]
+    },
+    {
+     "id": "G21",
+     "nome": "Quadriláteros: classificação e inclusão de classes",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA20"
+     ],
+     "saeb": [
+      "9G1.6",
+      "SAEB9_D4"
+     ],
+     "subconteudos": [
+      {
+       "id": "G21.1",
+       "nome": "Paralelogramos, retângulos, losangos, quadrados, trapézios"
+      },
+      {
+       "id": "G21.2",
+       "nome": "Inclusão e intersecção de classes"
+      },
+      {
+       "id": "G21.3",
+       "nome": "Propriedades de lados e ângulos"
+      }
+     ]
+    },
+    {
+     "id": "G22",
+     "nome": "Retas paralelas e perpendiculares e construções com instrumentos",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA22"
+     ],
+     "saeb": [
+      "9G1.9",
+      "9G2.2"
+     ],
+     "subconteudos": [
+      {
+       "id": "G22.1",
+       "nome": "Paralelas e perpendiculares"
+      },
+      {
+       "id": "G22.2",
+       "nome": "Régua, esquadro e softwares"
+      },
+      {
+       "id": "G22.3",
+       "nome": "Construção de quadriláteros"
+      }
+     ]
+    },
+    {
+     "id": "G23",
+     "nome": "Transformações geométricas: translação, rotação, reflexão e composições",
+     "anos": [
+      7,
+      8
+     ],
+     "habilidades_bncc": [
+      "EF07MA21",
+      "EF08MA18"
+     ],
+     "saeb": [
+      "9G1.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "G23.1",
+       "nome": "Simetria de translação"
+      },
+      {
+       "id": "G23.2",
+       "nome": "Simetria de rotação"
+      },
+      {
+       "id": "G23.3",
+       "nome": "Simetria de reflexão"
+      },
+      {
+       "id": "G23.4",
+       "nome": "Composição de transformações"
+      }
+     ]
+    },
+    {
+     "id": "G24",
+     "nome": "Circunferência como lugar geométrico",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA22"
+     ],
+     "saeb": [
+      "9G1.8",
+      "SAEB9_D11"
+     ],
+     "subconteudos": [
+      {
+       "id": "G24.1",
+       "nome": "Centro, raio e diâmetro"
+      },
+      {
+       "id": "G24.2",
+       "nome": "Construção com compasso"
+      },
+      {
+       "id": "G24.3",
+       "nome": "Lugar geométrico de pontos equidistantes"
+      }
+     ]
+    },
+    {
+     "id": "G25",
+     "nome": "Ângulos formados por paralelas cortadas por transversal",
+     "anos": [
+      7,
+      9
+     ],
+     "habilidades_bncc": [
+      "EF07MA23",
+      "EF09MA10"
+     ],
+     "saeb": [
+      "9G1.10",
+      "9G2.3"
+     ],
+     "subconteudos": [
+      {
+       "id": "G25.1",
+       "nome": "Ângulos correspondentes, alternos e colaterais"
+      },
+      {
+       "id": "G25.2",
+       "nome": "Ângulos opostos pelo vértice"
+      },
+      {
+       "id": "G25.3",
+       "nome": "Verificação com software"
+      },
+      {
+       "id": "G25.4",
+       "nome": "Demonstração das relações"
+      }
+     ]
+    },
+    {
+     "id": "G26",
+     "nome": "Triângulos: construção, condição de existência, soma dos ângulos internos e rigidez",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA24",
+      "EF07MA25",
+      "EF07MA26"
+     ],
+     "saeb": [
+      "9G1.5",
+      "9G2.2",
+      "9G2.3",
+      "SAEB9_D3",
+      "SAEB9_D8"
+     ],
+     "subconteudos": [
+      {
+       "id": "G26.1",
+       "nome": "Construção com régua e compasso"
+      },
+      {
+       "id": "G26.2",
+       "nome": "Desigualdade triangular"
+      },
+      {
+       "id": "G26.3",
+       "nome": "Soma dos ângulos internos = 180°"
+      },
+      {
+       "id": "G26.4",
+       "nome": "Rigidez geométrica"
+      },
+      {
+       "id": "G26.5",
+       "nome": "Algoritmo/fluxograma de construção"
+      }
+     ]
+    },
+    {
+     "id": "G27",
+     "nome": "Polígonos regulares: ângulos internos e externos e construção",
+     "anos": [
+      7,
+      8,
+      9
+     ],
+     "habilidades_bncc": [
+      "EF07MA27",
+      "EF07MA28",
+      "EF08MA16",
+      "EF09MA15"
+     ],
+     "saeb": [
+      "9G2.2",
+      "9G2.3",
+      "SAEB9_D8"
+     ],
+     "subconteudos": [
+      {
+       "id": "G27.1",
+       "nome": "Soma dos ângulos internos por decomposição em triângulos"
+      },
+      {
+       "id": "G27.2",
+       "nome": "Ângulo interno e externo de polígono regular"
+      },
+      {
+       "id": "G27.3",
+       "nome": "Construção por ângulo central"
+      },
+      {
+       "id": "G27.4",
+       "nome": "Ladrilhamentos"
+      },
+      {
+       "id": "G27.5",
+       "nome": "Algoritmos/fluxogramas de construção"
+      }
+     ]
+    },
+    {
+     "id": "G28",
+     "nome": "Congruência de triângulos e propriedades de quadriláteros",
+     "anos": [
+      8
+     ],
+     "habilidades_bncc": [
+      "EF08MA14"
+     ],
+     "saeb": [
+      "SAEB9_D4"
+     ],
+     "subconteudos": [
+      {
+       "id": "G28.1",
+       "nome": "Casos de congruência (LLL, LAL, ALA, LAAo)"
+      },
+      {
+       "id": "G28.2",
+       "nome": "Demonstração de propriedades de paralelogramos"
+      }
+     ]
+    },
+    {
+     "id": "G29",
+     "nome": "Mediatriz, bissetriz e construções geométricas",
+     "anos": [
+      8
+     ],
+     "habilidades_bncc": [
+      "EF08MA15",
+      "EF08MA17"
+     ],
+     "saeb": [
+      "9G2.2"
+     ],
+     "subconteudos": [
+      {
+       "id": "G29.1",
+       "nome": "Mediatriz e bissetriz como lugares geométricos"
+      },
+      {
+       "id": "G29.2",
+       "nome": "Construção de ângulos de 90°, 60°, 45° e 30°"
+      },
+      {
+       "id": "G29.3",
+       "nome": "Polígonos regulares com instrumentos"
+      }
+     ]
+    },
+    {
+     "id": "G30",
+     "nome": "Arcos, ângulos centrais e ângulos inscritos na circunferência",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA11"
+     ],
+     "saeb": [
+      "9G1.8",
+      "9G2.7",
+      "SAEB9_D11"
+     ],
+     "subconteudos": [
+      {
+       "id": "G30.1",
+       "nome": "Ângulo central e arco correspondente"
+      },
+      {
+       "id": "G30.2",
+       "nome": "Ângulo inscrito é a metade do central"
+      },
+      {
+       "id": "G30.3",
+       "nome": "Uso de softwares"
+      }
+     ]
+    },
+    {
+     "id": "G31",
+     "nome": "Semelhança de triângulos",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA12"
+     ],
+     "saeb": [
+      "9G1.7",
+      "9G2.5",
+      "SAEB9_D7"
+     ],
+     "subconteudos": [
+      {
+       "id": "G31.1",
+       "nome": "Condições necessárias e suficientes (AA, LAL, LLL)"
+      },
+      {
+       "id": "G31.2",
+       "nome": "Razão de semelhança"
+      }
+     ]
+    },
+    {
+     "id": "G32",
+     "nome": "Teorema de Tales: paralelas cortadas por secantes",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA14"
+     ],
+     "saeb": [
+      "9G2.4",
+      "9G2.6",
+      "SAEB9_D10"
+     ],
+     "subconteudos": [
+      {
+       "id": "G32.1",
+       "nome": "Feixe de paralelas"
+      },
+      {
+       "id": "G32.2",
+       "nome": "Segmentos proporcionais"
+      }
+     ]
+    },
+    {
+     "id": "G33",
+     "nome": "Relações métricas no triângulo retângulo e teorema de Pitágoras",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA13",
+      "EF09MA14"
+     ],
+     "saeb": [
+      "9G2.4",
+      "9G2.6",
+      "SAEB9_D10"
+     ],
+     "subconteudos": [
+      {
+       "id": "G33.1",
+       "nome": "Hipotenusa e catetos"
+      },
+      {
+       "id": "G33.2",
+       "nome": "Teorema de Pitágoras e demonstrações"
+      },
+      {
+       "id": "G33.3",
+       "nome": "Relações métricas via semelhança"
+      },
+      {
+       "id": "G33.4",
+       "nome": "Aplicações"
+      }
+     ]
+    },
+    {
+     "id": "G34",
+     "nome": "Argumentação e demonstração em geometria",
+     "anos": [
+      8,
+      9
+     ],
+     "habilidades_bncc": [
+      "EF08MA14",
+      "EF09MA10",
+      "EF09MA13"
+     ],
+     "saeb": [
+      "9G1.10",
+      "9G2.3",
+      "9G2.4",
+      "SAEB9_D10",
+      "SAEB9_D4"
+     ],
+     "subconteudos": [
+      {
+       "id": "G34.1",
+       "nome": "Hipótese e tese"
+      },
+      {
+       "id": "G34.2",
+       "nome": "Encadeamento lógico de propriedades"
+      },
+      {
+       "id": "G34.3",
+       "nome": "Diferença entre verificar e demonstrar"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "eixo": "Grandezas e medidas",
+   "objetos_conhecimento": [
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Medidas de comprimento, massa e capacidade: comparações e unidades de medida não convencionais",
+     "habilidades": [
+      "EF01MA15"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Medidas de tempo: unidades de medida de tempo, suas relações e o uso do calendário",
+     "habilidades": [
+      "EF01MA16",
+      "EF01MA17",
+      "EF01MA18"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Sistema monetário brasileiro: reconhecimento de cédulas e moedas",
+     "habilidades": [
+      "EF01MA19"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Medida de comprimento: unidades não padronizadas e padronizadas (metro, centímetro e milímetro)",
+     "habilidades": [
+      "EF02MA16"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Medida de capacidade e de massa: unidades de medida não convencionais e convencionais (litro, mililitro, cm3, grama e quilograma)",
+     "habilidades": [
+      "EF02MA17"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Medidas de tempo: intervalo de tempo, uso do calendário, leitura de horas em relógios digitais e ordenação de datas",
+     "habilidades": [
+      "EF02MA18",
+      "EF02MA19"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Sistema monetário brasileiro: reconhecimento de cédulas e moedas e equivalência de valores",
+     "habilidades": [
+      "EF02MA20"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Significado de medida e de unidade de medida",
+     "habilidades": [
+      "EF03MA17",
+      "EF03MA18"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Medidas de comprimento (unidades não convencionais e convencionais): registro, instrumentos de medida, estimativas e comparações",
+     "habilidades": [
+      "EF03MA19"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Medidas de capacidade e de massa (unidades não convencionais e convencionais): registro, estimativas e comparações",
+     "habilidades": [
+      "EF03MA20"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Comparação de áreas por superposição",
+     "habilidades": [
+      "EF03MA21"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Medidas de tempo: leitura de horas em relógios digitais e analógicos, duração de eventos e reconhecimento de relações entre unidades de medida de tempo",
+     "habilidades": [
+      "EF03MA22",
+      "EF03MA23"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Sistema monetário brasileiro: estabelecimento de equivalências de um mesmo valor na utilização de diferentes cédulas e moedas",
+     "habilidades": [
+      "EF03MA24"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Medidas de comprimento, massa e capacidade: estimativas, utilização de instrumentos de medida e de unidades de medida convencionais mais usuais",
+     "habilidades": [
+      "EF04MA20"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Áreas de figuras construídas em malhas quadriculadas",
+     "habilidades": [
+      "EF04MA21"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Medidas de tempo: leitura de horas em relógios digitais e analógicos, duração de eventos e relações entre unidades de medida de tempo",
+     "habilidades": [
+      "EF04MA22"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Medidas de temperatura em grau Celsius: construção de gráficos para indicar a variação da temperatura (mínima e máxima) medida em um dado dia ou em uma semana",
+     "habilidades": [
+      "EF04MA23",
+      "EF04MA24"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Problemas utilizando o sistema monetário brasileiro",
+     "habilidades": [
+      "EF04MA25"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Medidas de comprimento, área, massa, tempo, temperatura e capacidade: utilização de unidades convencionais e relações entre as unidades de medida mais usuais",
+     "habilidades": [
+      "EF05MA19"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Áreas e perímetros de figuras poligonais: algumas relações",
+     "habilidades": [
+      "EF05MA20"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Noção de volume",
+     "habilidades": [
+      "EF05MA21"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Problemas sobre medidas envolvendo grandezas como comprimento, massa, tempo, temperatura, área, capacidade e volume",
+     "habilidades": [
+      "EF06MA24"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Ângulos: noção, usos e medida",
+     "habilidades": [
+      "EF06MA25",
+      "EF06MA26",
+      "EF06MA27"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Plantas baixas e vistas aéreas",
+     "habilidades": [
+      "EF06MA28"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Perímetro de um quadrado como grandeza proporcional à medida do lado",
+     "habilidades": [
+      "EF06MA29"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Problemas envolvendo medições",
+     "habilidades": [
+      "EF07MA29"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Cálculo de volume de blocos retangulares, utilizando unidades de medida convencionais mais usuais",
+     "habilidades": [
+      "EF07MA30"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Equivalência de área de figuras planas: cálculo de áreas de figuras que podem ser decompostas por outras, cujas áreas podem ser facilmente determinadas como triângulos e quadriláteros",
+     "habilidades": [
+      "EF07MA31",
+      "EF07MA32"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Medida do comprimento da circunferência",
+     "habilidades": [
+      "EF07MA33"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Área de figuras planas",
+     "habilidades": [
+      "EF08MA19"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Área do círculo e comprimento de sua circunferência",
+     "habilidades": [
+      "EF08MA19"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Volume de bloco retangular",
+     "habilidades": [
+      "EF08MA20",
+      "EF08MA21"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Medidas de capacidade",
+     "habilidades": [
+      "EF08MA20",
+      "EF08MA21"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Unidades de medida para medir distâncias muito grandes e muito pequenas",
+     "habilidades": [
+      "EF09MA18"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Unidades de medida utilizadas na informática",
+     "habilidades": [
+      "EF09MA18"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Volume de prismas e cilindros",
+     "habilidades": [
+      "EF09MA19"
+     ]
+    }
+   ],
+   "conteudos": [
+    {
+     "id": "M01",
+     "nome": "Comparação direta de grandezas (comprimento, massa, capacidade)",
+     "anos": [
+      1
+     ],
+     "habilidades_bncc": [
+      "EF01MA15"
+     ],
+     "saeb": [
+      "2M1.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "M01.1",
+       "nome": "Vocabulário comparativo (mais alto, mais curto, mais pesado, cabe mais)"
+      },
+      {
+       "id": "M01.2",
+       "nome": "Comparação por sobreposição ou justaposição"
+      },
+      {
+       "id": "M01.3",
+       "nome": "Ordenação"
+      }
+     ]
+    },
+    {
+     "id": "M02",
+     "nome": "Medição com unidades não padronizadas e dependência da unidade",
+     "anos": [
+      2,
+      3
+     ],
+     "habilidades_bncc": [
+      "EF02MA16",
+      "EF02MA17",
+      "EF03MA17"
+     ],
+     "saeb": [
+      "2M1.2",
+      "2M1.3",
+      "2M1.4",
+      "5M2.1",
+      "SAEB5_D6"
+     ],
+     "subconteudos": [
+      {
+       "id": "M02.1",
+       "nome": "Palmos, passos, copos como unidades"
+      },
+      {
+       "id": "M02.2",
+       "nome": "Iteração da unidade sem sobreposição ou lacunas"
+      },
+      {
+       "id": "M02.3",
+       "nome": "Quanto menor a unidade, maior o número de vezes"
+      }
+     ]
+    },
+    {
+     "id": "M03",
+     "nome": "Comprimento com unidades padronizadas (m, cm, mm)",
+     "anos": [
+      2,
+      3,
+      4
+     ],
+     "habilidades_bncc": [
+      "EF02MA16",
+      "EF03MA19",
+      "EF04MA20"
+     ],
+     "saeb": [
+      "2M1.2",
+      "2M1.3",
+      "2M1.4",
+      "5M1.2",
+      "5M1.3",
+      "5M2.3",
+      "SAEB5_D11",
+      "SAEB5_D6",
+      "SAEB5_D7"
+     ],
+     "subconteudos": [
+      {
+       "id": "M03.1",
+       "nome": "Metro, centímetro, milímetro"
+      },
+      {
+       "id": "M03.2",
+       "nome": "Uso da régua e da fita métrica"
+      },
+      {
+       "id": "M03.3",
+       "nome": "Estimativa de comprimentos"
+      }
+     ]
+    },
+    {
+     "id": "M04",
+     "nome": "Massa e capacidade com unidades padronizadas",
+     "anos": [
+      2,
+      3,
+      4
+     ],
+     "habilidades_bncc": [
+      "EF02MA17",
+      "EF03MA20",
+      "EF04MA20"
+     ],
+     "saeb": [
+      "2M1.2",
+      "2M1.3",
+      "2M1.4",
+      "5M1.2",
+      "5M1.3",
+      "5M2.3",
+      "SAEB5_D11",
+      "SAEB5_D6",
+      "SAEB5_D7"
+     ],
+     "subconteudos": [
+      {
+       "id": "M04.1",
+       "nome": "Quilograma, grama, miligrama"
+      },
+      {
+       "id": "M04.2",
+       "nome": "Litro e mililitro"
+      },
+      {
+       "id": "M04.3",
+       "nome": "Instrumentos (balança, recipientes graduados)"
+      },
+      {
+       "id": "M04.4",
+       "nome": "Estimativas"
+      }
+     ]
+    },
+    {
+     "id": "M05",
+     "nome": "Escolha da unidade e do instrumento adequados",
+     "anos": [
+      3
+     ],
+     "habilidades_bncc": [
+      "EF03MA18"
+     ],
+     "saeb": [
+      "5M1.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "M05.1",
+       "nome": "Adequação ao tamanho do que se mede"
+      },
+      {
+       "id": "M05.2",
+       "nome": "Instrumentos para comprimento, tempo e capacidade"
+      }
+     ]
+    },
+    {
+     "id": "M06",
+     "nome": "Transformações entre unidades de medida",
+     "anos": [
+      5,
+      6,
+      7
+     ],
+     "habilidades_bncc": [
+      "EF05MA19",
+      "EF06MA24",
+      "EF07MA29"
+     ],
+     "saeb": [
+      "5M2.2",
+      "5M2.3",
+      "5M2.4",
+      "9M2.1",
+      "9M2.2",
+      "9M2.3",
+      "SAEB5_D7",
+      "SAEB9_D12",
+      "SAEB9_D13",
+      "SAEB9_D15"
+     ],
+     "subconteudos": [
+      {
+       "id": "M06.1",
+       "nome": "Múltiplos e submúltiplos do metro, grama e litro"
+      },
+      {
+       "id": "M06.2",
+       "nome": "Conversão como multiplicação/divisão por potências de 10"
+      },
+      {
+       "id": "M06.3",
+       "nome": "Unidades de tempo (não decimais)"
+      }
+     ]
+    },
+    {
+     "id": "M07",
+     "nome": "Tempo: períodos do dia, calendário e datas",
+     "anos": [
+      1,
+      2
+     ],
+     "habilidades_bncc": [
+      "EF01MA16",
+      "EF01MA17",
+      "EF01MA18",
+      "EF02MA18"
+     ],
+     "saeb": [
+      "2M1.5",
+      "2M1.6",
+      "2M2.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "M07.1",
+       "nome": "Sequência de acontecimentos"
+      },
+      {
+       "id": "M07.2",
+       "nome": "Dias da semana e meses do ano"
+      },
+      {
+       "id": "M07.3",
+       "nome": "Escrita de datas"
+      },
+      {
+       "id": "M07.4",
+       "nome": "Uso do calendário"
+      }
+     ]
+    },
+    {
+     "id": "M08",
+     "nome": "Leitura de horas em relógios analógicos e digitais",
+     "anos": [
+      2,
+      3
+     ],
+     "habilidades_bncc": [
+      "EF02MA19",
+      "EF03MA22",
+      "EF03MA23"
+     ],
+     "saeb": [
+      "2M1.4",
+      "2M2.2",
+      "5M1.5",
+      "5M2.5",
+      "SAEB5_D8",
+      "SAEB5_D9"
+     ],
+     "subconteudos": [
+      {
+       "id": "M08.1",
+       "nome": "Relógio digital"
+      },
+      {
+       "id": "M08.2",
+       "nome": "Relógio analógico (ponteiros)"
+      },
+      {
+       "id": "M08.3",
+       "nome": "Relação hora–minuto–segundo"
+      }
+     ]
+    },
+    {
+     "id": "M09",
+     "nome": "Intervalos de tempo (duração)",
+     "anos": [
+      2,
+      3,
+      4
+     ],
+     "habilidades_bncc": [
+      "EF02MA18",
+      "EF02MA19",
+      "EF03MA22",
+      "EF04MA22"
+     ],
+     "saeb": [
+      "2M1.4",
+      "2M2.1",
+      "2M2.2",
+      "5M2.5",
+      "SAEB5_D8",
+      "SAEB5_D9"
+     ],
+     "subconteudos": [
+      {
+       "id": "M09.1",
+       "nome": "Duração entre duas datas"
+      },
+      {
+       "id": "M09.2",
+       "nome": "Horário de início e término"
+      },
+      {
+       "id": "M09.3",
+       "nome": "Horas, minutos e segundos"
+      }
+     ]
+    },
+    {
+     "id": "M10",
+     "nome": "Sistema monetário brasileiro: cédulas, moedas e equivalências",
+     "anos": [
+      1,
+      2,
+      3
+     ],
+     "habilidades_bncc": [
+      "EF01MA19",
+      "EF02MA20",
+      "EF03MA24"
+     ],
+     "saeb": [
+      "2M1.7",
+      "2M2.3",
+      "5M1.6",
+      "5M2.6",
+      "SAEB5_D10"
+     ],
+     "subconteudos": [
+      {
+       "id": "M10.1",
+       "nome": "Reconhecimento de cédulas e moedas"
+      },
+      {
+       "id": "M10.2",
+       "nome": "Equivalência de valores"
+      },
+      {
+       "id": "M10.3",
+       "nome": "Comparação de valores"
+      },
+      {
+       "id": "M10.4",
+       "nome": "Real e centavos"
+      }
+     ]
+    },
+    {
+     "id": "M11",
+     "nome": "Situações de compra e venda: troco, desconto e formas de pagamento",
+     "anos": [
+      3,
+      4
+     ],
+     "habilidades_bncc": [
+      "EF03MA24",
+      "EF04MA25"
+     ],
+     "saeb": [
+      "5M1.6",
+      "5M2.6",
+      "SAEB5_D10",
+      "SAEB5_D23"
+     ],
+     "subconteudos": [
+      {
+       "id": "M11.1",
+       "nome": "Troco"
+      },
+      {
+       "id": "M11.2",
+       "nome": "Desconto"
+      },
+      {
+       "id": "M11.3",
+       "nome": "Pagamento à vista e a prazo"
+      },
+      {
+       "id": "M11.4",
+       "nome": "Consumo ético e responsável"
+      }
+     ]
+    },
+    {
+     "id": "M12",
+     "nome": "Temperatura e grau Celsius",
+     "anos": [
+      4
+     ],
+     "habilidades_bncc": [
+      "EF04MA23",
+      "EF04MA24"
+     ],
+     "saeb": [
+      "5E1.5",
+      "5M1.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "M12.1",
+       "nome": "Temperatura como grandeza"
+      },
+      {
+       "id": "M12.2",
+       "nome": "Grau Celsius"
+      },
+      {
+       "id": "M12.3",
+       "nome": "Máximas e mínimas"
+      },
+      {
+       "id": "M12.4",
+       "nome": "Gráficos de colunas da variação"
+      }
+     ]
+    },
+    {
+     "id": "M13",
+     "nome": "Perímetro",
+     "anos": [
+      4,
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF04MA20",
+      "EF06MA24"
+     ],
+     "saeb": [
+      "5M1.2",
+      "5M1.3",
+      "5M2.3",
+      "9M2.1",
+      "9M2.2",
+      "9M2.3",
+      "SAEB5_D11",
+      "SAEB5_D6",
+      "SAEB5_D7",
+      "SAEB9_D12",
+      "SAEB9_D13",
+      "SAEB9_D15"
+     ],
+     "subconteudos": [
+      {
+       "id": "M13.1",
+       "nome": "Contorno de figuras"
+      },
+      {
+       "id": "M13.2",
+       "nome": "Soma das medidas dos lados"
+      },
+      {
+       "id": "M13.3",
+       "nome": "Perímetro em malhas"
+      }
+     ]
+    },
+    {
+     "id": "M14",
+     "nome": "Área: comparação e medida em malha",
+     "anos": [
+      3,
+      4
+     ],
+     "habilidades_bncc": [
+      "EF03MA21",
+      "EF04MA21"
+     ],
+     "saeb": [
+      "5M1.3",
+      "5M2.4",
+      "SAEB5_D11",
+      "SAEB5_D12"
+     ],
+     "subconteudos": [
+      {
+       "id": "M14.1",
+       "nome": "Comparação por superposição"
+      },
+      {
+       "id": "M14.2",
+       "nome": "Contagem de quadradinhos e metades"
+      },
+      {
+       "id": "M14.3",
+       "nome": "Figuras diferentes com mesma área"
+      }
+     ]
+    },
+    {
+     "id": "M15",
+     "nome": "Relação entre área e perímetro",
+     "anos": [
+      5
+     ],
+     "habilidades_bncc": [
+      "EF05MA20"
+     ],
+     "saeb": [
+      "5M2.3",
+      "5M2.4",
+      "SAEB5_D5"
+     ],
+     "subconteudos": [
+      {
+       "id": "M15.1",
+       "nome": "Mesmo perímetro, áreas diferentes"
+      },
+      {
+       "id": "M15.2",
+       "nome": "Mesma área, perímetros diferentes"
+      }
+     ]
+    },
+    {
+     "id": "M16",
+     "nome": "Área de figuras planas por expressões de cálculo",
+     "anos": [
+      6,
+      7,
+      8
+     ],
+     "habilidades_bncc": [
+      "EF06MA24",
+      "EF07MA31",
+      "EF07MA32",
+      "EF08MA19"
+     ],
+     "saeb": [
+      "9M2.1",
+      "9M2.2",
+      "9M2.3",
+      "SAEB9_D12",
+      "SAEB9_D13",
+      "SAEB9_D15"
+     ],
+     "subconteudos": [
+      {
+       "id": "M16.1",
+       "nome": "Área do retângulo e do quadrado"
+      },
+      {
+       "id": "M16.2",
+       "nome": "Área do triângulo, paralelogramo, trapézio e losango"
+      },
+      {
+       "id": "M16.3",
+       "nome": "Decomposição e composição de figuras"
+      },
+      {
+       "id": "M16.4",
+       "nome": "Unidades de área (cm², m²)"
+      }
+     ]
+    },
+    {
+     "id": "M17",
+     "nome": "Área do círculo",
+     "anos": [
+      8
+     ],
+     "habilidades_bncc": [
+      "EF08MA19"
+     ],
+     "saeb": [
+      "9M2.3",
+      "SAEB9_D13"
+     ],
+     "subconteudos": [
+      {
+       "id": "M17.1",
+       "nome": "Fórmula A = πr²"
+      },
+      {
+       "id": "M17.2",
+       "nome": "Aproximações de π"
+      },
+      {
+       "id": "M17.3",
+       "nome": "Setores e coroas (problemas)"
+      }
+     ]
+    },
+    {
+     "id": "M18",
+     "nome": "Comprimento da circunferência e o número π",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA33"
+     ],
+     "saeb": [
+      "9M2.2",
+      "SAEB9_D11",
+      "SAEB9_D12"
+     ],
+     "subconteudos": [
+      {
+       "id": "M18.1",
+       "nome": "π como razão entre comprimento e diâmetro"
+      },
+      {
+       "id": "M18.2",
+       "nome": "Comprimento C = 2πr"
+      },
+      {
+       "id": "M18.3",
+       "nome": "Problemas, inclusive de natureza histórica"
+      }
+     ]
+    },
+    {
+     "id": "M19",
+     "nome": "Volume: noção e medida por empilhamento",
+     "anos": [
+      5
+     ],
+     "habilidades_bncc": [
+      "EF05MA21"
+     ],
+     "saeb": [
+      "5M1.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "M19.1",
+       "nome": "Volume como grandeza de sólidos"
+      },
+      {
+       "id": "M19.2",
+       "nome": "Empilhamento de cubos"
+      },
+      {
+       "id": "M19.3",
+       "nome": "Unidade cúbica não padronizada"
+      }
+     ]
+    },
+    {
+     "id": "M20",
+     "nome": "Volume do bloco retangular e unidades cúbicas",
+     "anos": [
+      6,
+      7,
+      8
+     ],
+     "habilidades_bncc": [
+      "EF06MA24",
+      "EF07MA30",
+      "EF08MA21"
+     ],
+     "saeb": [
+      "9M2.1",
+      "9M2.2",
+      "9M2.3",
+      "SAEB9_D12",
+      "SAEB9_D13",
+      "SAEB9_D14",
+      "SAEB9_D15"
+     ],
+     "subconteudos": [
+      {
+       "id": "M20.1",
+       "nome": "V = comprimento × largura × altura"
+      },
+      {
+       "id": "M20.2",
+       "nome": "m³, dm³, cm³"
+      },
+      {
+       "id": "M20.3",
+       "nome": "Volume de recipientes"
+      }
+     ]
+    },
+    {
+     "id": "M21",
+     "nome": "Relação entre litro e decímetro cúbico",
+     "anos": [
+      8
+     ],
+     "habilidades_bncc": [
+      "EF08MA20"
+     ],
+     "saeb": [
+      "9M2.1",
+      "SAEB9_D14",
+      "SAEB9_D15"
+     ],
+     "subconteudos": [
+      {
+       "id": "M21.1",
+       "nome": "1 L = 1 dm³"
+      },
+      {
+       "id": "M21.2",
+       "nome": "1 m³ = 1000 L"
+      },
+      {
+       "id": "M21.3",
+       "nome": "Capacidade de recipientes"
+      }
+     ]
+    },
+    {
+     "id": "M22",
+     "nome": "Volume de prismas e cilindros retos",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA19"
+     ],
+     "saeb": [
+      "9M2.4",
+      "SAEB9_D14"
+     ],
+     "subconteudos": [
+      {
+       "id": "M22.1",
+       "nome": "V = área da base × altura"
+      },
+      {
+       "id": "M22.2",
+       "nome": "Cilindro: V = πr²h"
+      },
+      {
+       "id": "M22.3",
+       "nome": "Problemas em contextos"
+      }
+     ]
+    },
+    {
+     "id": "M23",
+     "nome": "Ângulo como grandeza e sua medida",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA25",
+      "EF06MA26",
+      "EF06MA27"
+     ],
+     "saeb": [
+      "SAEB9_D6"
+     ],
+     "subconteudos": [
+      {
+       "id": "M23.1",
+       "nome": "Abertura de ângulo"
+      },
+      {
+       "id": "M23.2",
+       "nome": "Grau como unidade"
+      },
+      {
+       "id": "M23.3",
+       "nome": "Transferidor e tecnologias"
+      },
+      {
+       "id": "M23.4",
+       "nome": "Ângulo de visão e outros contextos"
+      }
+     ]
+    },
+    {
+     "id": "M24",
+     "nome": "Plantas baixas, vistas aéreas e escalas",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA28"
+     ],
+     "saeb": [
+      "9G2.1",
+      "SAEB9_D1"
+     ],
+     "subconteudos": [
+      {
+       "id": "M24.1",
+       "nome": "Leitura e desenho de plantas simples"
+      },
+      {
+       "id": "M24.2",
+       "nome": "Vista aérea"
+      },
+      {
+       "id": "M24.3",
+       "nome": "Escala"
+      }
+     ]
+    },
+    {
+     "id": "M25",
+     "nome": "Variação do perímetro e da área com a ampliação/redução",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA29"
+     ],
+     "saeb": [
+      "9M2.2",
+      "SAEB9_D5"
+     ],
+     "subconteudos": [
+      {
+       "id": "M25.1",
+       "nome": "Lado dobrado → perímetro dobrado"
+      },
+      {
+       "id": "M25.2",
+       "nome": "Lado dobrado → área quadruplicada"
+      },
+      {
+       "id": "M25.3",
+       "nome": "Proporcionalidade e não proporcionalidade"
+      }
+     ]
+    },
+    {
+     "id": "M26",
+     "nome": "Unidades para medidas muito grandes ou muito pequenas",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA18"
+     ],
+     "saeb": [
+      "9M2.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "M26.1",
+       "nome": "Ano-luz, unidade astronômica"
+      },
+      {
+       "id": "M26.2",
+       "nome": "Nanômetro, micrômetro"
+      },
+      {
+       "id": "M26.3",
+       "nome": "Capacidade de armazenamento (bytes)"
+      }
+     ]
+    },
+    {
+     "id": "M27",
+     "nome": "Problemas com medidas de grandezas em contextos diversos",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA29"
+     ],
+     "saeb": [
+      "9M2.1",
+      "SAEB9_D15"
+     ],
+     "subconteudos": [
+      {
+       "id": "M27.1",
+       "nome": "Grandezas de outras áreas do conhecimento"
+      },
+      {
+       "id": "M27.2",
+       "nome": "Seleção de dados relevantes"
+      },
+      {
+       "id": "M27.3",
+       "nome": "Verificação de unidades"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "eixo": "Probabilidade e estatística",
+   "objetos_conhecimento": [
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Noção de acaso",
+     "habilidades": [
+      "EF01MA20"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Leitura de tabelas e de gráficos de colunas simples",
+     "habilidades": [
+      "EF01MA21"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Coleta e organização de informações",
+     "habilidades": [
+      "EF01MA22"
+     ]
+    },
+    {
+     "ano": 1,
+     "objeto_conhecimento": "Registros pessoais para comunicação de informações coletadas",
+     "habilidades": [
+      "EF01MA22"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Análise da ideia de aleatório em situações do cotidiano",
+     "habilidades": [
+      "EF02MA21"
+     ]
+    },
+    {
+     "ano": 2,
+     "objeto_conhecimento": "Coleta, classificação e representação de dados em tabelas simples e de dupla entrada e em gráficos de colunas",
+     "habilidades": [
+      "EF02MA22",
+      "EF02MA23"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Análise da ideia de acaso em situações do cotidiano: espaço amostral",
+     "habilidades": [
+      "EF03MA25"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Leitura, interpretação e representação de dados em tabelas de dupla entrada e gráficos de barras",
+     "habilidades": [
+      "EF03MA26",
+      "EF03MA27"
+     ]
+    },
+    {
+     "ano": 3,
+     "objeto_conhecimento": "Coleta, classificação e representação de dados referentes a variáveis categóricas, por meio de tabelas e gráficos",
+     "habilidades": [
+      "EF03MA28"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Análise de chances de eventos aleatórios",
+     "habilidades": [
+      "EF04MA26"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Leitura, interpretação e representação de dados em tabelas de dupla entrada, gráficos de colunas simples e agrupadas, gráficos de barras e colunas e gráficos pictóricos",
+     "habilidades": [
+      "EF04MA27"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Diferenciação entre variáveis categóricas e variáveis numéricas",
+     "habilidades": [
+      "EF04MA28"
+     ]
+    },
+    {
+     "ano": 4,
+     "objeto_conhecimento": "Coleta, classificação e representação de dados de pesquisa realizada",
+     "habilidades": [
+      "EF04MA28"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Espaço amostral: análise de chances de eventos aleatórios",
+     "habilidades": [
+      "EF05MA22"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Cálculo de probabilidade de eventos equiprováveis",
+     "habilidades": [
+      "EF05MA23"
+     ]
+    },
+    {
+     "ano": 5,
+     "objeto_conhecimento": "Leitura, coleta, classificação interpretação e representação de dados em tabelas de dupla entrada, gráfico de colunas agrupadas, gráficos pictóricos e gráfico de linhas",
+     "habilidades": [
+      "EF05MA24",
+      "EF05MA25"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Cálculo de probabilidade como a razão entre o número de resultados favoráveis e o total de resultados possíveis em um espaço amostral equiprovável",
+     "habilidades": [
+      "EF06MA30"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Cálculo de probabilidade por meio de muitas repetições de um experimento (frequências de ocorrências e probabilidade frequentista)",
+     "habilidades": [
+      "EF06MA30"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Leitura e interpretação de tabelas e gráficos (de colunas ou barras simples ou múltiplas) referentes a variáveis categóricas e variáveis numéricas",
+     "habilidades": [
+      "EF06MA31",
+      "EF06MA32"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Coleta de dados, organização e registro",
+     "habilidades": [
+      "EF06MA33"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Construção de diferentes tipos de gráficos para representá-los e interpretação das informações",
+     "habilidades": [
+      "EF06MA33"
+     ]
+    },
+    {
+     "ano": 6,
+     "objeto_conhecimento": "Diferentes tipos de representação de informações: gráficos e fluxogramas",
+     "habilidades": [
+      "EF06MA34"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Experimentos aleatórios: espaço amostral e estimativa de probabilidade por meio de frequência de ocorrências",
+     "habilidades": [
+      "EF07MA34"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Estatística: média e amplitude de um conjunto de dados",
+     "habilidades": [
+      "EF07MA35"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Pesquisa amostral e pesquisa censitária",
+     "habilidades": [
+      "EF07MA36"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Planejamento de pesquisa, coleta e organização dos dados, construção de tabelas e gráficos e interpretação das informações",
+     "habilidades": [
+      "EF07MA36"
+     ]
+    },
+    {
+     "ano": 7,
+     "objeto_conhecimento": "Gráficos de setores: interpretação, pertinência e construção para representar conjunto de dados",
+     "habilidades": [
+      "EF07MA37"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Princípio multiplicativo da contagem",
+     "habilidades": [
+      "EF08MA22"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Soma das probabilidades de todos os elementos de um espaço amostral",
+     "habilidades": [
+      "EF08MA22"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Gráficos de barras, colunas, linhas ou setores e seus elementos constitutivos e adequação para determinado conjunto de dados",
+     "habilidades": [
+      "EF08MA23"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Organização dos dados de uma variável contínua em classes",
+     "habilidades": [
+      "EF08MA24"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Medidas de tendência central e de dispersão",
+     "habilidades": [
+      "EF08MA25"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Pesquisas censitária ou amostral",
+     "habilidades": [
+      "EF08MA26",
+      "EF08MA27"
+     ]
+    },
+    {
+     "ano": 8,
+     "objeto_conhecimento": "Planejamento e execução de pesquisa amostral",
+     "habilidades": [
+      "EF08MA26",
+      "EF08MA27"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Análise de probabilidade de eventos aleatórios: eventos dependentes e independentes",
+     "habilidades": [
+      "EF09MA20"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Análise de gráficos divulgados pela mídia: elementos que podem induzir a erros de leitura ou de interpretação",
+     "habilidades": [
+      "EF09MA21"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Leitura, interpretação e representação de dados de pesquisa expressos em tabelas de dupla entrada, gráficos de colunas simples e agrupadas, gráficos de barras e de setores e gráficos pictóricos",
+     "habilidades": [
+      "EF09MA22"
+     ]
+    },
+    {
+     "ano": 9,
+     "objeto_conhecimento": "Planejamento e execução de pesquisa amostral e apresentação de relatório",
+     "habilidades": [
+      "EF09MA23"
+     ]
+    }
+   ],
+   "conteudos": [
+    {
+     "id": "E01",
+     "nome": "Noção de acaso: certo, possível, impossível",
+     "anos": [
+      1,
+      2
+     ],
+     "habilidades_bncc": [
+      "EF01MA20",
+      "EF02MA21"
+     ],
+     "saeb": [
+      "2E1.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "E01.1",
+       "nome": "Eventos certos, prováveis e impossíveis"
+      },
+      {
+       "id": "E01.2",
+       "nome": "Pouco provável, muito provável, improvável"
+      }
+     ]
+    },
+    {
+     "id": "E02",
+     "nome": "Resultados possíveis e chances de ocorrência",
+     "anos": [
+      3,
+      4,
+      5
+     ],
+     "habilidades_bncc": [
+      "EF03MA25",
+      "EF04MA26",
+      "EF05MA22"
+     ],
+     "saeb": [
+      "5E1.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "E02.1",
+       "nome": "Listagem de todos os resultados possíveis"
+      },
+      {
+       "id": "E02.2",
+       "nome": "Eventos mais e menos prováveis"
+      },
+      {
+       "id": "E02.3",
+       "nome": "Resultados igualmente prováveis ou não"
+      }
+     ]
+    },
+    {
+     "id": "E03",
+     "nome": "Probabilidade clássica (resultados equiprováveis)",
+     "anos": [
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF05MA23",
+      "EF06MA30"
+     ],
+     "saeb": [
+      "5E2.3",
+      "9E2.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "E03.1",
+       "nome": "Casos favoráveis / casos possíveis"
+      },
+      {
+       "id": "E03.2",
+       "nome": "Representação fracionária, decimal e percentual"
+      },
+      {
+       "id": "E03.3",
+       "nome": "Probabilidade entre 0 e 1"
+      }
+     ]
+    },
+    {
+     "id": "E04",
+     "nome": "Probabilidade frequentista: experimentos e simulações",
+     "anos": [
+      6,
+      7
+     ],
+     "habilidades_bncc": [
+      "EF06MA30",
+      "EF07MA34"
+     ],
+     "saeb": [
+      "9E2.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "E04.1",
+       "nome": "Frequência relativa"
+      },
+      {
+       "id": "E04.2",
+       "nome": "Aproximação da probabilidade em muitas repetições"
+      },
+      {
+       "id": "E04.3",
+       "nome": "Simulações"
+      }
+     ]
+    },
+    {
+     "id": "E05",
+     "nome": "Espaço amostral pelo princípio multiplicativo e soma das probabilidades",
+     "anos": [
+      8
+     ],
+     "habilidades_bncc": [
+      "EF08MA22"
+     ],
+     "saeb": [
+      "9E2.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "E05.1",
+       "nome": "Construção do espaço amostral"
+      },
+      {
+       "id": "E05.2",
+       "nome": "Princípio multiplicativo"
+      },
+      {
+       "id": "E05.3",
+       "nome": "Soma das probabilidades de todos os elementos = 1"
+      }
+     ]
+    },
+    {
+     "id": "E06",
+     "nome": "Eventos dependentes e independentes",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA20"
+     ],
+     "saeb": [
+      "9E2.4"
+     ],
+     "subconteudos": [
+      {
+       "id": "E06.1",
+       "nome": "Com e sem reposição"
+      },
+      {
+       "id": "E06.2",
+       "nome": "Probabilidade de eventos sucessivos"
+      },
+      {
+       "id": "E06.3",
+       "nome": "Produto de probabilidades"
+      }
+     ]
+    },
+    {
+     "id": "E07",
+     "nome": "Leitura de tabelas simples",
+     "anos": [
+      1,
+      2
+     ],
+     "habilidades_bncc": [
+      "EF01MA21",
+      "EF02MA22"
+     ],
+     "saeb": [
+      "2E1.2",
+      "2E1.3"
+     ],
+     "subconteudos": [
+      {
+       "id": "E07.1",
+       "nome": "Título, linhas e colunas"
+      },
+      {
+       "id": "E07.2",
+       "nome": "Localização de informação"
+      }
+     ]
+    },
+    {
+     "id": "E08",
+     "nome": "Tabelas de dupla entrada",
+     "anos": [
+      2,
+      3,
+      4
+     ],
+     "habilidades_bncc": [
+      "EF02MA22",
+      "EF03MA26",
+      "EF03MA27",
+      "EF04MA27"
+     ],
+     "saeb": [
+      "2E1.2",
+      "2E1.3",
+      "5E1.2",
+      "5E1.3",
+      "5E2.1",
+      "5E2.2",
+      "SAEB5_D27",
+      "SAEB5_D28"
+     ],
+     "subconteudos": [
+      {
+       "id": "E08.1",
+       "nome": "Cruzamento de duas variáveis"
+      },
+      {
+       "id": "E08.2",
+       "nome": "Leitura, interpretação e comparação"
+      },
+      {
+       "id": "E08.3",
+       "nome": "Resolução de problemas com dados"
+      }
+     ]
+    },
+    {
+     "id": "E09",
+     "nome": "Gráficos de colunas, barras e pictóricos",
+     "anos": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "habilidades_bncc": [
+      "EF01MA21",
+      "EF02MA22",
+      "EF03MA26",
+      "EF03MA27",
+      "EF04MA27"
+     ],
+     "saeb": [
+      "2E1.2",
+      "2E1.3",
+      "5E1.2",
+      "5E1.3",
+      "5E2.1",
+      "5E2.2",
+      "SAEB5_D27",
+      "SAEB5_D28"
+     ],
+     "subconteudos": [
+      {
+       "id": "E09.1",
+       "nome": "Leitura de colunas e barras"
+      },
+      {
+       "id": "E09.2",
+       "nome": "Pictogramas e legenda"
+      },
+      {
+       "id": "E09.3",
+       "nome": "Escala do eixo"
+      },
+      {
+       "id": "E09.4",
+       "nome": "Comparação de categorias"
+      }
+     ]
+    },
+    {
+     "id": "E10",
+     "nome": "Variáveis, frequências e elementos constitutivos de gráficos",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA31"
+     ],
+     "saeb": [
+      "9E1.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "E10.1",
+       "nome": "Título, eixos, legenda, fonte e data"
+      },
+      {
+       "id": "E10.2",
+       "nome": "Variável e frequência"
+      },
+      {
+       "id": "E10.3",
+       "nome": "Diferentes tipos de gráfico"
+      }
+     ]
+    },
+    {
+     "id": "E11",
+     "nome": "Gráficos de linhas",
+     "anos": [
+      5
+     ],
+     "habilidades_bncc": [
+      "EF05MA24",
+      "EF05MA25"
+     ],
+     "saeb": [
+      "5E1.2",
+      "5E1.3",
+      "5E1.4",
+      "5E1.5",
+      "5E1.6",
+      "5E2.1",
+      "5E2.2",
+      "SAEB5_D28"
+     ],
+     "subconteudos": [
+      {
+       "id": "E11.1",
+       "nome": "Variação ao longo do tempo"
+      },
+      {
+       "id": "E11.2",
+       "nome": "Leitura de tendências"
+      },
+      {
+       "id": "E11.3",
+       "nome": "Construção"
+      }
+     ]
+    },
+    {
+     "id": "E12",
+     "nome": "Gráficos de setores",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA37"
+     ],
+     "saeb": [
+      "9E2.1",
+      "SAEB9_D36"
+     ],
+     "subconteudos": [
+      {
+       "id": "E12.1",
+       "nome": "Setores proporcionais às frequências"
+      },
+      {
+       "id": "E12.2",
+       "nome": "Leitura de gráficos da mídia"
+      },
+      {
+       "id": "E12.3",
+       "nome": "Quando usar setores"
+      }
+     ]
+    },
+    {
+     "id": "E13",
+     "nome": "Variáveis categóricas e numéricas",
+     "anos": [
+      4,
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF04MA28",
+      "EF05MA25",
+      "EF06MA31"
+     ],
+     "saeb": [
+      "5E1.4",
+      "5E1.5",
+      "5E1.6",
+      "9E1.1"
+     ],
+     "subconteudos": [
+      {
+       "id": "E13.1",
+       "nome": "Variável categórica"
+      },
+      {
+       "id": "E13.2",
+       "nome": "Variável numérica (discreta e contínua)"
+      },
+      {
+       "id": "E13.3",
+       "nome": "Frequência"
+      }
+     ]
+    },
+    {
+     "id": "E14",
+     "nome": "Pesquisa: coleta, organização e representação de dados",
+     "anos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF01MA22",
+      "EF02MA23",
+      "EF03MA28",
+      "EF04MA28",
+      "EF05MA25",
+      "EF06MA33"
+     ],
+     "saeb": [
+      "2E2.1",
+      "5E1.4",
+      "5E1.5",
+      "5E1.6",
+      "9E1.2",
+      "SAEB9_D37"
+     ],
+     "subconteudos": [
+      {
+       "id": "E14.1",
+       "nome": "Formular pergunta"
+      },
+      {
+       "id": "E14.2",
+       "nome": "Coletar dados"
+      },
+      {
+       "id": "E14.3",
+       "nome": "Organizar em listas, tabelas e gráficos"
+      },
+      {
+       "id": "E14.4",
+       "nome": "Comunicar resultados em texto"
+      }
+     ]
+    },
+    {
+     "id": "E15",
+     "nome": "Planilhas eletrônicas para registro e representação de dados",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA33"
+     ],
+     "saeb": [
+      "9E1.2",
+      "SAEB9_D37"
+     ],
+     "subconteudos": [
+      {
+       "id": "E15.1",
+       "nome": "Células, linhas e colunas"
+      },
+      {
+       "id": "E15.2",
+       "nome": "Fórmulas simples"
+      },
+      {
+       "id": "E15.3",
+       "nome": "Geração de gráficos"
+      }
+     ]
+    },
+    {
+     "id": "E16",
+     "nome": "Fluxogramas simples e relações entre objetos",
+     "anos": [
+      6
+     ],
+     "habilidades_bncc": [
+      "EF06MA34"
+     ],
+     "saeb": [],
+     "subconteudos": [
+      {
+       "id": "E16.1",
+       "nome": "Leitura de fluxogramas"
+      },
+      {
+       "id": "E16.2",
+       "nome": "Relações entre objetos representados"
+      }
+     ]
+    },
+    {
+     "id": "E17",
+     "nome": "Interpretação de dados em textos, tabelas e gráficos de outras áreas",
+     "anos": [
+      5,
+      6
+     ],
+     "habilidades_bncc": [
+      "EF05MA24",
+      "EF06MA32"
+     ],
+     "saeb": [
+      "5E1.2",
+      "5E1.3",
+      "5E1.6",
+      "5E2.1",
+      "5E2.2",
+      "9E2.1",
+      "9E2.2",
+      "SAEB5_D28",
+      "SAEB9_D36"
+     ],
+     "subconteudos": [
+      {
+       "id": "E17.1",
+       "nome": "Dados de outras áreas e contextos"
+      },
+      {
+       "id": "E17.2",
+       "nome": "Sínteses e conclusões"
+      },
+      {
+       "id": "E17.3",
+       "nome": "Temas sociais (ambiente, trânsito, consumo)"
+      }
+     ]
+    },
+    {
+     "id": "E18",
+     "nome": "Média aritmética e amplitude",
+     "anos": [
+      7
+     ],
+     "habilidades_bncc": [
+      "EF07MA35"
+     ],
+     "saeb": [
+      "9E1.4",
+      "9E1.5"
+     ],
+     "subconteudos": [
+      {
+       "id": "E18.1",
+       "nome": "Média como indicador de tendência"
+      },
+      {
+       "id": "E18.2",
+       "nome": "Cálculo da média"
+      },
+      {
+       "id": "E18.3",
+       "nome": "Amplitude como dispersão"
+      }
+     ]
+    },
+    {
+     "id": "E19",
+     "nome": "Medidas de tendência central (média, moda, mediana)",
+     "anos": [
+      8
+     ],
+     "habilidades_bncc": [
+      "EF08MA25"
+     ],
+     "saeb": [
+      "9E1.4",
+      "9E1.5"
+     ],
+     "subconteudos": [
+      {
+       "id": "E19.1",
+       "nome": "Moda"
+      },
+      {
+       "id": "E19.2",
+       "nome": "Mediana (dados ordenados)"
+      },
+      {
+       "id": "E19.3",
+       "nome": "Relação com a dispersão"
+      }
+     ]
+    },
+    {
+     "id": "E20",
+     "nome": "Distribuição de frequências em classes",
+     "anos": [
+      8
+     ],
+     "habilidades_bncc": [
+      "EF08MA24"
+     ],
+     "saeb": [
+      "9E1.2"
+     ],
+     "subconteudos": [
+      {
+       "id": "E20.1",
+       "nome": "Variável contínua"
+      },
+      {
+       "id": "E20.2",
+       "nome": "Intervalos de classe"
+      },
+      {
+       "id": "E20.3",
+       "nome": "Histograma"
+      }
+     ]
+    },
+    {
+     "id": "E21",
+     "nome": "Escolha e construção do gráfico adequado",
+     "anos": [
+      8,
+      9
+     ],
+     "habilidades_bncc": [
+      "EF08MA23",
+      "EF09MA22"
+     ],
+     "saeb": [
+      "9E1.2",
+      "SAEB9_D37"
+     ],
+     "subconteudos": [
+      {
+       "id": "E21.1",
+       "nome": "Colunas, setores, linhas: quando usar"
+      },
+      {
+       "id": "E21.2",
+       "nome": "Construção com ou sem planilhas"
+      }
+     ]
+    },
+    {
+     "id": "E22",
+     "nome": "População, censo e amostra",
+     "anos": [
+      7,
+      8
+     ],
+     "habilidades_bncc": [
+      "EF07MA36",
+      "EF08MA26"
+     ],
+     "saeb": [
+      "9E1.3",
+      "9E2.3"
+     ],
+     "subconteudos": [
+      {
+       "id": "E22.1",
+       "nome": "Pesquisa censitária e amostral"
+      },
+      {
+       "id": "E22.2",
+       "nome": "Razões para amostrar"
+      },
+      {
+       "id": "E22.3",
+       "nome": "Representatividade"
+      }
+     ]
+    },
+    {
+     "id": "E23",
+     "nome": "Pesquisa amostral e relatório",
+     "anos": [
+      8,
+      9
+     ],
+     "habilidades_bncc": [
+      "EF08MA27",
+      "EF09MA23"
+     ],
+     "saeb": [
+      "9E1.3",
+      "9E2.3"
+     ],
+     "subconteudos": [
+      {
+       "id": "E23.1",
+       "nome": "Técnicas de amostragem (casual simples, sistemática, estratificada)"
+      },
+      {
+       "id": "E23.2",
+       "nome": "Relatório com gráficos e medidas"
+      },
+      {
+       "id": "E23.3",
+       "nome": "Tendência central e amplitude no relatório"
+      }
+     ]
+    },
+    {
+     "id": "E24",
+     "nome": "Leitura crítica de gráficos divulgados pela mídia",
+     "anos": [
+      9
+     ],
+     "habilidades_bncc": [
+      "EF09MA21"
+     ],
+     "saeb": [
+      "9E2.2"
+     ],
+     "subconteudos": [
+      {
+       "id": "E24.1",
+       "nome": "Escalas inadequadas"
+      },
+      {
+       "id": "E24.2",
+       "nome": "Eixos truncados"
+      },
+      {
+       "id": "E24.3",
+       "nome": "Legendas omitidas"
+      },
+      {
+       "id": "E24.4",
+       "nome": "Proporções distorcidas"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

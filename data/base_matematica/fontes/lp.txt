@@ -1,0 +1,2015 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                            M     A    T   R     I Z     D     E     R    E    F   E   R    Ê   N     C    I A
+
+
+
+                                                                                                                                                                        D    E      M     A   T    E   M     Á    T   I C    A
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                                                                              B  ra s ília - D  F
+
+                                                                                                                                                                                                                 In e p  /M  E  C
+
+
+                                                                                                                                                                                                                         2 0  2 2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                           Ins tituto N a cion al de E stu do s e P e sq uisa s Ed uc ac iona is A nísio T eixe ira(In ep )
+                                           É p erm  itida a re pro du çã o to talo u p arc iald es ta pu b licação ,d es de  qu e citad a a fo n te.
+
+
+
+                                                            G  O V  E R  N O   F E D  E R  A L                                               D  IR E T O  R  IA  D  E  A  V A  L IA Ç  Ã O   D  A  E D  U  C A  Ç Ã  O                       P ub lica d a o n -lin e e m  a b rild e  2 0 22 .
+
+                                                                                                                                                                     B Á  S IC  A  ( D A  E B  )                                             D IS T R IB U IÇ Ã O
+
+                                  M  IN IS T R O  D A  E D  U C A Ç Ã  O                                                                                                                                                                    In ep /M  E C  – In s titu to  N a cio n a ld e  E stu d o s e
+                                                                                                                                                                                                                                            P e sq u isa s  Ed u c a cio n ais  A n ísio  Te ix eira
+                                  V ic to r G o d o y V e ig a
+                                                                                                                                                                                                                                            ¬ Ě ƥū ƑēĚ TŠē Ʈ ƙ ƥƑĿîƙ H Ƒï Ƕ Čî ƙɠ £ ƭ îē Ƒî 
+                                  P R E S ID E N T E  D O   IN E P                                                                                                                                                                          0 4  - L ote  3 2 7 ,T é rre o, A la B
+                                                                                                                                       D  IR E T O  R  IA  D  E  E S  T U D  O  S  E D  U  C A  C IO  N  A IS   (D I R E D  )
+                                  D a n ilo D  u p as  R ib eiro                                                                                                                                                                            C E P  7 0 .61 0 - 9 08  –  B ra sília-D  F –  B ra sil
+                                                                                                                                                                                                                                            F o ne s :(6 1 ) 2 0 2 2- 3 0 7 0
+                                  D IR E T O R  A  D E  A V A L IA Ç Ã O   D A  E D U  C A Ç Ã O   B Á S IC A
+                                                                                                                                       C O  O R D  EN  A Ç Ã O   D E  E D IT O R A Ç  Ã O  E  P U B L IC A Ç Õ  E S                         d ire d.p u b licac oe s @ in e p.g o v.b r - htt p://pu b lica -
+                                  M  ich e le C ris tin a S ilv a M  e lo                                                                                                                                                                   c oe s.in ep .g ov .br
+                                                                                                                                       (C O  EP )
+                                  D IR E T O R  D  E A  V A L IA Ç Ã O  D  A  E D U C  A Ç Ã O  S U  P E R IO R                        P risc ila P e re ira S a n to s
+
+                                  A lv a ro L u is K o h n  P a risi                                                                                                                                                                        A  e xa tid ã o d a s in for m a ç õe s e  d o s co n c eito s
+                                                                                                                                       A P O  IO  E D IT O R IA  L                                                                          s ã o d e  ex clu siv a re s po n s ab ilida d e d a  eq u ip e
+                                  D IR E T O R  D  E E S T A T ÍS T ICA  S  ED  U C A C  IO N A  IS                                    Ja na ín a d a  C o st a S a n to s
+                                                                                                                                                                                                                                            té cn ica .
+                                  C a rlo s E d u a rd o M  o re n o S a m  p a io
+                                                                                                                                       P R O  JET O  G  R Á F IC O  C A  P A /M  IO LO
+                                  D IR E T O R  D  E E S T U D  O S  E D U  C A C IO N  A IS                                           M a rc o s H  ar tw  ich /R a p h ae l C . Fr eita s                                                 E sta  p u b licaç ão  d e ve rá  se r cita d a d a  se g uin te
+
+                                  L u ís F ilipe  de  M  ira nd a  G ro c h o ck i                                                                                                                                                          fo rm  a:
+                                                                                                                                       R E V IS Ã O
+                                  D IR E T O R  D  E G  E S TÃ O   E P L A N  E JA M  E N T O                                          Lín g u a P o rtu g u es a                                                                           B R A  S IL. Ins titu to N  ac ion a l de  E stu d o s e
+
+                                  Jô fra n  L im a  R o se n o                                                                         A lin e F e rre ira d e  S o u za                                                                    P e sq u isa s E d u ca c ion a is A n ísio T e ixe ira (In e p).
+
+                                  D IR E T O R  D  E T E C N  O L O G  IA  E D  ISS E M  IN A Ç Ã  O                                   N O  R M A  LIZ A Ç Ã  O                                                                             M  atr ize s d e re fe rê nc ia d e  m a te m  átic a d o  S ae b
+                                                                                                                                       A lin e d o  N a s cim  e nt o P e re ira                                                            –  B N C C  .B ra s ília,2 0 2 2 .
+                                  D E  IN F O R  M A  Ç Õ E S  E D U C A  C IO N A  IS
+                                  F er n an d o  S zim  a n sk i
+                                                                                                                                       D IA G  R A M  A Ç Ã  O  E  A R T E -F IN A L
+                                  A S S E S S O R  A  D E  C O M  U N  IC A Ç Ã O   S O C IA L                                         R a p ha e l C .F re ita s
+
+                                  A n n a  P risc illa D i V a sc o n ce lo s
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                             S    U     M      Á     R    I O
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                  M  A  T R  IZ  D  E   R  E F E R  Ê  N C  IA   D  E  M   A T  E M  Á  T IC  A   -  2 º, 5  º E  9  ° A  N  O  S   D  O   E N  S  IN  O   F U  N  D  A M   E N  T A  L . ...........................................................................................................4
+
+
+                                         £  À    '  ¤  ~  Ȃ     H  A  B IL  ID  A D  E  S  D  A   M  A  T R  IZ   D E   M  A  T E M   Á T  IC A   –  2  º A  N  O   D  O   E  N  S IN  O   F U  N  D  A  M  E  N  T A  L .....................................................................................4
+
+
+
+                                         £  À    '  ¤  ~  ȃ     H  A  B IL ID  A  D  E S  D  A   M  A  T R  IZ  D  E  M  A  T E M  Á  T IC  A   – 5  º A  N  O   D O   E  N  S IN  O   F U  N  D A  M  E  N  T A L  ..................................................................................................8
+
+
+                                         £  À    '  ¤  ~  Ȅ     O     Tg T'    '  / ¬ '    q    ¹ ¤  Tè '  / q    ¹ / q    ¹ T     ɝȊ  ǻ  s  ~  ' ~  /  s  ¬ Ts  ~  G À  s  '   q  /  s  ¹  g  ..................................................................................................6        C
+                                                                                                                                                                                                                                                                                                                                    NC
+                                                                                                                                                                                                                                                                                                                                    B
+                                                                                                                                                                                                                                                                                                                                    -
+                                                                                                                                                                                                                                                                                                                                    A
+                                                                                                                                                                                                                                                                                                                                    C
+                                                                                                                                                                                                                                                                                                                                    TI
+                                                                                                                                                                                                                                                                                                                                    Á
+                                                                                                                                                                                                                                                                                                                                    M
+                                                                                                                                                                                                                                                                                                                                    TE
+                                                                                                                                                                                                                                                                                                                                    A
+                                                                                                                                                                                                                                                                                                                                    M
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                                                                                                                                                                                                                                                                    D
+                                                                                                                                                                                                                                                                                                                                    A
+                                                                                                                                                                                                                                                                                                                                    CI
+                                                                                                                                                                                                                                                                                                                                    N
+                                                                                                                                                                                                                                                                                                                                    Ê
+                                                                                                                                                                                                                                                                                                                                    ER
+                                                                                                                                                                                                                                                                                                                                    F
+                                                                                                                                                                                                                                                                                                                                    RE
+
+                                                                                                                                                                                                                                                                                                                                    DE
+                                                                                                                                                                                                                                                                                                                                    Z
+                                                                                                                                                                                                                                                                                                                                    RI
+                                                                                                                                                                                                                                                                                                                                    T
+                                                                                                                                                                                                                                                                                                                                    A
+                                                                                                                                                                                                                                                                                                                                    M
+
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                    3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                  M   A  T  R  I Z   D   E   R  E  F  E R   Ê  N  C  I A    D  E   M   A   T  E M   Á   T I C  A    -  2  º , 5  º  E   9  °  A   N  O   S   D   O    E  N  S  I N  O    F  U   N  D   A  M   E  N   T A   L  .
+
+
+
+
+
+
+
+                                                                                                                                                               Q  U A  D  R O   1
+
+
+
+                                                                                                  H  A B  IL ID  A D  E S  D  A   M  A T R  IZ  D  E  M  A T E M  Á  T IC A   –  2 º A  N  O  D  O   E N  S IN  O  F U  N  D A  M  E N  T A  L
+
+
+                                                                                                                                                                                                                                                                                                  (co ntin ua )
+
+                                                                                                                                                                           E IX O  S   C O  G  N  IT IV O  S
+
+                                             E IX O  S  D  O
+                                        C O  N  H  E C IM  E N  T O                        C O  M  P R  E E N  D E  R  E  A  P L IC A  R  C  O  N C  E IT O  S  E
+                                                                                                                                                                                                             R  E S O  LV  E R  P  R O  B L E  M  A S  E  A  R  G U  M  E N  T A R
+                                                                                                              P R  O  C E D  IM  E N  T O  S
+
+
+                                                                                             R  ec o n h e c e r o  q u e  o s  n ú m  e ro s  n a tu ra is  in d ica m   e m                         R e s o lv e r p ro b le m  a s d  e a d iç ã o o u  d e  s u b tra ç ã o ,e n v o lv e n d o
+                                                                              2 N  1 .1      d ife re n te s  s itu a çõ e s : q u a n tid a d e ,o r d e m  ,m  e d id a  o u        2  N 2 .1       Š Ʈ Ş  Ě Ƒū ƙ Šî ƥƭ Ƒî Ŀƙ ē Ě î ƥě Ȅ ū Ƒē Ě Š ƙ ɈČū Ş  ū ƙ ƙ ĿĳŠ ĿǶ Č î ē ū ƙ ē Ě ŏƭŠ  ƥî ƑɈ
+
+                                                                                             Č Ŭ ē Ŀĳ ū ē Ě Ŀē ĚŠ ƥ ĿǶ Čî ď Ĉ ū ɍ                                                                   a cre s c e n ta r, s e p a ra r o u  re tira r.
+
+
+                                                                                                                                                                                                     R  es o lv e r p r o b lem  a s  d e  m  u ltip lica ç ã o  o u  d e  d iv isã o  (p o r 2  ,3 ,
+                                                                                             Tē Ě Š ƥ ĿǶ Čî Ƒ î Ǝū ƙ Ŀď Ĉ ū ū Ƒē ĿŠ î ŕēĚ ƭ Ş  ū ċ ŏĚ ƥū ū ƭ ƥĚ ƑŞ  ū                        ȅ ū ƭ Ȇ ɛɈĚ Š Ǆū ŕǄ Ě Š ē ū Š Ʈ Ş  Ě Ƒū ƙ Š î ƥƭ Ƒî Ŀƙ ɈČū Ş  ū ƙ ƙ Ŀĳ Š ĿǶ Čî ē ū ƙ 
+                                                                              2 N  1 .2                                                                                               2  N 2 .2
+                                                                                             e m  u m  a  s e q u ê n cia  (1 º, 2 º  et c.).                                                         d e  fo rm  a ç ã o  d e g  ru p o s ig u a is  o u  p ro p o rc io n a lid ad  e (in c lu in d o
+                                                                                                                                                                                                     d o b ro , m  e ta d e , trip lo  o u te rç a  p a rt e) .
+
+
+                                                                                             E s c re v e r n ú m  e ro s  n a tu ra is  d e  a té  3  o rd e n s  e m   su a
+                                                                                             re p re s e n ta ç ã o  p o r a lg a rism  o s  o u  e m   líng u a  m  a te r n a                       A n a lis a r a rg u m  e n t a çõ e s  so b r e a  re s o lu ç ã o d e  p r o b lem  a s  d e
+
+                                                                              2 N  1 .3      O  U  a s s o cia r  o  re g ist ro  n u m  é rico  d e  n ú m  e ro s                   2  N 2 .3       a d içã o ,s u b tra ç ã o , m  u ltip lica ç ã o o u  d iv is ão  e n v o lv e n d o  n ú m  e ro s
+                                                                                             n a tu ra is  d e a té  3  o rd e n s  a o  re g ist ro  e m   líng u  a                                 n a tu ra is .
+
+                                                                                             m  a te rn a .
+           C                       N  Ú  M  E R O  S
+           C                                                                                 C o m  p a r a r O  U  o rd  e n a r Ɛ ƭ î Š ƥĿē î ē Ě ƙ ē Ě ūċ  ŏĚƥū ƙ ɚî ƥě 
+           N                                                                  2 N 1  .4
+           B                                                                                 2  o rd e n s ).
+           -
+           CA                                                                                C o m  p a r a r O  U  o rd  e n a r n ú m  e ro s  n a tu ra is d  e a té  3
+           I                                                                  2 N 1  .5
+           ÁT                                                                                o rd e n s c o m   o u  s e m   su p o r te  d a  re ta  n u m  é ric a .
+           M
+           E
+           AT                                                                                Tē Ě Š ƥĿǶ Č î Ƒa  o rd e m   o c u p a d a  p o r u m   a lg a ris m  o
+           M                                                                  2 N 1  .6      O U   s e u  va lo r p o s ic ion  al (o u  v a lo r re la tiv o ) em   u m
+           E
+           D                                                                                 n ú m  e ro  n a tu ra ld e  a té  3  o rd e n s .
+           A
+           I                                                                                 C a lc u la r o  re su lt ad  o d e  a d iç õ e s o u  s u b tra ç õ e s ,
+           NC                                                                 2 N 1  .7
+           Ê                                                                                 en  vo lv e n d o  n ú m  e ro s  n a tu ra is d  e a té  3  o rd e n s .
+           R
+           FE
+           E                                                                                 C o m  p o r  O U   d e c o m  p o r n  ú m  e ro s n a tu r a is d e  a té  3
+           R                                                                  2 N 1  .8      o rd e n s p o r m  e io  d e  d ife re n te s  ad  içõ e s .
+           E
+           D
+           IZ
+           R
+           AT
+           M
+
+
+
+
+
+
+          4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                               Q  U A  D  R O   1
+
+
+
+                                                                                                  H  A B  IL ID  A D  E S  D  A   M  A T R  IZ  D  E  M  A T E M  Á  T IC A   –  2 º A  N  O  D  O   E N  S IN  O  F U  N  D A  M  E N  T A  L
+
+                                                                                                                                                                                                                                                                                              (co ntin ua ção )
+
+
+                                                                                                                                                                           E IX O  S   C O  G  N  IT IV O  S
+                                             E IX O  S  D  O
+                                                                                          C O  M  P  R E E N  D  E R  E  A  P L IC  A R   C O  N  C E IT O  S  E
+                                        C O  N  H  E C IM  E N  T O                                                                                                                                          R  E S O  L V E R   P R  O B  L E M  A  S  E  A R  G  U M  E N  T A  R
+                                                                                                              P R  O  C E D  IM  E N  T O  S
+
+
+                                                                                             Tē Ě Š ƥ ĿǶ Čî Ƒ î Čŕî ƙ ƙ ĿǶ Č î ďĈ ū O  U   Čŕî ƙ ƙ ĿǶ Č îƑ ū ċ ŏĚ ƥū ƙ ū ƭ 
+                                                                              2 A  1 .1       ƑĚ Ǝ ƑĚ ƙ ĚŠ  ƥî ďƉ Ě ƙ Ǝ ū ƑǶ ĳ ƭ Ƒî ƙ ɈƎ ū ƑŞ  Ě Ŀū ē Ěî ƥƑ Ŀċ ƭ ƥū ƙ Ɉ
+
+                                                                                             ta is c o m  o  co r, fo r m  a  e m  e d id a .
+
+
+                                                                                             In fe r ir O  U  d e s c re v e r a trib u to s  o u  p ro p rie d a d e s
+                                                                              2 A  1 .2       co m  u n s q u e  o s  e lem   en t o s q u e  c o n s titu e m   u m  a
+
+                                                                                             s e q u ê n cia  d e  n ú m  e ro s  n a tu ra is  a p re s e n ta m  .
+                                    Á  L G E B  R A
+                                                                                             In fe rir  o  p ad  rã o o u  a  re g u la rid a d e  d e u m  a  s e q u ê n cia
+
+                                                                              2 A  1 .3       ē ĚŠ Ʈ Ş  Ě Ƒū ƙ Š î ƥƭ Ƒî Ŀƙ ūƑ ē Ě Š îē ū ƙ Ɉē Ě ū ċ ŏĚƥū ƙ ū ƭ ē Ě 
+                                                                                             Ƕ ĳ ƭ Ƒî ƙ ɍ
+
+
+                                                                                             In fe rir  o s e le m  e n to s a u s e n te s e m   u m  a  s e q u ên c ia
+
+                                                                              2 A  1 .4       ē ĚŠ Ʈ Ş  Ě Ƒū ƙ Š î ƥƭ Ƒî Ŀƙ ūƑ ē Ě Š îē ū ƙ Ɉē Ě ū ċ ŏĚƥū ƙ ū ƭ ē Ě 
+                                                                                             Ƕ ĳ ƭ Ƒî ƙ ɍ
+
+
+                                                                                             Tē Ě Š ƥ ĿǶ Čî Ƒ a  loc a liza ç ã o  O  U  a  d e s cr içã o /e s b o ço  d  o
+                                                                                                                                                                                                      D  e sc re v e r O  U   Ě ƙċ ū  ďî Ƒ ūē Ě ƙ ŕū Č î Ş  ĚŠ  ƥū ē Ě Ǝ Ěƙ ƙ ū î ƙ Ěɓū ƭ ū ċ ŏĚ ƥū ƙ 
+                                                                                             ē Ě ƙ ŕū Čî Ş  Ě Š ƥū ē Ě Ǝ Ě ƙ ƙ ū îƙ Ě ɓū ƭ ē Ě ū ċ ŏĚƥ ū ƙĚ Ş
+                                                                              2 G  1 .1      r e p re s en  ta çõ e s  b id im  e n sio n a is ( m  a p a s, c ro q u is              2  G 2 .1       e m  re p r e se n ta ç õ e s  b id im  e n sio n a is  (m  a p a s, c ro q u is  e tc .)o u
+                                                                                                                                                                                                      p la n ta s  d e  a m  b ien t e s, d e  a c o rd o  c o m  c o n d iç õ e s d  ad  as .
+                                                                                             e tc .).
+                                                                                                                                                                                                                                                                                                                                    C
+                                                                                                                                                                                                                                                                                                                                    C
+                                                                                             R  ec o n h e c e r/n o m   ea r  Ƕ ĳ ƭ Ƒî ƙ ĳ Ě ū Ş  ě ƥƑĿČ î ƙĚ ƙ Ǝ î Č Ŀî Ŀƙ                                                                                                                                                     N
+                                    G  E O  M  E T R IA                                      (c u b o , b lo co  re ta n g u  lar, p irâ m  id e , co n e , c ilind ro  e                                                                                                                                                           B
+                                                                              2 G  1 .2                                                                                                                                                                                                                                              -
+                                                                                             Ě ƙ ĲĚ Ƒî ɛɈƑĚŕî Č ĿūŠ î Š ē ū  ɠî ƙ Čū Ş  ū ċ ŏĚ ƥū ƙ ē ū Ş  ƭ Š ē ū                                                                                                                                                            A
+                                                                                             fís ico .                                                                                                                                                                                                                              IC
+                                                                                                                                                                                                                                                                                                                                    ÁT
+                                                                                                                                                                                                                                                                                                                                    M
+                                                                                             R  ec o n h e c e r/n o m   ea r  Ƕ ĳ ƭ Ƒî ƙ ĳ Ěū Ş   ěƥ ƑĿČî ƙ Ǝ ŕî Š î ƙ                                                                                                                                                          E
+                                                                              2 G  1 .3                                                                                                                                                                                                                                              AT
+                                                                                             (c írc u lo,q  u ad  ra d o ,r e tâ n g u lo  e t riâ n g u lo ).                                                                                                                                                                      M
+
+                                                                                                                                                                                                                                                                                                                                    DE
+                                                                                                                                                                                                                                                                                                                                    A
+                                                                                                                                                                                                                                                                                                                                    I
+                                                                                                                                                                                                                                                                                                                                    NC
+                                                                                                                                                                                                                                                                                                                                    Ê
+                                                                                                                                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                                                                                                                                                                                                                                                                    EF
+                                                                                                                                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                                                                                                                                                                                                                                                                    D
+                                                                                                                                                                                                                                                                                                                                    Z
+                                                                                                                                                                                                                                                                                                                                    RI
+                                                                                                                                                                                                                                                                                                                                    AT
+                                                                                                                                                                                                                                                                                                                                    M
+
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                    5
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                               Q  U A  D  R O   1
+
+
+
+                                                                                                  H  A B  IL ID  A D  E S  D  A   M  A T R  IZ  D  E  M  A T E M  Á  T IC A   –  2 º A  N  O  D  O   E N  S IN  O  F U  N  D A  M  E N  T A  L
+
+                                                                                                                                                                                                                                                                                              (co ntin ua ção )
+
+
+                                                                                                                                                                           E IX O  S   C O  G  N  IT IV O  S
+                                             E IX O  S  D  O
+                                                                                          C O  M  P  R E E N  D  E R  E  A  P L IC  A R   C O  N  C E IT O  S  E
+                                        C O  N  H  E C IM  E N  T O                                                                                                                                          R  E S O  L V E R   P R  O B  L E M  A  S  E  A R  G  U M  E N  T A  R
+                                                                                                              P R  O  C E D  IM  E N  T O  S
+
+
+                                                                                             C o m   p a ra r c o m  p r im e n t o s, c a p a cid a d e s  o u  m  a s sa s
+                                                                                             O  U  o r d e n a rĿŞ  î ĳ Ě Š ƙ ē Ěū ċ ŏĚ ƥū ƙ Č ū Ş  ċ î ƙĚ                                      D e t er m  in a r a  d a ta  d e  in ício , a  d a ta  d e t é rm  in o  o u  a d u r a çã o  d e
+                                                                             2 M  1 .1       n a c o m  p a r aç ã o v is u a ld e  s e u s c o m  p r im e n t o s,                 2  M  2 .1      u m   ac o n te c im  e n to  e n tre  d u a s  d a ta s .
+
+                                                                                             c a p a cid a d e s  o u  m  a ss a s .
+
+
+
+                                                                                             E s tim  a r/ in fe rir m  e d id a  d e  co m  p  rim  e n to ,c a p a c id a d e
+                                                                                             ū ƭ Ş  î ƙ ƙî ē Ě ū ċ ŏĚ ƥū ƙ Ɉƭ ƥĿŕĿǕî Š ē ū ƭ Š Ŀē î ē Ě ƙ ē Ě Ş  Ěē  Ŀēî                      D e t er m  in a r o  h o rá r io d e  in íc io, o  h o rá rio  d e  té rm  in o  o u  a  d u ra ç ã o
+                                                                             2 M  1 .2                                                                                               2  M  2 .2
+                                                                                             c o n v en  cio n a is  ou  n ã o  O  U  m   e d ir c o m  p rim  e n to ,                               d e u m   a co n t e cim  e n to .
+                                                                                             Č î Ǝ î ČĿē î ē Ě ū ƭ Ş  î ƙ ƙî ē Ě ūċ ŏĚ ƥū ƙ ɍ
+
+
+
+                                                                                             Tē Ě Š ƥ ĿǶ Čî Ƒ a  m  ed  id a d o  c o m  p r im e n t o ,d a
+                                                                                                                                                                                                      R  es o lv e r p ro b  lem  a s  q u e  e n vo lv a m   m  o e d a s e /o u  c é d u las  d o
+                                                                             2 M  1 .3       Čî Ǝ î Č Ŀē î ē Ě ū ƭ ēî Ş  î ƙ ƙî ē Ě ū ċ ŏĚ ƥū ƙ Ɉēî ē î î ĿŞ  î ĳ Ě Ş       2  M  2 .3
+                                                                                             d e  u m   in st ru m  e n to d e  m  e d id a .                                                         sis te m  a  m  o n e tá rio  b ra s ile iro .
+
+                                    G  R A  N D  E Z A  S  E
+                                                                                             R  ec o n h e c e r u n id a d e s  d e  m  e d id a  e /ou  in s tru m   en t o s
+                                    M  E D  ID  A S
+                                                                             2 M  1 .4       u tiliza d o s  p a ra  m  e d ir co m  p  rim  e n to ,t e m  p o ,m  a s s a
+                                                                                             o u c a p a c ida d  e.
+
+
+                                                                                             Tē Ě Š ƥ ĿǶ Čî Ƒ se q u ê n c ia  d e a c o n te c im  e n to s  re lat ivo s
+           C
+           C                                                                 2  M  1 .5      a  u m
+           N
+           B                                                                                 d ia .
+           -
+           A
+           IC                                                                                Tē Ě Š ƥ ĿǶ Čî Ƒ d a ta s ,d ia s  d a  s em  a n a  o u  m  e s e s d  o a n o
+           ÁT                                                                2  M  1 .6      e m   c a len d á r io O  U   es c re v e r u m  a  d a ta , a p re s e n ta n d o
+           M
+           E                                                                                 o  d ia ,o  m  ê s e  o  a n o .
+           AT
+           M
+                                                                                             R  ela c io n a r v a lo re s  d e m  o e d a s  e /o u c é d u la s d  o
+           DE
+           A                                                                 2  M  1 .7      s ist em   a m  o n e tá rio  b ra s ileiro , c o m   b a s e n a s  im  a g e n s
+           I
+           NC                                                                                ē Ě ƙ ƙ Ěƙ ū ċ ŏĚ ƥū ƙ ɍ
+           Ê
+           R
+           E
+           EF
+           R
+           E
+           D
+           Z
+           RI
+           AT
+           M
+
+
+
+
+
+
+          6
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                               Q  U A  D  R O   1
+
+
+
+                                                                                                  H  A B  IL ID  A D  E S  D  A   M  A T R  IZ  D  E  M  A T E M  Á  T IC A   –  2 º A  N  O  D  O   E N  S IN  O  F U  N  D A  M  E N  T A  L
+
+                                                                                                                                                                                                                                                                                                 (co nc lusã o)
+
+
+                                                                                                                                                                           E IX O  S   C O  G  N  IT IV O  S
+                                             E IX O  S  D  O
+                                                                                          C O  M  P  R E E N  D  E R  E  A  P L IC  A R   C O  N  C E IT O  S  E
+                                        C O  N  H  E C IM  E N  T O                                                                                                                                          R  E S O  L V E R   P R  O B  L E M  A  S  E  A R  G  U M  E N  T A  R
+                                                                                                              P R  O  C E D  IM  E N  T O  S
+
+
+                                                                                                ŕî ƙ ƙĿǶ Č î Ƒ re su lta d o s  d e  e v e n to s  co t idia n o s                                   R  e p re s e n ta r o s  d a d o s  d e  u m  a  p e sq u is a  e st a tíst ica  o u  d e  u m
+                                                                              2 E 1 .1       a le a tó rio s  co m   o “ p o u co  p ro v á v e is”, “m  u ito                        2  E 2 .1       le va n t am   en t o  em   lis ta s ,ta b e la s  (s im p  les  o u  d e  d u p la e n t ra d a ) o u
+
+                                                                                             p ro v á v e is”, “c e rto s ” o u “ im  p o ss ív e is”.                                                ĳ Ƒï Ƕ Č ū ƙɚċ î Ƒ Ƒî ƙ ƙĿŞ  Ǝ ŕĚ ƙ ɈČū ŕƭ Š î ƙ ƙĿŞ  Ǝ ŕĚ ƙ ū ƭ Ǝ ĿČƥŬ Ƒ ĿČū ƙ ɛɍ
+
+
+                                    P R  O  B A  B IL ID  A D  E E                           g Ě Ƒɓ Ŀē Ě Š ƥĿǶ Č î ƑO  U  c o m  p  a ra r d a d o s  e s ta tíst ico s  o u
+                                                                              2 E 1 .2       in fo r m  a çõ e s  e xp  re ss o s  e m  t a b e las  (s im  p les  o u  d e
+                                    E S T A  T ÍS T IC A
+                                                                                             d u p la e n tr ad  a) .
+
+                                                                                             g Ě ƑɓĿē Ě Š ƥ ĿǶ Č î ƑO  U  c o m  p a r a r d a d o s  e st at ístic o s
+
+                                                                              2 E 1 .3       Ě Ǌ Ǝ ƑĚ ƙ ƙ ū ƙĚ Ş  ĳ Ƒï Ƕ Č ū ƙ ɚċ î ƑƑî ƙ ƙĿŞ  Ǝ ŕĚ ƙ ɈČū ŕƭ Š î ƙ 
+                                                                                             s im  p les  o u p ic tó ric o s ).
+
+
+                                  F on te:E lab no rad o p ela D a eb /Ine p.
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                    C
+                                                                                                                                                                                                                                                                                                                                    C
+                                                                                                                                                                                                                                                                                                                                    N
+                                                                                                                                                                                                                                                                                                                                    B
+                                                                                                                                                                                                                                                                                                                                    -
+                                                                                                                                                                                                                                                                                                                                    A
+                                                                                                                                                                                                                                                                                                                                    IC
+                                                                                                                                                                                                                                                                                                                                    ÁT
+                                                                                                                                                                                                                                                                                                                                    M
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                                                                                                                                                                                                                                                                    AT
+                                                                                                                                                                                                                                                                                                                                    M
+
+                                                                                                                                                                                                                                                                                                                                    DE
+                                                                                                                                                                                                                                                                                                                                    A
+                                                                                                                                                                                                                                                                                                                                    I
+                                                                                                                                                                                                                                                                                                                                    NC
+                                                                                                                                                                                                                                                                                                                                    Ê
+                                                                                                                                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                                                                                                                                                                                                                                                                    EF
+                                                                                                                                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                                                                                                                                                                                                                                                                    D
+                                                                                                                                                                                                                                                                                                                                    Z
+                                                                                                                                                                                                                                                                                                                                    RI
+                                                                                                                                                                                                                                                                                                                                    AT
+                                                                                                                                                                                                                                                                                                                                    M
+
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                    7
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                               Q  U A  D  R O   2
+
+
+
+                                                                                                  H  A B  IL ID  A D  E S  D  A   M  A T R  IZ  D  E  M  A T E M  Á  T IC A   –  5 º A  N  O  D  O   E N  S IN  O  F U  N  D A  M  E N  T A  L
+
+                                                                                                                                                                                                                                                                                                  (co ntin ua )
+
+
+                                           E IX O  S  D  O                                                                                                               E IX O  S  C  O  G N  IT IV  O S
+
+                                     C O  N  H  E C IM  E N  T O             C O  M  P R  E E N  D E  R  E  A  P L IC A  R  C  O  N C  E IT O  S  E  P R  O  C E D  IM  E N  T O  S                               R E S  O  LV  E R  P  R O  B L E M  A  S  E  A  R G  U  M  E N  TA  R
+
+
+                                                                                     E s cr e ve r n ú m  e ro s  ra cio n a is (n a tu ra is d e  a té  6  o rd e n s,
+                                                                                     ƑĚ Ǝ ƑĚ ƙ ĚŠ ƥ îď Ĉ ū ĲƑî ČĿū Š ï ƑĿî ū ƭ ēĚ Č ĿŞ  îŕǶ Š Ŀƥî îƥ ěî ū Ƒē Ě Ş  ē ū ƙ                           R  es o lv e r p r o b lem   as  d e  a d iç ão  o u  d e  s u b tr a çã o , e n v o lve n d o
+
+                                                                       5 N  1 .1     m  ilés im  o s) e m   su a  re p re s e nt aç ã o  p o r a lga ris m  o s o u  e m   líng u a          5  N 2 .1     Š Ʈ Ş  Ě Ƒū ƙ Š î ƥƭ Ƒî Ŀƙ ēĚ î ƥě ȇ ū Ƒē Ě Š ƙ ɈČū Ş  ū ƙ ƙ Ŀĳ Š ĿǶČ î ē ū ƙ ē Ě 
+                                                                                     m  a te rn a  O U   a ss o c iar  o r eg is tro  n u m  é rico  a o  re g istro  e m   líng u a                       ŏƭ Š ƥî ƑɈîČ ƑĚ ƙ ČĚ Š ƥ î ƑɈƙĚ Ǝ î Ƒî ƑɈƑĚ ƥĿƑî Ƒ ɈČū Ş  Ǝ î Ƒî Ƒū ƭ Č ū Ş  Ǝ ŕĚ ƥî Ƒɍ
+
+                                                                                     m  a te rn a .
+
+                                                                                                                                                                                                           R  es o lv e r p r o b lem  a s  d e  m  u ltip lica ç ã o  o u  d e  d iv isã o ,
+
+                                                                                     Tē Ě Š ƥĿǶ Č î Ƒî ū Ƒē Ě Ş  ū Čƭ  Ǝ î ē î Ǝū Ƒ ƭ Ş  îŕĳ î Ƒ ĿƙŞ  ū ~  À ƙ Ě ƭ Ǆ î ŕūƑ                       e n v o lve n d  o n ú  m  er o s n a tu r a is d e  a té  6  o rd e n s ,c o m   o s
+                                                                       5 N  1 .2     p o s icio n a l(o u  v a lo r re la tiv o) e m   u m   n ú m  e r o n  at u ra l d e  at é 6           5  N 2 .2     ƙ Ŀĳ Š ĿǶČ î ē ū ƙ ē Ě Ĳū ƑŞ  î ď Ĉ ū ēĚ ĳ Ƒƭ Ǝ ū ƙ Ŀĳ ƭ î ĿƙɚĿŠ Č ŕƭ ĿŠē  ū 
+
+                                                                                     o rd e n s .                                                                                                          re p a r tiçã o  e q u ita tiv a  e m  e d id a ), p ro p  o rcio n a lid a d e  o u
+                                                                                                                                                                                                           d is p o siç ã o  re ta n g u la r.
+
+
+                                                                                                                                                                                                           R  es o lv e r p r o b lem  a s  d e  a d iç ão  o u  d e  s u b tr aç ã o , e n v o lve n d o
+                                                                                     C o m   p a ra r O  U   o rd e n a r  n ú m  e ro s r a cio n a is  (n a tu ra is  d e  at é  6
+                                                                       5 N  1 .3     ū Ƒē Ě Š ƙ ɈƑĚ Ǝ ƑĚ ƙ Ě Š ƥî ďĈ ū ĲƑ î ČĿū Š ï ƑĿî ū ƭ ē Ě ČĿŞ  î ŕǶ Š Ŀƥî î ƥě î ūƑ ē Ě Ş     5  N 2 .3     n ú m  e ro s  ra c ion a is  a p e n a s n a  s u a r e p re s en  ta çã o  d e c im  a l
+                                                                                                                                                                                                           Ƕ Š Ŀƥî î ƥě î ūƑē Ě Ş  ē ū ƙ Ş  Ŀŕěƙ ĿŞ  ū ƙ ɈČū Ş  ū ƙ ƙ Ŀĳ Š ĿǶČ î ē ū ƙ ē Ě 
+                                                                                     d o s  m  ilés im  o s ),c o m  o u  s e m   s u p o rt e d a  re t a n u m   ér ica .
+                                                                                                                                                                                                           ŏƭ Š ƥî ƑɈî Č ƑĚ ƙČ Ě Š ƥî ƑɈƙ Ě Ǝ î Ƒî ƑɈƑĚ ƥĿƑî ƑɈČ ū Ş  Ǝ î Ƒî Ƒū ƭ Č ū Ş  Ǝ ŕĚ ƥî Ƒɍ
+
+
+                                                                                                                                                                                                           R  es o lv e r p r o b lem  a s  d e  m  u ltip lica ç ã o  o u  d e  d iv isã o ,
+                                                                                     C o m   p o r O  U  d e c o m  p  o r n ú m  e ro s  n a tu ra is  d e a té  6  o r d en  s                           e n v o lve n d  o n ú  m  er o s r a cio n a is  ap  en a s  n a  s u a  re p re s e n ta çã o
+
+                                   N  Ú M  E R  O  S                   5 N  1 .4     n a  fo rm  a  a d itiv a , o u e m   s u a s  o rd e n s ,o u  e m   a d iç õ e s e                     5 N  2 .4    ē Ě Č ĿŞ  î ŕǶŠ  Ŀƥî îƥ ěî ū Ƒē  ĚŞ  ē ū ƙ Ş  Ŀŕě ƙĿŞ  ū ƙ ɈČū Ş   ūƙ ƙ Ŀĳ Š ĿǶ Čî ē ū ƙ 
+                                                                                     m  u ltip lica ç õ e s .                                                                                              d e  fo rm  a ç ã o  d e  g ru p o s ig u a is ( inc lu in d o  re p a r tiçã o  e q u ita tiv a
+
+           C                                                                                                                                                                                               d e  m  e d id a ), p ro p o r cio n a lid a d e  o u  d isp o s iç ã o  re ta n g u la r.
+           C
+           N
+           B                                                                         C  a lcu la r o  r es u lta d o  d e  a d içõ e s  o u  su b t ra ç õ es  e n v o lve n d o                           R  e so  lve r p  ro b le m  a s q u e  e n v o lva m   fr a çã o  c o m  o  re su lta d o  d e
+           -                                                           5  N 1 .5     n ú m  e r o sn  at u ra is d e  a té  6  o rd  en  s.                                                   5 N  2 .5    u m  a d  ivis ã o  (q u o c ien t e) .
+           A
+           IC
+           ÁT                                                                        C  a lcu la r o  r es u lta d o  d e  m  u ltip lica ç õ e s o u  d iv is õ es  e n v o lve n d  o
+           M                                                           5  N 1 .6                                                                                                              5 N  2 .6    R  e so  lve r p  ro b le m  a s s im  p le s d e  c o n ta g e m   (co m  b  ina t ó ria ).
+           E                                                                         n ú m  e r o sn  at u ra is d e  a té  6  o rd  en  s.
+           AT
+           M                                                                         A  s so  cia r o  q u  o cie n te  d e  u m  a  d iv isã o  c o m   re s to  z er o  d e  u m                         R  e so  lve r  p ro b le m  a s q u  e e n v o lv a m   1 0 %  , 2 5 %   , 5 0 %  , 7 5 %    e
+
+           DE                                                          5  N 1 .7     n ú m  e r o n  at u ra l d e a t é 6  o r d e n s p o r  2 ,3  ,4  ,5  e  1 0  à s  id e ias  d e       5 N  2 .7    1 0  0 %  , a s so c ia n d o  e ss a s r e p re s en t a çõ e s , re sp e c tiv a m  e n te , à
+           A                                                                         m  e ta d e , te rç a , q u a rta ,q u in t a e  d é c im  a  p a rte s .                                             d é c im  a  p a rte ,q u a r ta  p a rte , m  e ta d e , trê s  q u a rto s  e  u m   in te iro .
+           I
+           NC
+           Ê                                                                         R  e p re s e n ta r f ra ç õ es  m  e n o re s  o u  m  a ior e s q u e  a  u n id a d e  (p o r
+           R                                                           5  N 1 .8     m  e io  d e  re p re s e n ta ç õ e s p ic tó ric a s) O  U  a s s o c ia r fra ç õ e s a
+           E
+           EF                                                                        r ep  re se n t aç õ e s  p ictó r ica s .
+           R
+           E                                                           5  N 1 .9     Tē Ě Š ƥ ĿǶ Č î Ƒfra ç õ e s e q u iv a le n te s.
+           D
+           Z
+           RI
+           AT
+           M
+
+
+
+
+
+
+          8
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                               Q  U A  D  R O   2
+
+
+
+                                                                                                  H  A B  IL ID  A D  E S  D  A   M  A T R  IZ  D  E  M  A T E M  Á  T IC A   –  5 º A  N  O  D  O   E N  S IN  O  F U  N  D A  M  E N  T A  L
+
+                                                                                                                                                                                                                                                                                              (co ntin ua ção )
+
+                                                                                                                                                                         E IX O  S  C  O  G N  IT IV  O S
+                                           E IX O  S  D  O
+
+                                     C O  N  H  E C IM  E N  T O             C O  M  P R  E E N  D E  R  E  A  P L IC A  R  C  O  N C  E IT O  S  E  P R  O  C E D  IM  E N  T O  S                               R E S  O  LV  E R  P  R O  B L E M  A  S  E  A  R G  U  M  E N  TA  R
+
+
+                                                                                     In fe r ir O  U  d e s c re v e r a tr ib u to s o u  p r o p rie d a d e s c o m  u n s  q u e                       R  es o lv e r p ro b  lem  a s  q u e e n v o lv a m   va r iaç ã o  d e
+                                                                        5 A  1 .1     o s e le m  e n to s  q u e  co n s titu  em   u m  a  s e q u ê n c ia re c u rs iv a d e              5  A 2 .1
+                                                                                                                                                                                                           p ro p o r cio n a lid a d e d ire ta  e n tre  d u a s  g ra n d e z a s .
+                                                                                     n ú m  e ro s  n a tu ra is a p re s e n ta m  .
+
+
+                                                                                     In fe r ir o  p a d rã o  o u  a r e g u lar id a d e d  e u m  a  s e q u ê n c ia d e                               R  es o lv e r p r o b lem  a s  q u e  e n v o lva m   a  p a rtilh a  d e  u m  a
+                                                                        5 A  1 .2                                                                                                             5  A 2 .2
+                                                                                     Š Ʈ Ş  Ě Ƒū ƙ Š î ƥƭ Ƒî Ŀƙ ūƑē Ě Š î ē ū ƙ Ɉū ċ ŏĚƥ ū ƙū ƭ Ƕ ĳ ƭ Ƒ î ƙɍ                                          q u a n tid a d e e m   d u a s  p a rt es  p ro p o r cio n a is .
+
+
+
+                                                                                     In fe r ir o s e le m  e n to s  a u s en t e s e m   u m  a  s eq  u ên c ia  d e  n ú m  e ro s
+                                                                        5 A  1 .3
+                                                                                     Š î ƥƭ Ƒî Ŀƙ ūƑē Ě Š î ē ū ƙ Ɉū ċ ŏĚ ƥū ƙ ūƭ  Ƕĳ  ƭ Ƒî ƙɍ
+
+                                   Á  L G E B  R A
+
+                                                                                     C o m   p a ra r d ife r en t e s s e n te n ç a s d e  a d iç õ es  o u  d e  su b t ra ç õ es  d e
+                                                                        5 A  1 .4
+                                                                                     d o is n ú m  e ro s  n a tu ra is .
+
+
+                                                                                     D  e te rm  in a r  o n ú m   er o d  es c o n h e c id o q u e  to r n a v e rd  ad  eir a
+
+                                                                        5 A  1 .5     u m  a  ig u a lda d e  q u e e n v o lv e  a s o p e r aç õ e s  fu n d a m  e n ta is  co m
+                                                                                     n ú m  e ro s  n a tu ra is  d e  a té  6  o rd e n s .
+
+
+
+                                                                                     Tē Ě Š ƥ ĿǶ Čî Ƒ ɓĿŠ ĲĚ ƑĿƑ a e q u a ç ã o  q u e m  o d  ela  u m   p ro b le m  a
+                                                                        5 A  1 .6     e n v o lve n d o a d iç ã o , su b t ra ç ão , m  u ltip lic aç ã o  o u  d iv isã o .                                                                                                                                                        C
+                                                                                                                                                                                                                                                                                                                                    C
+                                                                                                                                                                                                                                                                                                                                    N
+                                                                                                                                                                                                                                                                                                                                    B
+                                                                                                                                                                                                                                                                                                                                    -
+                                                                                                                                                                                                                                                                                                                                    A
+                                                                                                                                                                                                                                                                                                                                    IC
+                                                                                                                                                                                                                                                                                                                                    ÁT
+                                                                                                                                                                                                                                                                                                                                    M
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                                                                                                                                                                                                                                                                    AT
+                                                                                                                                                                                                                                                                                                                                    M
+
+                                                                                                                                                                                                                                                                                                                                    DE
+                                                                                                                                                                                                                                                                                                                                    A
+                                                                                                                                                                                                                                                                                                                                    I
+                                                                                                                                                                                                                                                                                                                                    NC
+                                                                                                                                                                                                                                                                                                                                    Ê
+                                                                                                                                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                                                                                                                                                                                                                                                                    EF
+                                                                                                                                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                                                                                                                                                                                                                                                                    D
+                                                                                                                                                                                                                                                                                                                                    Z
+                                                                                                                                                                                                                                                                                                                                    RI
+                                                                                                                                                                                                                                                                                                                                    AT
+                                                                                                                                                                                                                                                                                                                                    M
+
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                    9
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                               Q  U A  D  R O   2
+
+
+
+                                                                                                  H  A B  IL ID  A D  E S  D  A   M  A T R  IZ  D  E  M  A T E M  Á  T IC A   –  5 º A  N  O  D  O   E N  S IN  O  F U  N  D A  M  E N  T A  L
+
+                                                                                                                                                                                                                                                                                              (co ntin ua ção )
+
+                                                                                                                                                                         E IX O  S  C  O  G N  IT IV  O S
+                                           E IX O  S  D  O
+
+                                     C O  N  H  E C IM  E N  T O             C O  M  P R  E E N  D E  R  E  A  P L IC A  R  C  O  N C  E IT O  S  E  P R  O  C E D  IM  E N  T O  S                               R E S  O  LV  E R  P  R O  B L E M  A  S  E  A  R G  U  M  E N  TA  R
+
+                                                                                                                                                                                                           D  e sc re v e r O  U   Ě ƙċ  ū ďî Ƒ o  d e slo c a m  e n to  d e  p e s so a s  e /o u  d e
+                                                                                     Tē Ě Š ƥ ĿǶ Čî Ƒ a lo c a liza ç ã o  O U   a  d e sc riç ã o /e sb o ç o  d o
+                                                                                                                                                                                                           ū ċ ŏĚ ƥū ƙ Ě Ş  ƑĚ Ǝ ƑĚ ƙ ĚŠ ƥ î ďƉ Ě ƙ ċ Ŀē ĿŞ  Ě Š ƙĿū Š î Ŀƙ ɚŞ  î Ǝ î ƙɈČ Ƒū Ɛ ƭ Ŀƙ 
+                                                                        5 G  1 .1     ē Ě ƙ ŕūČ î Ş  Ě Š ƥū ē Ě Ǝ Ě ƙ ƙū î ƙ Ě ɓū ƭ ē Ě ūċ  ŏĚƥ ū ƙĚ Ş  ƑĚ Ǝ Ƒ Ěƙ Ě Š ƥî ď Ɖ Ě ƙ      5  G 2 .1     e tc .)o u  p la n ta s d e  a m  b ie n te s ,d  e a c o rd o  c o m   c o n d içõ e s
+                                                                                     b id im  e n s ion a is  (m  a p a s ,c ro q u  ise tc .).
+                                                                                                                                                                                                           d a d a s .
+
+                                                                                     In te r p re ta r  O  U  d e s c re v e r a  lo ca liz a çã o  o u  m  o v im  e n ta ç ã o
+                                                                                                                                                                                                           C o n  st ru ir/d e s e n h a r Ƕ ĳ  ƭ Ƒî ƙĳ Ě ū Ş  ě ƥƑ ĿČî ƙ Ǝ ŕî Š î ƙū ƭ Ě ƙ Ǝ î ČĿî Ŀƙ 
+                                                                        5 G  1 .2     ē Ě ū ċ ŏĚ ƥū ƙū ƭ Ƕĳ  ƭ Ƒî ƙ ĳĚ ū Ş  ě ƥ ƑĿČî ƙ Š ū Ǝ ŕî Š ū Čî Ƒƥ Ě ƙĿî Š ū ɚȂ ǻ             5  G 2 .2
+                                                                                     q u a d ra n t e) ,in d ic a n d o m  u d a n ç a s d e  d ire ç ã o , se n t ido  o u  g iro s .                     q u e s a tis fa ça m   c o n d iç õ e s d a d a s .
+
+
+                                                                                     R  ec o n h e c e r/n o m   ea r  Ƕ ĳ ƭ Ƒî ƙ ĳ Ěū Ş   ěƥ ƑĿČî ƙ Ě ƙ Ǝ î ČĿî Ŀƙ ɚƎ ƑĿƙŞ   îƙ Ɉ
+                                                                        5 G  1 .3
+                                                                                     p irâ m  id e s ,cilin d ro s , co n e s  o u  e s fe ra s ).
+
+                                                                                     R  ec o n h e c e r/n o m   ea r , co n  ta r O  U  c o m  p  a ra r e le m  e n to s  d e
+
+                                                                        5 G  1 .4     Ƕ ĳ ƭ Ƒî ƙ ĳ Ě ū Ş  ě ƥƑĿČ î ƙĚ ƙ Ǝ î Č ĿîĿƙ ɚǄ ě ƑƥĿČ Ě ɈîƑĚ ƙ ƥî ɈĲî Č Ě Ɉċî ƙ Ě ē Ě 
+                                                                                     p ris m  a s ,p irâ m  id e s ,c ilind r o s, c o n e s o u  e s fe ra s ).
+
+
+                                                                                     R  ela c io n a r Ƕ ĳ ƭ Ƒ î ƙĳ Ě ū Ş  ě ƥƑ ĿČî ƙ Ěƙ Ǝ î Č Ŀî ĿƙɚƎ ƑĿƙ Ş  î ƙ ƑĚ ƥū ƙ Ɉ
+                                   G  E O  M  E T R IA                 5  G 1 .5     p irâ m  id e s  re ta s ,cilin d ro s  re to s  o u  co n e s  re to s ) a  s u a s
+
+                                                                                     Ǝ ŕî Š ĿǶ Čî ď Ɖ Ě ƙ ɍ
+
+                                                                                     R  ec o n h e c e r/n o m   ea r  Ƕ ĳ ƭ Ƒî ƙ ĳ Ěū Ş  ě ƥ ƑĿČî ƙ Ǝ ŕî Š î ƙɚƎ ū ŕŁĳ ū Š ū ƙ Ɉ
+                                                                        5 G  1 .6
+                                                                                     c irc u n fe rê n c ia o u  c írc u lo) .
+
+           C
+           C                                                                         R  e co  n h e ce r /n o m  e a r, co  n ta r O  U  c o m  p a r a r e lem   en t o s d e
+           N                                                            5 G 1 .7     Ƕ ĳ ƭ Ƒ î ƙĳ Ě ū Ş  ě ƥƑ ĿČî ƙ Ǝ ŕî Š îƙ ɚǄ ě Ƒƥ ĿČĚ Ɉŕî ē ū ɈēĿî ĳ ū Š î ŕɈċ î ƙ Ěɛ ɍ
+           B
+           -
+           A                                                                         R  e co  n h e ce r  Ƕ ĳ ƭ Ƒî ƙ ĳ Ěū Ş  ě ƥ ƑĿČî ƙ Ǝ ŕî Š î ƙČ ū Š ĳ Ƒƭ Ě Š ƥ Ěƙ ~  À 
+           IC                                                           5 G 1 .8     ƙ ĿŞ  Ě ƥƑĿî ē Ě ƑĚǷ Ě Ǌ Ĉ ū Ě Ş  Ƕ ĳ ƭ Ƒî ƙ ūƭ Ě Ş  Ǝ î ƑĚ ƙ ē Ě Ƕ ĳ ƭ Ƒî ƙ 
+           ÁT
+           M                                                                         g e o m  é tr ica s  p la n a s.
+           E
+           AT                                                                        R  e co  n h e ce r  a  co n g r u ê n cia  d o s  â n g u lo s e  a  p ro p o r cio n a lid a d e
+           M
+                                                                                     Ě Š ƥƑĚ ū ƙ ŕî ē ū ƙČ ū ƑƑ Ěƙ Ǝ ū Š ē Ě Š ƥ Ěƙ ē Ě Ƕ ĳ ƭ Ƒî ƙ Ǝ ū ŕĿĳ ū Š î Ŀƙ
+           DE                                                           5 G 1 .9
+           A                                                                         e m   s itu a ç õ es  d e  a m  p liaç ã o o u  d e  re d u ç ã o  e m   m  a lh a s
+           I
+           NC                                                                        q u a d r icu la d a s .
+           Ê
+           R
+           E
+           EF
+           R
+           E
+           D
+           Z
+           RI
+           AT
+           M
+
+
+
+
+
+
+         1  0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                               Q  U A  D  R O   2
+
+
+
+                                                                                                  H  A B  IL ID  A D  E S  D  A   M  A T R  IZ  D  E  M  A T E M  Á  T IC A   –  5 º A  N  O  D  O   E N  S IN  O  F U  N  D A  M  E N  T A  L
+
+                                                                                                                                                                                                                                                                                              (co ntin ua ção )
+
+                                                                                                                                                                         E IX O  S  C  O  G N  IT IV  O S
+                                           E IX O  S  D  O
+
+                                     C O  N  H  E C IM  E N  T O             C O  M  P R  E E N  D E  R  E  A  P L IC A  R  C  O  N C  E IT O  S  E  P R  O  C E D  IM  E N  T O  S                               R E S  O  LV  E R  P  R O  B L E M  A  S  E  A  R G  U  M  E N  TA  R
+
+
+                                                                                     R  ec o n h e c e r a  u n id a d e  d e  m  e d id a  o u o  in s tru m  e n t o m  a is
+                                                                       5 M  1 .1     a p ro p r iad o  p a ra  m  e d içõ e s  d e  co m   p rim  e n to , á re a ,m  a s s a ,              5  M  2 .1    E x p lic a r q u e  o  re s u lta d o  d e  u m  a  m  ed  id a d e p e n d e  d a  u n id a d e
+                                                                                                                                                                                                           d e m  e d id a  u tiliza d a .
+                                                                                     te m  p o , c a p a cid a d e  o u t em  p  er a tu ra .
+
+
+                                                                                     E s tim  a r/ in fe rir m   ed  ida  d e  c o m  p rim  e n to , c a p a cid a d e  o u  m  a s s a                   R  es o lv e r p r o b lem  a s  q u e  e n vo lv a m   m  e d id a s d e  g ra n d  ez a s
+
+                                                                       5 M  1 .2     ē Ě ū ċ ŏĚ ƥū ƙ Ɉƭƥ ĿŕĿǕî Š ē ū ƭ Š Ŀē î ē Ě ƙē Ě Ş  Ě ē Ŀē î Č ū Š ǄĚ Š Č Ŀū Š î Ŀƙū ƭ         5  M  2 .2    ɚČ ū Ş  Ǝ ƑĿŞ  Ě Š ƥū ɈŞ  î ƙ ƙî ɈƥĚ Ş  Ǝ ū Ě Č îƎ  îČ Ŀē î ē Ě ɛĚ Ş  Ɛ ƭ Ě ĺ î ŏî
+                                                                                     n ã o  O  U  m  e d ir Č ūŞ   Ǝ ƑĿŞ  Ě Š ƥū ɈČî Ǝ î Č Ŀē î ē Ě ū ƭ Ş  î ƙƙ î ē Ě ū ċ ŏĚ ƥū ƙ ɍ                   c o n v e rs õ es  e n tre a s  u n id a d e s  m  a is u s u a is.
+
+
+
+                                                                                     M  e d ir O  U  c o m  p  a ra r Ǝ Ě ƑŁŞ  Ě ƥƑ ū ū ƭ ïƑ Ěî ē Ě Ƕ ĳ ƭ Ƒî ƙ Ǝ ŕî Š î ƙ                            R  es o lv e r Ǝ Ƒ ū ċ ŕĚŞ  î ƙ Ɛ ƭ Ě Ě Š Ǆū ŕǄ î Ş  Ǝ Ě ƑŁŞ  Ě ƥƑū ē Ě Ƕ ĳ ƭ Ƒî ƙ 
+                                                                       5 M  1 .3                                                                                                             5  M  2 .3
+                                                                                     d e s e n h a d a s e m  m  a lh a  q u a d ric u la d a .                                                            p la n a s .
+                                   G  R A  N D  E Z A  S  E
+
+                                   M  E D  ID  A S                                   R  e co n h  e ce r v o lu m  e  c o m  o  g ra n d e z a a s s o cia d a  a  s ó lido s
+
+                                                                       5 M  1 .4     g e o m  é tric o s  O U                                                                                5  M  2 .4    R  es o lv e r Ǝ Ƒ ūċ  ŕĚŞ  î ƙ Ɛ ƭ Ě Ě Š Ǆū ŕǄ î Ş  ï ƑĚ î ē Ě Ƕĳ  ƭ Ƒî ƙ Ǝŕî Š î ƙ ɍ
+
+                                                                                     m  e d ir v o lu m  e s  p o r m  e io d  e e m  p ilh a m  e n to  d e  c u b o s .
+
+
+
+                                                                       5 M  1 .5     Tē Ě Š ƥ ĿǶ Čî Ƒ h o ra s e m   re ló g io s  a n aló g ic o s  O U   a ss o c ia r h o ra s  e m      5  M  2 .5    D  e te rm  in a r  o h  o rá rio  d e in íc io ,o  h o r ár io d  e té r m  in o o u  a
+                                                                                     re ló g io s a n a lóg  ico s  e  d ig ita is.                                                                        d u ra ç ã o d e  u m   a c o n te c im e n t o .
+
+
+
+                                                                                                                                                                                                                                                                                                                                    C
+                                                                                     R  ela c io n a r v a lo re s  d e m  o e d a s  e /o u c é d u la s d  o s is te m  a                                R  es o lv e r p r o b lem  a s  q u e  e n vo lv a m   m  o e d a s e /o u  c é d u las  d o                            C
+                                                                       5 M  1 .6     Ş  ū Š Ě ƥï ƑĿū ċ Ƒî ƙ ĿŕĚ ĿƑū ɈČū Ş  ċ î ƙ Ě Š î ƙĿŞ  î ĳ Ě Š ƙ ē Ě ƙƙ Ě ƙ ū ċ ŏĚ ƥū ƙɍ         5  M  2 .6    s ist em  a  m  o n e tá r io b  ra sile iro .                                                                           N
+                                                                                                                                                                                                                                                                                                                                    B
+                                                                                                                                                                                                                                                                                                                                    -
+                                                                                                                                                                                                                                                                                                                                    A
+                                                                                                                                                                                                                                                                                                                                    IC
+                                                                                                                                                                                                                                                                                                                                    ÁT
+                                                                                                                                                                                                                                                                                                                                    M
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                                                                                                                                                                                                                                                                    AT
+                                                                                                                                                                                                                                                                                                                                    M
+
+                                                                                                                                                                                                                                                                                                                                    DE
+                                                                                                                                                                                                                                                                                                                                    A
+                                                                                                                                                                                                                                                                                                                                    I
+                                                                                                                                                                                                                                                                                                                                    NC
+                                                                                                                                                                                                                                                                                                                                    Ê
+                                                                                                                                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                                                                                                                                                                                                                                                                    EF
+                                                                                                                                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                                                                                                                                                                                                                                                                    D
+                                                                                                                                                                                                                                                                                                                                    Z
+                                                                                                                                                                                                                                                                                                                                    RI
+                                                                                                                                                                                                                                                                                                                                    AT
+                                                                                                                                                                                                                                                                                                                                    M
+
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                   1  1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                               Q  U A  D  R O   2
+
+
+
+                                                                                                  H  A B  IL ID  A D  E S  D  A   M  A T R  IZ  D  E  M  A T E M  Á  T IC A   –  5 º A  N  O  D  O   E N  S IN  O  F U  N  D A  M  E N  T A  L
+
+                                                                                                                                                                                                                                                                                                 (co nc lusã o)
+
+                                                                                                                                                                         E IX O  S  C  O  G N  IT IV  O S
+                                           E IX O  S  D  O
+
+                                     C O  N  H  E C IM  E N  T O             C O  M  P R  E E N  D E  R  E  A  P L IC A  R  C  O  N C  E IT O  S  E  P R  O  C E D  IM  E N  T O  S                               R E S  O  LV  E R  P  R O  B L E M  A  S  E  A  R G  U  M  E N  TA  R
+
+
+                                                                                                                                                                                                           R  es o lv e r p ro b  lem  a s  q u e  e n vo lv a m   d a d o s a p r e se n ta d o s  e m
+                                                                                     Tē Ě Š ƥ ĿǶ Čî Ƒ ,e n t re e v e n to s  a lea t ó rio s, a q u e le s q u e  tê m   m  e n o re s ,                  ƥî ċ Ě ŕî ƙ ɚƙĿŞ  Ǝ ŕĚƙ ū ƭ ē Ě ē ƭ Ǝ ŕî Ě Š ƥƑî ē î ɛū ƭ ĳ Ƒï Ƕ Č ū ƙ Ě ƙƥ î ƥŁƙƥ ĿČū ƙ 
+                                                                        5 E 1 .1                                                                                                              5  E 2 .1
+                                                                                     m  a io re s o u  ig u a is c h a n ce s  d e  o c o rrê n c ia ,s e m   u tiliza r f ra ç õ es .                     (b a rr a s s im  p le s o u  a g r u p a d a s, c o lu n as  s im  p le s o u  a g ru p a d a s ,
+                                                                                                                                                                                                           p ic tó ric o s o u d  e lin h a s ).
+
+
+
+                                                                                                                                                                                                           A  rg u m  e n t a r O  U  a n a lis a r a rg u m   en t a çõ e s /c o n clu s õ e s c o m
+                                                                                     g Ě ƑɓĿē Ě Š ƥ ĿǶ Č î ƑO  U  c o m  p a ra r  d a d o s e s ta tís tico s  e x p re s so s  e m                      b a s e  n o s d a d o s  a p re s e n ta d o s  e m   ta b e la s (s im  p le s o u  d e
+                                                                        5 E 1 .2                                                                                                              5  E 2 .2
+                                                                                     ta b e la s (s im  p les  o u  d e  d u p la  e n tra d a ).                                                          ē ƭ Ǝ ŕî Ě Š ƥƑî ē î ɛū ƭ ĳ Ƒï Ƕ Čū ƙ ɚċ î ƑƑ î ƙƙ ĿŞ  Ǝ ŕĚ ƙū ƭ î ĳ Ƒƭ Ǝ  îē  îƙ Ɉ
+                                                                                                                                                                                                           c o lu n a s s im  p le s o u  a g ru p a d a s , p ict ó ric o s o u  d e  lin h a s) .
+
+
+                                                                                     g Ě ƑɓĿē Ě Š ƥ ĿǶ Č î ƑO  U  c o m  p a r a r d a d o s  e st at ístic o s  e xp r e ss o s                          D  e te rm  in a r  a p r o b a b ilida d e  d e  o c o rrê n c ia d e  u m   re s u lta d o
+
+                                                                        5 E 1 .3      ĚŞ  ĳ  Ƒï Ƕ Čū ƙ ɚċ î Ƒ Ƒî ƙƙ ĿŞ  Ǝ ŕĚ ƙū ƭ î ĳ Ƒƭ  Ǝ î ē î ƙɈČ ū ŕƭŠ  îƙ ƙ ĿŞ  Ǝ ŕĚƙ ū ƭ      5  E 2 .3     em   e ve n t o s a le a tó rio s ,q u a n d o  t o d o s o s  re s u lta d o s p o s s íve is
+                                                                                     a g ru p a d a s , p ict ó rico s o u  d e  lin h a s ).                                                              tê m   a m  e s m  a  ch a n c e  d e  o c o rre r (e q u ip ro v á v e is).
+
+                                   P R  O  B A  B IL ID  A D  E  E
+                                   E S T A  T ÍS T IC A                              Tē Ě Š ƥ ĿǶ Č îƑ o s in d iv íd u o s  (u n iv e rso  o u  p o p  u laç ã o - alv o  d a
+                                                                        5 E 1 .4      p e sq u is a ), a s va r iáv e is o u  o s  tip o s d  e v a riá v e is (q u a n tit at iva s  o u
+
+                                                                                     Č î ƥĚ ĳ Ŭ ƑĿČ î ƙɛĚ Ş  ƭ Ş  Čū Š ŏƭ Š ƥū ē Ě ē î ē ū ƙ ɍ
+
+
+                                                                                     R  ep  re s en  ta r O  U  a s s o c iar  o s d a d o s  d e  u m  a  p e s q u isa  e s ta tíst ica
+                                                                                     o u  d e  u m  le v an t a m  e n to  e m  lis ta s ,t ab  ela s  (s im  p les  o u  d e  d u p la
+                                                                        5 E 1 .5
+                                                                                     Ě Š ƥƑî ē î ɛū ƭ ĳ Ƒ ïǶ Č ū ƙ ɚċî ƑƑ î ƙƙ ĿŞ  Ǝ ŕĚ ƙū ƭ î ĳ Ƒ ƭ Ǝ î ē î ƙɈČ ū ŕƭ Š î ƙ
+           C
+           C                                                                         s im  p le s o u  a g r u p a d a s, p ic tó ric o s  o u d  e lin h a s ).
+           N
+           B
+           -                                                                         In f e rir î Ƕ Š î ŕĿē î ē Ě ē Ě ƑĚ î ŕĿǕî ď Ĉ ū ē Ě ƭŞ   îƎ Ě ƙ Ɛ ƭ Ŀƙ î Ě ƙƥî ƥ ŁƙƥĿČ î 
+           A                                                                         o u  d e  u m   le v a n ta m  e n to , d a d a  u m  a t ab  ela  (s im  p le s o u  d e  d u p la
+           IC
+           ÁT                                                           5 E 1 .6     Ě Š ƥƑ î ē î ɛū ƭ ĳ Ƒï Ƕ Čū ɚċ î ƑƑî ƙ ƙ ĿŞ  Ǝ ŕĚƙ ū ƭ î ĳ Ƒƭ Ǝ î ē î ƙ ɈČū ŕƭ Š î ƙ 
+           M
+           E                                                                         s im  p le s o u  a g r u p a d a s, p ic tó ric o s  o u d  e lin h a s ) c o m   o s d a d o s
+           AT
+           M                                                                         d e s s a  p e sq u is a .
+
+           DE                     F on te :E la b ora d o  pe la D  ae b /In ep .
+           A
+           I
+           NC
+           Ê
+           R
+           E
+           EF
+           R
+           E
+           D
+           Z
+           RI
+           AT
+           M
+
+
+
+
+
+
+         1  2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                               Q  U A  D  R O   3
+
+
+
+                                                                                                  H  A B  IL ID  A D  E S  D  A   M  A T R  IZ  D  E  M  A T E M  Á  T IC A   –  9 º A  N  O  D  O   E N  S IN  O  F U  N  D A  M  E N  T A  L
+
+                                                                                                                                                                                                                                                                                                  (co ntin ua )
+
+
+                                          E IX O  S  D  O                                                                                                               E IX O  S  C  O  G N  IT IV  O S
+
+                                    C O  N  H  E C IM  E N  T O                     C  o m  p re e n d e r  e a p  lica r c o n c e ito s  e  p ro c e d im  e n t o s                                                  R e s o lv e r p ro b  lem   as  e  a rg u m   en  ta r
+
+
+                                                                                     E s c re v e r n ú m  e ro s  ra c ion a is  (re p re s e n ta ç ã o f ra c ion á r ia o u                           R  e so lv e r p r o b lem  a s  d e  a d içã o , su b t ra ç ã o, m  u ltip lica ç ã o ,
+                                                                                     ē Ě Č ĿŞ  î ŕǶŠ Ŀƥî ɛĚŞ  ƙ ƭ î ƑĚ Ǝ ƑĚ ƙ Ě Š ƥî ď Ĉ ū Ǝ ū Ƒî ŕĳî Ƒ ĿƙŞ  ū ƙ ū ƭ Ě Ş  
+                                                                      9 N  1 .1                                                                                                            9 N  2 .1      d iv isã o ,p o te n c ia çã o  o u  r ad  icia ç ão  e n v o lv e n d o  n ú m  e ro s  re a is,
+                                                                                     lín g u a  m  a te rn a O  U  a s s o c iar  o  re g ist ro  n u m  é rico  a o  re g is tro
+                                                                                                                                                                                                          ĿŠ Č ŕƭƙ ĿǄ Ě Š ū ƥî ď Ĉū Č ĿĚ Š ƥŁǶ Č î ɍ
+                                                                                     e m   lín g u a m   at e rn a .
+
+                                                                                     C o m   p o r O  U  d e c o m  p o r  n ú m  e ro s r a cio n a is  p o sitiv o s
+                                                                                                                                                                                                          R  es o lv e r Ǝ Ƒū ċ  ŕĚŞ  î ƙ ē Ě Čū Š ƥ îĳ  ĚŞ   Čƭ ŏî ƑĚ ƙū ŕƭ ď Ĉ ū Ě Š Ǆū ŕǄ î î 
+                                                                      9 N  1 .2      ɚƑĚ Ǝ ƑĚ ƙ Ě Š ƥî ď Ĉ ū ēĚ ČĿŞ  î ŕǶ Š Ŀƥî ɛŠ î Ĳū ƑŞ   îî ē ĿƥĿǄ î Ɉū ƭ Ě Ş  ƙƭ î ƙ         9 N  2 .2
+                                                                                                                                                                                                          a p lica ç ã o  d o  p rin c íp io  m  u ltip lica tiv o .
+                                                                                     o rd e n s , o u  e m   ad  içõ e s e  m  u ltip lica ç õ e s.
+
+                                                                                                                                                                                                          R e s o lv e r p ro b le m  a s q u e  e n v o lva m   p o rc e n ta g e n s ,in c lu ind o  o s
+
+                                                                      9 N  1 .3      Tē Ě Š ƥĿǶ Č î Ƒn ú m  e r o s ra c io n a is o u  irra c io n a is.                                 9 N  2 .3      q u e  lida m   c o m   a cré s c im o s  e  d e cr és c im  o s s im  p les , a p lica ç ão  d e
+
+                                                                                                                                                                                                          p e rc e n tu a is s u ce s s ivo s  e  d e te rm  in a çã o  d a s t a xa s  p e rc en t u ais .
+
+                                                                                     C o m   p a ra r O  U   o rd e n a r n ú m  e r o s re a is ,c o m   o u  s em   s u p o r te
+
+                                                                      9 N  1 .4      d a  re ta n u m  é ric a ,O  U   a p ro x im  a r n ú m   er o s r ea is  p a ra  m  ú ltip lo s     9 N  2 .4      R e s o lv e r p ro b le m  a s  q u e e n v o lv a m   a s id e ia s d e  m  ú ltip lo ,
+                                                                                                                                                                                                          d iv iso r ,m  á xim  o  d iv is o r co m  u m   o u  m  ín im  o  m  ú ltip lo  c o m  u m  .
+                                                                                     d a  p o tê n c ia d e  1 0  m  a is p  ró x im a .
+
+
+                                                                      9 N  1 .5      C a lc u la r o  re s u lta d o d  e a d iç õ e s, s u b tra ç õ e s ,m  u ltip lic a çõ e s
+                                                                                     o u  d iv isõ e s  e n vo lv e n d o  n ú m  e ro s  re a is.
+
+                                   N  Ú M  E R  O  S
+                                                                                     C a lc u la r o  re s u lta d o  d e p  o te n cia ç ã o  o u r a d icia ç ã o e n v o lv e n d o
+                                                                      9 N  1 .6                                                                                                                                                                                                                                                     C
+                                                                                     n ú m  e ro s  re a is.                                                                                                                                                                                                                        C
+                                                                                                                                                                                                                                                                                                                                    N
+                                                                                     R  ep  re s en  ta r fr a çõ e s  m  e n o re s  o u  m  a ior e s q u e  a  u n id a d e                                                                                                                                                      B
+                                                                                                                                                                                                                                                                                                                                    -
+                                                                      9 N  1 .7      p o r m  e io  d e r e p re s en  ta çõ e s  p ict ó rica s  O  U  a s so  cia r f ra çõ e s  a                                                                                                                                                A
+                                                                                                                                                                                                                                                                                                                                    IC
+                                                                                     re p re s e n ta ç õ e s p ict ó rica s .                                                                                                                                                                                                      ÁT
+                                                                                                                                                                                                                                                                                                                                    M
+                                                                      9 N  1 .8      Tē Ě Š ƥĿǶ Č î Ƒfr a çõ e s  eq  u iva le n te s .                                                                                                                                                                                            E
+                                                                                                                                                                                                                                                                                                                                    AT
+                                                                                                                                                                                                                                                                                                                                    M
+                                                                      9 N  1 .9      C o n v e r te r u m  a  re p re s e n ta ç ã o d  e u m   n ú m  e ro  r ac io n a l
+                                                                                     p o s itiv o p a r a o u tra  re p re s e n ta ç ã o .                                                                                                                                                                                         DE
+                                                                                                                                                                                                                                                                                                                                    A
+                                                                                                                                                                                                                                                                                                                                    I
+                                                                     9 N  1 .1 0     D e t e rm  in a r u m  a  fr a çã o  g e ra tr iz p a ra  u m  a  d íz im  a p  er ió d ica .                                                                                                                                                 NC
+                                                                                                                                                                                                                                                                                                                                    Ê
+                                                                                     Tē Ě Š ƥ ĿǶ Čî Ƒ u m   n ú m  e ro  n a tu ra l c o m  o  p rim  o , co m  p  o st o,                                                                                                                                                         R
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                     “m  ú  ltiplo / fa to r d e ” o u  “d  ivis o r d e ” O  U   Ŀē Ě Š ƥĿǶ Č î Ƒa                                                                                                                                                                EF
+                                                                                                                                                                                                                                                                                                                                    R
+                                                                                     d e c o m  p o s içã o  d e  u m   n ú m  e ro  n a tu ra l e m   fa to re s  p rim  o s  O U                                                                                                                                                  E
+                                                                     9 N  1 .1 1                                                                                                                                                                                                                                                    D
+                                                                                     re la c io n a r a s  p ro p rie d a d e s a ritm  é tic a s (p  rim  o ,c o m  p o s to ,                                                                                                                                                     Z
+                                                                                                                                                                                                                                                                                                                                    RI
+                                                                                     “m  ú  ltiplo /f at o r d e ” o u  “d iv iso r d e ” ) d e  u m   n ú m  e ro  n a tu ra l à                                                                                                                                                   AT
+                                                                                     s u a  d e co m  p o s iç ã o  em   f at o re s p r im  o s.                                                                                                                                                                                   M
+
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                   1  3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                               Q  U A  D  R O   3
+
+
+
+                                                                                                  H  A B  IL ID  A D  E S  D  A   M  A T R  IZ  D  E  M  A T E M  Á  T IC A   –  9 º A  N  O  D  O   E N  S IN  O  F U  N  D A  M  E N  T A  L
+
+                                                                                                                                                                                                                                                                                              (co ntin ua ção )
+
+                                                                                                                                                                        E IX O  S  C  O  G N  IT IV  O S
+                                          E IX O  S  D  O
+
+                                    C O  N  H  E C IM  E N  T O                     C  o m  p re e n d e r  e a p  lica r c o n c e ito s  e  p ro c e d im  e n t o s                                                  R e s o lv e r p ro b  lem   as  e  a rg u m   en  ta r
+
+                                                                                                                                                                                                          Á  lg eb  ra  e stá  c o n te m  p la d a  c o m  o  e st ra té g ia  n a s  h a b ilid ad  es
+
+                                                                                                                                                                                                          “R  e s o lve r p r o b lem  a s ” d a  u n id a d e  te m  á tic a  N  ú m  er o s. P o r  iss o ,
+                                                                      9 A  1 .1      R e s o lv e r u m  a  e q u a çã o  p o lin o m  ia l d e 1  º g ra u .
+                                                                                                                                                                                                          n ã o  fo i in clu íd a  a  h a b ilida d e  “R  e s o lve r p r o b lem  a s  q u e  p o s sa m
+
+                                                                                                                                                                                                          s e rre p r es e n ta d o s  p o r e q u a ç õ e s d  e 1 º  g ra u ”.
+
+                                                                                                                                                                                                          R  es o lv e r p ro b  lem  a s  q u e e n v o lv a m   va r iaç ã o  d e
+                                                                                     In fe r ir u m  a  e q u a ç ão , in e q u a ç ã o p  o lino m  ia l d e  1 º g ra u  o u  u m
+                                                                                                                                                                                                          p ro p o r cio n a lid a d e d ire ta  o u  in v e rs a e n t re  d u a s o u  m  a is
+                                                                      9 A  1 .2      sis te m  a  d e  e q u a çõ e s  d e  1 º g ra u  c o m   d u a s in c ó g n ita s  q u e            9 A  2 .1
+                                                                                                                                                                                                          g ra n d e z a s ,in c lu s ive  e s ca la s ,d iv isõ e s  p ro p o rc io n a is e  ta x a  d e
+                                                                                     m  o d e la u m   p ro b le m  a .
+                                                                                                                                                                                                          v a ria çã o .
+
+                                                                                     Tē Ě Š ƥ ĿǶ Čî Ƒ u m  a  re p re s e n ta ç ão  a lg é b ric a  p a ra  o  p a d rã o  o u  a
+                                                                                     re g u la rid a d e  d e  u m  a  se q u ê n c ia  d e  n ú m  e ro s r a cio n a is  O U
+
+                                                                      9 A  1 .3      re p re s e n ta r  a lge b r ica m  e n te  o  p a d rã o  o u  a  re g u la rid a d e  d e          9 A  2 .2      R e s o lv e r p ro b le m  a s  q u e  en v o lv a m   cá lc u lo  d o  va lo r n u m  é r ico
+                                                                                                                                                                                                          d e e x p re s s õ es  a lg é b ric a s.
+                                                                                     u m  a
+
+                                                                                     s e q u ê n cia  d e  n ú m  e ro s  ra c ion  ais .
+                                   Á  L G E B  R A
+                                                                                                                                                                                                          R  es o lv e r p ro b  lem  a s  q u e  p o ss a m   s e r re p re s e n ta d o s  p o r
+                                                                      9 A  1 .4      Tē Ě Š ƥĿǶ Č î Ƒre p re s e n ta ç õ e s a lg é b ric a s e q u iv a le n te s.                      9 A  2 .3
+                                                                                                                                                                                                          s iste m  a  d e e q u a ç õ e s d  e 1  º g ra u  c o m   d u a s in c ó g n ita s .
+
+
+                                                                      9 A  1 .5      A s s o c iar  u m  a  e q u a çã o  p o lin o m  ia ld  e 1 º  g ra u  co m   d  u as                9 A  2 .4      R e s o lv e r p ro b le m  a s  q u e p  o ss a m   s er  re p re s en  ta d o s p o r
+                                                                                     v a riá v eis  a u m  a  re ta  n o  p la n o  c ar te s ian  o.                                                     e q u a ç õ e s p o lino m  ia is  d e  2 º g ra u .
+           C
+           C
+           N                                                                         In fe r ir u m  a  e q u a çã o  p o lin o m  ia l d e 2  º g ra u  q u e  m  o d e la u m
+           B                                                          9 A  1 .6                                                                                                            9  A 2 .5      R  e so lv e r Ǝ Ƒ ū ċ ŕĚŞ  î ƙ Ɛ ƭ Ě Ě Š Ǆū ŕǄ î Ş  Ĳƭ Š ď Ĉ ū î Ƕ Ş  ɍ
+           -                                                                         p ro b le m  a .
+           A
+           IC                                                         9 A  1 .7      R e s o lv e r u m  a  e q u a ç ã o p  o lino m  ia l d e  2 º g ra u .
+           ÁT
+           M
+           E                                                                         A  ss o c ia r ƭ Ş  î ē î ƙ ƑĚ Ǝ ƑĚ ƙ Ě Š ƥî ď Ɖ Ěƙ ē Ě ƭ Ş  î Ĳƭ Š ď Ĉ ū î Ƕ Ş  
+           AT                                                                        o u  q u a d rá tic a  a  o u tra  d e  s u a s re p r e se n ta ç õ e s  (ta b u la r,
+           M
+                                                                      9 A  1 .8      î ŕĳ ěċ  ƑĿČî ɈĳƑ ï Ƕ Čî ɛ~  À a s s o c iar  u m  a  situ a ç ã o  q u e  e n vo lv a
+           DE
+           A                                                                         Ĳƭ Š ď Ĉ ū î Ƕ Ş  ū ƭ Ɛƭ î ē Ƒï ƥĿČ î î ƭŞ   îē î ƙ ƙ ƭ î ƙƑ ĚƎ  ƑĚ ƙĚ Š ƥ îď Ɖ Ě ƙ 
+           I
+           NC                                                                        ɚƥî ċ ƭ ŕî ƑɈî ŕĳ ě ċ ƑĿČ î ɈĳƑ ï Ƕ Čî ɛɍ
+           Ê
+           R
+           E
+           EF
+           R
+           E
+           D
+           Z
+           RI
+           AT
+           M
+
+
+
+
+
+
+         1  4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                               Q  U A  D  R O   3
+
+
+
+                                                                                                  H  A B  IL ID  A D  E S  D  A   M  A T R  IZ  D  E  M  A T E M  Á  T IC A   –  9 º A  N  O  D  O   E N  S IN  O  F U  N  D A  M  E N  T A  L
+
+                                                                                                                                                                                                                                                                                              (co ntin ua ção )
+
+                                                                                                                                                                        E IX O  S  C  O  G N  IT IV  O S
+                                          E IX O  S  D  O
+
+                                    C O  N  H  E C IM  E N  T O                     C  o m  p re e n d e r  e a p  lica r c o n c e ito s  e  p ro c e d im  e n t o s                                                  R e s o lv e r p ro b  lem   as  e  a rg u m   en  ta r
+
+                                                                                                                                                                                                          D  es c re v e r O U   Ě ƙċ ū ď î Ƒo  d e slo c a m  en t o d e  p e s so a s  e/o u  d e
+                                                                                     Tē Ě Š ƥĿǶ Č î ƑɈŠ ū Ǝŕî Š ū Čî Ƒ ƥĚ ƙĿî Š ū ɈǶĳ ƭ Ƒî ƙ ū ċ ƥĿē îƙ Ǝ ū Ƒƭ Ş  î 
+                                                                      9 G  1 .1      ū ƭ Ş î Ŀƙ ƥƑî Š ƙĲū Ƒ Ş î ď Ɖ Ě ƙĳ Ě ū Ş  ě ƥƑĿČ îƙ ɚƑĚ Ƿ Ě Ǌ Ĉū ɈƥƑî Š ƙ ŕîď Ĉ ū Ɉ            9 G  2 .1      ū ċ ŏĚƥū ƙ Ě Ş  ƑĚ Ǝ ƑĚ ƙĚ Š ƥî ď Ɖ Ěƙ ċ Ŀē ĿŞ  ĚŠ ƙ Ŀū Š îĿƙ ɚŞ  î Ǝ î ƙɈČƑ ūƐ  ƭĿƙ Ě ƥČɍɛɈ
+
+                                                                                     ro ta ç ã o) .                                                                                                       p la n ta s d e  a m  b ien t es  o u  vis ta s, d e  a co rd o  c o m   co n d iç õe s  d a d a s.
+
+                                                                                     R e la c io n ar  o n ú m  e ro  d e  v ér tice s ,fa c e s o u  a re st as  d e  p rism  a s                        C o n  str u ir/d e se n h a r Ƕ ĳ ƭ Ƒî ƙ ĳ Ě ū Ş  ěƥƑ ĿČî ƙ Ǝŕî Š î ƙ ūƭ Ě ƙ Ǝ îČ Ŀî ĿƙƐ ƭ Ě 
+                                                                      9 G  1 .2                                                                                                            9 G  2 .2
+                                                                                     o u  p irâ m  ide s ,e m   fu n ç ã o d o  s e u p o líg o n o  d a b a s e .                                        s a tisfa ç a m  c o n d içõ e s  d a d as .
+
+
+                                                                                                                                                                                                          R e s o lv er  p ro b lem  a s  q u e e n v o lva m   re la çõ e s  en tr e â n g u lo s
+                                                                                     R e la c io n ar  ū ċ ŏĚƥū ƙ ƥƑĿē ĿŞ  ĚŠ ƙ Ŀū Š î Ŀƙā ƙƙ ƭ î ƙƎ ŕî Š ĿǶČ î ď Ɖ Ěƙ ū ƭ                          fo rm  a d o s  p o r re ta s p a ra le las  co r ta d a s p o r u m  a  tra n sv e rs a l,
+                                                                      9 G  1 .3                                                                                                            9 G  2 .3
+                                                                                     v ista s .                                                                                                           â n g u lo s in te rn o s o u  e x te rn o s d e  p o líg o n os  o u  ce v ia na s  (a ltu ra ,
+
+                                                                                                                                                                                                          b iss e triz ,m  e d ia n a ,m  e d ia triz )d e  p o líg o n os .
+
+                                                                                                                                                                                                          R e s o lv er  p ro b lem  a s  q u e e n v o lva m   re la çõ e s m  é tr ica s d o  triâ n g u lo
+                                                                      9 G  1 .4        ŕî ƙƙ ĿǶ Č î Ƒp o lígo n o s  em   r eg u la re s e  n ã o  re g u lare s .                        9 G  2 .4
+                                                                                                                                                                                                          re tâ n g u lo ,in c luin d o  o  te or em  a  d e  P itá g o ra s.
+
+
+                                                                                     Tē Ě Š ƥĿǶ Č î Ƒp ro p rie d a d e s e  re laç õ e s e x iste n te s  en t re o s
+
+                                                                                     e lem  e n to s  d e  um   tr iân g u lo  (co n d iç ã o d e  e x istê n c ia, re laç õ e s d e
+                                                                      9 G  1 .5      o rd e m  e n tr e a s  m  ed id a s  d o s la d o s e  a s m  e d id a s d o s  ân g u lo s          9 G  2 .5      R e s o lve r p r o b lem  a s  q ue  e n v o lva m   p o lígo n o s  se m  e lh a n te s.
+
+                                   G  E O  M  E T R IA                               inte r no s , so m  a  d o s â n g u lo s in te rn o s ,d e te rm  in a ç ã o d a  m  e d id a
+
+                                                                                     d e  u m   ân g u lo  in te rn o  ou  e x te rn o ).
+
+                                                                                                                                                                                                          R e s o lv er  p ro b lem  a s  q u e e n v o lva m   a p lica ç ão  d a s  re laç õ e s d e                              C
+                                                                                       ŕî ƙƙ ĿǶ Č î Ƒtriâ n g u los  o u  q u ad r iláte ro s  em   re la ç ão  a o s la d o s o u                                                                                                                                                 C
+                                                                      9 G  1 .6                                                                                                            9 G  2 .6      p ro p o rc ion a lid a d e a b ra n g e n d o  re ta s p a ra le las  co r ta d a s p o r                                N
+                                                                                     a o s â n g u lo s in te rn o s .                                                                                                                                                                                                              B
+                                                                                                                                                                                                          tra n s v er sa is.                                                                                                       -
+                                                                                                                                                                                                                                                                                                                                    A
+                                                                                                                                                                                                          R e s o lv er  p ro b lem  a s  q u e e n v o lva m   re la çõ e s  en tr e o s  e lem  e n to s                          IC
+                                                                                     R e c o n h e c er  p o lígo n o s s e m  e lha n te s  o u  as  re laç õ e s e x ist en te s                                                                                                                                                  ÁT
+                                                                      9 G  1 .7      en t re â n g u lo s e  la d o s c o rre s p o n d en te s  n e ss e s tip o s  d e                   9 G  2 .7      d e  um  a  c ircu n fe rê n c ia/c írcu lo  (ra io ,d iâ m  e tro ,c o rd a , ar co , â n g u lo                         M
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                     p o líg on o s .                                                                                                     c e n tra l,â n g u lo  ins c rito ).                                                                                     AT
+                                                                                                                                                                                                                                                                                                                                    M
+                                                                                     R e c o n h e c er  circ u n fe rê n cia /círc u lo c o m  o  lug a re s  g e o m  ét rico s ,                       D  e te rm  in a r o  p o n to  m  é d io d e  u m   se g m  e n to  d e  re ta o u  a
+                                                                                                                                                                                                                                                                                                                                    DE
+                                                                      9 G  1 .8      se u s  ele m  e n to s (c e n tro , ra io, d iâ m  et ro ,c o rd a ,a rc o ,â n g u lo               9 G  2 .8      d istâ n c ia e n tre  d o is p o n to s  q u a isq u e r, d ad a s  a s c o o rd e n ad  as                              A
+                                                                                                                                                                                                                                                                                                                                    I
+                                                                                     c en t ra l,â n g u lo in s cr ito).                                                                                 d e s se s  p o n to s n o  p la n o c a rte s ian o .                                                                    NC
+                                                                                                                                                                                                                                                                                                                                    Ê
+                                                                                                                                                                                                                                                                                                                                    R
+                                                                      9 G  1 .9      Tē Ě Š ƥĿǶ Čî Ƒ re ta s o u  se g m  e n to s  d e r eta s  co n c o rre n te s ,p a ra le lo s                                                                                                                                               E
+                                                                                     o u  p e rp e n d icu la re s.                                                                                                                                                                                                                 EF
+                                                                                                                                                                                                                                                                                                                                    R
+                                                                                                                                                                                                                                                                                                                                    E
+                                                                                     Tē Ě Š ƥĿǶ Č î Ƒre laç õ e s e n tr e â n g u lo s fo rm  a d o s  p o r re ta s p a ra le las                                                                                                                                                D
+                                                                     9 G  1 .1 0                                                                                                                                                                                                                                                    Z
+                                                                                     c o rta d a s p o r u m  a  tra n s ve rs a l.                                                                                                                                                                                                 RI
+                                                                                                                                                                                                                                                                                                                                    AT
+                                                                                                                                                                                                                                                                                                                                    M
+
+
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                   1  5
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                                                                               Q  U A  D  R O   3
+
+
+
+                                                                                                  H  A B  IL ID  A D  E S  D  A   M  A T R  IZ  D  E  M  A T E M  Á  T IC A   –  9 º A  N  O  D  O   E N  S IN  O  F U  N  D A  M  E N  T A  L
+
+                                                                                                                                                                                                                                                                                                  (co clus ão )
+
+                                                                                                                                                                        E IX O  S  C  O  G N  IT IV  O S
+                                          E IX O  S  D  O
+
+                                    C O  N  H  E C IM  E N  T O                     C  o m  p re e n d e r  e a p  lica r c o n c e ito s  e  p ro c e d im  e n t o s                                                  R e s o lv e r p ro b  lem   as  e  a rg u m   en  ta r
+
+                                                                                                                                                                                                          R  es o lv e r p r o b lem  a s  q u e  e n v o lva m   m  e d id a s  d e  g ra n d e z a s
+
+                                                                                                                                                                                           9 M  2 .1      (c o m  p rim  e n to , m  a ss a , te m  p o ,t e m  p e ra tu ra , ca p a c id a d e  o u
+
+                                                                                                                                                                                                          Ǆ ū ŕƭ Ş  Ě ɛĚŞ  Ɛ ƭ Ě ĺ î ŏîČ ū Š Ǆ Ě Ƒƙ Ɖ Ě ƙĚ Š ƥƑ Ě ƭ Š Ŀē îē  Ěƙ Ş  î Ŀƙ ƭ ƙƭ î Ŀƙ ɍ
+
+                                                                                                                                                                                                          R  es o lv e r Ǝ Ƒū ċ  ŕĚŞ  î ƙ Ɛ ƭ Ě Ě Š Ǆū ŕǄ î Ş  Ǝ Ě ƑŁŞ  Ě ƥƑū ē Ě Ƕ ĳ ƭ Ƒî ƙ 
+                                   G  R A  N D  E Z A  S E                                                                                                                                 9 M  2 .2
+                                   M  E D  ID  A S                                                                                                                                                        p la n a s.
+
+
+                                                                                                                                                                                           9 M  2 .3      R e s o lv e r Ǝ Ƒū ċ ŕĚ Ş  î ƙ Ɛ ƭ Ě ĚŠ Ǆ ū ŕǄ î Ş  ï ƑĚ î ē ĚǶ ĳ ƭ Ƒ î ƙƎ ŕî Š î ƙ ɍ
+
+                                                                                                                                                                                                          R  es o lv e r p ro b  lem  a s  q u e  e n vo lv a m   v o lu m  e d e  p r ism  a s  re to s  o u
+                                                                                                                                                                                           9 M  2 .4
+                                                                                                                                                                                                          c ilind r o s re to s .
+
+                                                                                                                                                                                                          R  es o lv e r p ro b  lem  a s  q u e e n v o lv a m   d a d o s e s ta tís tic o s
+
+                                                                                     Tē Ě Š ƥ ĿǶ Čî Ƒ o s in d iv íd u o s  (u n ive r so  o u  p o p u la ç ã o -a lv o  d a                            a p re s e n ta d o s  e m   ta b e la s (s im  p le s  o u d  e d u  p la e n tr a d a ) o u
+                                                                       9 E 1 .1      p e s q u is a ),a s v a riá v e is e  o s t ip o s d e  v a riá ve is  (q u a n tita tiv a s          9 E 2  .1
+                                                                                     ū ƭ Č îƥ Ě ĳ Ŭ ƑĿČ îƙ ɛĚ Ş  ƭŞ  Č ū Š ŏƭ Š ƥū ē Ě ē î ē ū ƙ ɍ                                                  ĳ Ƒ ïǶ Č ū ƙ ɚċ î ƑƑî ƙ ƙ ĿŞ  Ǝ ŕĚ ƙū ƭ î ĳ Ƒƭ Ǝ î ē î ƙ ɈČū ŕƭ Š î ƙ ƙ ĿŞ Ǝ  ŕĚƙ ū ƭ 
+
+                                                                                                                                                                                                          a g ru p a d a s , p ict ó rico s , d e lin h a s, d e  s e to re s  o u  em   h is to g r a m  a) .
+
+                                                                                     R  ep  re s en  ta r O  U  a s s o c iar  o s d a d o s  d e  u m  a  p e sq u is a
+
+                                                                                     e s ta tís tica o u  d e  u m   le v a n ta m  e n to  e m   lista s , ta b e las  (s im  p le s                     A  rg u m   en  ta r O  U   an  a lisa r a r g u m  e n ta ç õ es /c o n clu s õ e s  co m
+                                                                                     o u  d e  d u p la                                                                                                   b a s e  n o s d a d o s  a p re s e n ta d o s  e m   ta b e las  (s im  p le s o u  d e  d u p la
+
+                                                                       9 E 1 .2      Ě Š ƥ Ƒî ē î ɛū ƭ ĳ Ƒï Ƕ Č ū ƙɚċ î Ƒ Ƒî ƙƙ ĿŞ  Ǝ ŕĚ ƙū ƭ î ĳ Ƒƭ Ǝ  îē  îƙ ɈČ ū ŕƭŠ î ƙ         9 E 2  .2      ĚŠ  ƥƑî ē î ɛūƭ ĳ Ƒ ïǶ Č ū ƙ ɚċ î ƑƑî ƙ ƙ ĿŞ  Ǝ ŕĚƙ ū ƭ î ĳ Ƒƭ Ǝ î ē î ƙ ɈČ ū ŕƭŠ î ƙ 
+
+           C                                                                         s im  p les                                                                                                          s im  p le s o u  a g ru p  a d a s, p ic tó ric o s, d e  lin h a s, d e  s et o re s o u  e m
+           C
+           N                                                                         o u  a g ru p a d a s ,p  ictó r ico s , d e lin h a s ,d  e s e to re s , o u  em                                   h is to g ra m  a ).
+           B                                                                         h is to g ra m  a ).
+           -                       P  R O  B A  B IL ID  A D  E
+           A
+           IC                      E  E S  TA  T ÍS T IC  A                          In fe r ir î Ƕ Š î ŕĿēî ē Ě ē î ƑĚ î ŕĿǕ î ďĈ ū ē Ě ƭ Ş  î Ǝ Ě ƙ Ɛ ƭ Ŀƙî Ě ƙ ƥî ƥŁƙ ƥĿČ î
+           ÁT
+           M                                                                         o u  d e  u m   le va n t am   en t o ,d a d a  u m  a  ta b e la  (s im  p le s o u  d e
+           E                                                           9 E 1 .3      ē ƭ Ǝ ŕî Ě Š ƥƑî ē î ɛū ƭ ĳ Ƒ ïǶ Č ū ɚċ î Ƒ Ƒî ƙƙ ĿŞ  Ǝ ŕĚ ƙ ūƭ î ĳ Ƒ ƭ Ǝ î ē î ƙɈ             9 E 2 .3      E x p lic a r/d e s c re v e r o s p  as s o s  p a ra  a r ea liz a çã o  d e  u m  a
+           AT                                                                                                                                                                                             p e s q u is a es ta t ístic a  o u  d e  u m   lev a n ta m  e n to .
+           M                                                                         c o lu n as  s im  p le s o u  a g r u p a d a s, p ic tó ric o s, d e  lin h as , d e
+
+           DE                                                                        s e to re s o u  e m   h is to g ra m  a ) c o m  o s  d a d o s  d es s a  p e s q u isa .
+           A
+           I                                                                                                                                                                                              R  e so lv e r p r o b le m  a s q u e  e n v o lv am   a  p r o b a b ilida d e
+           NC
+           Ê                                                           9 E 1 .4      In te r p re ta r  ū ƙĿĳ Š ĿǶ Č î ē ū ē î ƙŞ  Ě ē Ŀē î ƙ ē Ě ƥĚ Š ē ğ Š ČĿî Č Ě Š ƥƑî ŕ         9 E 2 .4      d e  o c o rrê n c ia d  e u m   re s u lta d o  e m   ev e n to s  a lea t ó rio s
+           R                                                                         (m  é d ia a ritm  é tic a  s im p  les , m  o d a  e  m  e d ian a ) o u  d a  a m  p litu d e .
+           E                                                                                                                                                                                              e q u ip ro v á v e isin d e p e n d e n t e s o u  d e p e n d e n te s .
+           EF
+           R                                                                         C a lc u la r o s  v a lor e s d e  m  e d id a s  d e  te n d ê n c ia c e n tra l d e  u m  a
+           E
+           D                                                           9 E 1 .5      p e s q u isa  e s ta tís tica  (m  é d ia  a ritm  é tic a  sim  p le s , m  o d a o u
+           Z
+           RI                                                                        m  e d ia n a ).
+           AT
+           M
+                                  F on te:E lab ora d o pe la D ae b/In ep .
+
+
+
+
+
+         1  6
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -174,7 +174,7 @@ export function agruparCausasRaiz(
 
 /**
  * Pré-requisitos por código, derivados do grafo de habilidades BNCC/Saeb da base curricular.
- * Não edite o JSON à mão: rode "DADOS - iTeach/base_matematica/scripts/gerar_causas_raiz.py".
+ * Não edite o JSON à mão: rode "data/base_matematica/scripts/gerar_causas_raiz.py".
  */
 export const PREREQUISITOS: Readonly<Record<string, readonly string[]>> = baseCurricular.prerequisitos;
 

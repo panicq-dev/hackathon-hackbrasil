@@ -1,0 +1,630 @@
+MATRIZ DE REFERÊNCIA
+           DE MATEMÁTICA
+
+                                                  Brasília-DF
+                                                    Inep/MEC
+                                                          2022
+Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira (Inep)
+É permitida a reprodução total ou parcial desta publicação, desde que citada a fonte.
+
+                     GOVERNO FEDERAL           DIRETORIA DE AVALIAÇÃO DA EDUCAÇÃO      Publicada on-line em abril de 2022.
+                                                                   BÁSICA (DAEB)
+MINISTRO DA EDUCAÇÃO                                                                   DISTRIBUIÇÃO
+Victor Godoy Veiga                         DIRETORIA DE ESTUDOS EDUCACIONAIS (DIRED)   Inep/MEC – Instituto Nacional de Estudos e
+                                                                                       Pesquisas Educacionais Anísio Teixeira
+PRESIDENTE DO INEP                         COORDENAÇÃO DE EDITORAÇÃO E PUBLICAÇÕES     ¬ĚƥūƑēĚTŠēƮƙƥƑĿîƙHƑïǶČîƙɠ£ƭîēƑî
+Danilo Dupas Ribeiro                       (COEP)                                      04 - Lote 327, Térreo, Ala B
+                                           Priscila Pereira Santos                     CEP 70.610-908 – Brasília-DF – Brasil
+DIRETORA DE AVALIAÇÃO DA EDUCAÇÃO BÁSICA   APOIO EDITORIAL                             Fones: (61) 2022-3070
+Michele Cristina Silva Melo                Janaína da Costa Santos                     dired.publicacoes@inep.gov.br - http://publica-
+                                           PROJETO GRÁFICO CAPA/MIOLO                  coes.inep.gov.br
+DIRETOR DE AVALIAÇÃO DA EDUCAÇÃO SUPERIOR  Marcos Hartwich/Raphael C. Freitas
+Alvaro Luis Kohn Parisi                    REVISÃO                                     A exatidão das informações e dos conceitos
+                                           Língua Portuguesa                           são de exclusiva responsabilidade da equipe
+DIRETOR DE ESTATÍSTICAS EDUCACIONAIS       Aline Ferreira de Souza                     técnica.
+Carlos Eduardo Moreno Sampaio              NORMALIZAÇÃO
+                                           Aline do Nascimento Pereira                 Esta publicação deverá ser citada da seguinte
+DIRETOR DE ESTUDOS EDUCACIONAIS            DIAGRAMAÇÃO E ARTE-FINAL                    forma:
+Luís Filipe de Miranda Grochocki           Raphael C. Freitas
+                                                                                       BRASIL. Instituto Nacional de Estudos e
+DIRETOR DE GESTÃO E PLANEJAMENTO                                                       Pesquisas Educacionais Anísio Teixeira (Inep).
+Jôfran Lima Roseno                                                                     Matrizes de referência de matemática do Saeb
+                                                                                       – BNCC. Brasília, 2022.
+DIRETOR DE TECNOLOGIA E DISSEMINAÇÃO
+DE INFORMAÇÕES EDUCACIONAIS
+Fernando Szimanski
+
+ASSESSORA DE COMUNICAÇÃO SOCIAL
+Anna Priscilla Di Vasconcelos
+    SUMÁRIO                                                                                                                                                                              MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC
+
+MATRIZ DE REFERÊNCIA DE MATEMÁTICA - 2º, 5º E 9° ANOS DO ENSINO FUNDAMENTAL. ...........................................................................................................4
+ £À'¤~Ȃ HABILIDADES DA MATRIZ DE MATEMÁTICA – 2º ANO DO ENSINO FUNDAMENTAL.....................................................................................4
+ £À'¤~ȃ HABILIDADES DA MATRIZ DE MATEMÁTICA – 5º ANO DO ENSINO FUNDAMENTAL .................................................................................................. 8
+ £À'¤~Ȅ OTgT''/¬'q¹¤Tè'/q¹/q¹T ɝȊǻs~'~/s¬Ts~GÀs'q/s¹g .................................................................................................. 6
+
+                                                                                                                                                                                       3
+                                           MATRIZ DE REFERÊNCIA DE MATEMÁTICA - 2º, 5º E 9° ANOS DO ENSINO FUNDAMENTAL.
+
+                                                                    QUADRO 1
+
+                                                                    HABILIDADES DA MATRIZ DE MATEMÁTICA – 2º ANO DO ENSINO FUNDAMENTAL
+
+                                                                                                                                                                                               (continua)
+
+                                                   EIXOS DO                                            EIXOS COGNITIVOS
+                                              CONHECIMENTO
+                                                                    COMPREENDER E APLICAR CONCEITOS E                                                         RESOLVER PROBLEMAS E ARGUMENTAR
+                                           NÚMEROS                                   PROCEDIMENTOS
+
+                                                             2N1.1  Reconhecer o que os números naturais indicam em                                    2N2.1  Resolver problemas de adição ou de subtração, envolvendo
+                                                                    diferentes situações: quantidade, ordem, medida ou                                        ŠƮŞĚƑūƙŠîƥƭƑîĿƙēĚîƥěȄūƑēĚŠƙɈČūŞūƙƙĿĳŠĿǶČîēūƙēĚŏƭŠƥîƑɈ
+
+                                                                    ČŬēĿĳūēĚĿēĚŠƥĿǶČîďĈūɍ                                                                   acrescentar, separar ou retirar.
+
+                                                             2N1.2 TēĚŠƥĿǶČîƑîƎūƙĿďĈūūƑēĿŠîŕēĚƭŞūċŏĚƥūūƭƥĚƑŞū emuma sequência (1º, 2º etc.).  2N2.2  Resolver problemas de multiplicação ou de divisão (por 2, 3,
+                                                                                                                                                              ȅūƭȆɛɈĚŠǄūŕǄĚŠēūŠƮŞĚƑūƙŠîƥƭƑîĿƙɈČūŞūƙƙĿĳŠĿǶČîēūƙ
+
+                                                                                                                                                              de formação de grupos iguais ou proporcionalidade (incluindo
+
+                                                                                                                                                              dobro, metade, triplo outerça parte).
+
+                                                             2N1.3  Escrever números naturais de até 3 ordens em sua                                   2N2.3  Analisar argumentações sobre a resolução de problemas de
+                                                                    representação por algarismos ou em língua materna                                         adição,subtração, multiplicação ou divisão envolvendo números
+                                                             2N1.4  OU associar o registro numérico de números
+                                                             2N1.5  naturais deaté 3 ordens ao registro em língua                                             naturais.
+                                                             2N1.6  materna.
+MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC                    2N1.7
+                                                             2N1.8  Comparar OU ordenar ƐƭîŠƥĿēîēĚƙēĚūċŏĚƥūƙɚîƥě
+                                                                    2 ordens).
+
+                                                                    Comparar OU ordenar números naturais de até 3
+                                                                    ordens com ou sem suporte da reta numérica.
+
+                                                                    TēĚŠƥĿǶČîƑa ordem ocupada por um algarismo
+                                                                    OU seu valor posicional (ou valor relativo) em um
+                                                                    número naturalde até 3 ordens.
+
+                                                                    Calcular o resultado de adições ou subtrações,
+                                                                    envolvendo números naturais de até 3 ordens.
+
+                                                                    Compor OU decompor números naturais de até 3
+                                                                    ordenspor meio de diferentes adições.
+
+4
+                         QUADRO 1
+
+                         HABILIDADES DA MATRIZ DE MATEMÁTICA – 2º ANO DO ENSINO FUNDAMENTAL
+
+                                                                                                                      (continuação)
+
+        EIXOS DO                                                         EIXOS COGNITIVOS
+   CONHECIMENTO
+ÁLGEBRA                  COMPREENDER E APLICAR CONCEITOS E                           RESOLVER PROBLEMAS E ARGUMENTAR
+                                          PROCEDIMENTOS
+GEOMETRIA
+                  2A1.1  TēĚŠƥĿǶČîƑîČŕîƙƙĿǶČîďĈūOU ČŕîƙƙĿǶČîƑūċŏĚƥūƙūƭ
+                         ƑĚƎƑĚƙĚŠƥîďƉĚƙƎūƑǶĳƭƑîƙɈƎūƑŞĚĿūēĚîƥƑĿċƭƥūƙɈ
+
+                         taiscomo cor, forma e medida.
+
+                  2A1.2  Inferir OU descrever atributos ou propriedades
+                         comunsque os elementos que constituem uma
+
+                         sequência de números naturais apresentam.
+
+                  2A1.3  Inferir o padrão ou a regularidade de uma sequência
+                         ēĚŠƮŞĚƑūƙŠîƥƭƑîĿƙūƑēĚŠîēūƙɈēĚūċŏĚƥūƙūƭēĚ
+
+                         ǶĳƭƑîƙɍ
+
+                  2A1.4  Inferir os elementos ausentes em uma sequência
+                         ēĚŠƮŞĚƑūƙŠîƥƭƑîĿƙūƑēĚŠîēūƙɈēĚūċŏĚƥūƙūƭēĚ
+
+                         ǶĳƭƑîƙɍ
+
+                  2G1.1  TēĚŠƥĿǶČîƑa localização OU a descrição/esboço do    2G2.1  Descrever OU ĚƙċūďîƑūēĚƙŕūČîŞĚŠƥūēĚƎĚƙƙūîƙĚɓūƭūċŏĚƥūƙ
+                         ēĚƙŕūČîŞĚŠƥūēĚƎĚƙƙūîƙĚɓūƭēĚūċŏĚƥūƙĚŞ                  emrepresentações bidimensionais (mapas, croquis etc.) ou
+
+                         representações bidimensionais (mapas, croquis               plantas de ambientes, de acordo com condições dadas.
+
+                         etc.).                                                                                                                    MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC
+
+                  2G1.2  Reconhecer/nomear ǶĳƭƑîƙĳĚūŞěƥƑĿČîƙĚƙƎîČĿîĿƙ
+                         (cubo, bloco retangular, pirâmide, cone, cilindro e
+
+                         ĚƙĲĚƑîɛɈƑĚŕîČĿūŠîŠēūɠîƙČūŞūċŏĚƥūƙēūŞƭŠēū
+
+                         físico.
+
+                  2G1.3  Reconhecer/nomear ǶĳƭƑîƙĳĚūŞěƥƑĿČîƙƎŕîŠîƙ
+                         (círculo,quadrado, retângulo e triângulo).
+
+                                                                                                                                                   5
+                                                                    QUADRO 1
+
+                                                                    HABILIDADES DA MATRIZ DE MATEMÁTICA – 2º ANO DO ENSINO FUNDAMENTAL
+
+                                                                                                                                                                 (continuação)
+
+                                                   EIXOS DO                                            EIXOS COGNITIVOS
+                                              CONHECIMENTO
+                                                                    COMPREENDER E APLICAR CONCEITOS E                           RESOLVER PROBLEMAS E ARGUMENTAR
+                                           GRANDEZAS E                               PROCEDIMENTOS
+                                           MEDIDAS
+                                                             2M1.1  Comparar comprimentos, capacidades ou massas         2M2.1 Determinar a data de início, a data de término ou a duração de umacontecimento entre duas datas.
+                                                                    OU ordenarĿŞîĳĚŠƙēĚūċŏĚƥūƙČūŞċîƙĚ
+                                                                    na comparaçãovisual de seus comprimentos,
+
+                                                                    capacidades ou massas.
+
+                                                             2M1.2  Estimar/inferir medida de comprimento, capacidade    2M2.2  Determinar o horário de início, o horário de término ou a duração
+                                                                    ūƭŞîƙƙîēĚūċŏĚƥūƙɈƭƥĿŕĿǕîŠēūƭŠĿēîēĚƙēĚŞĚēĿēî         deum acontecimento.
+
+                                                                    convencionais ou não OU medir comprimento,
+                                                                    ČîƎîČĿēîēĚūƭŞîƙƙîēĚūċŏĚƥūƙɍ
+
+                                                             2M1.3  TēĚŠƥĿǶČîƑa medida do comprimento, da               2M2.3  Resolver problemas que envolvam moedas e/ou cédulas do
+                                                             2M1.4  ČîƎîČĿēîēĚūƭēîŞîƙƙîēĚūċŏĚƥūƙɈēîēîîĿŞîĳĚŞ           sistema monetário brasileiro.
+                                                             2M1.5  de um instrumentode medida.
+MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC                    2M1.6
+                                                             2M1.7  Reconhecer unidades de medida e/ou instrumentos
+                                                                    utilizados para medir comprimento, tempo, massa
+                                                                    ou capacidade.
+
+                                                                    TēĚŠƥĿǶČîƑsequência de acontecimentos relativos
+                                                                    a um
+                                                                    dia.
+
+                                                                    TēĚŠƥĿǶČîƑdatas, dias da semana ou meses do ano
+                                                                    em calendário OU escrever uma data, apresentando
+                                                                    o dia, omês e o ano.
+
+                                                                    Relacionar valores de moedas e/ou cédulas do
+                                                                    sistemamonetário brasileiro, com base nas imagens
+                                                                    ēĚƙƙĚƙūċŏĚƥūƙɍ
+
+6
+                                          QUADRO 1
+
+                                          HABILIDADES DA MATRIZ DE MATEMÁTICA – 2º ANO DO ENSINO FUNDAMENTAL
+
+                                                                                                                                    (conclusão)
+
+     EIXOS DO                                                                             EIXOS COGNITIVOS
+CONHECIMENTO
+                                          COMPREENDER E APLICAR CONCEITOS E                        RESOLVER PROBLEMAS E ARGUMENTAR
+                                                           PROCEDIMENTOS
+
+                                   2E1.1    ŕîƙƙĿǶČîƑresultados de eventos cotidianos      2E2.1  Representar os dados de uma pesquisa estatística ou de um
+                                          aleatórios como “pouco prováveis”, “muito                levantamento em listas, tabelas (simples ou de dupla entrada) ou
+
+                                          prováveis”, “certos” ou“impossíveis”.                    ĳƑïǶČūƙɚċîƑƑîƙƙĿŞƎŕĚƙɈČūŕƭŠîƙƙĿŞƎŕĚƙūƭƎĿČƥŬƑĿČūƙɛɍ
+
+PROBABILIDADE E                    2E1.2  gĚƑɓĿēĚŠƥĿǶČîƑOU comparar dados estatísticos ou
+ESTATÍSTICA                               informações expressos em tabelas (simples ou de
+
+                                          dupla entrada).
+
+                                   2E1.3  gĚƑɓĿēĚŠƥĿǶČîƑOU comparar dados estatísticos
+                                          ĚǊƎƑĚƙƙūƙĚŞĳƑïǶČūƙɚċîƑƑîƙƙĿŞƎŕĚƙɈČūŕƭŠîƙ
+
+                                          simples oupictóricos).
+
+Fonte: Elabnorado pela Daeb/Inep.
+
+                                                                                                                                                                     MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC
+
+                                                                                                                                                                     7
+                                                                  QUADRO 2
+
+                                                                  HABILIDADES DA MATRIZ DE MATEMÁTICA – 5º ANO DO ENSINO FUNDAMENTAL
+
+                                                                                                                                                                                                 (continua)
+
+                                                 EIXOS DO         EIXOS COGNITIVOS
+                                            CONHECIMENTO
+                                                           COMPREENDER E APLICAR CONCEITOS E PROCEDIMENTOS                                RESOLVER PROBLEMAS E ARGUMENTAR
+                                           NÚMEROS
+                                                           5N1.1  Escrever números racionais (naturais de até 6 ordens,                       Resolver problemas de adição ou de subtração, envolvendo
+                                                                  ƑĚƎƑĚƙĚŠƥîďĈūĲƑîČĿūŠïƑĿîūƭēĚČĿŞîŕǶŠĿƥîîƥěîūƑēĚŞēūƙ      5N2.1 ŠƮŞĚƑūƙŠîƥƭƑîĿƙēĚîƥěȇūƑēĚŠƙɈČūŞūƙƙĿĳŠĿǶČîēūƙēĚ
+
+                                                                  milésimos) em sua representação por algarismos ou em língua                 ŏƭŠƥîƑɈîČƑĚƙČĚŠƥîƑɈƙĚƎîƑîƑɈƑĚƥĿƑîƑɈČūŞƎîƑîƑūƭČūŞƎŕĚƥîƑɍ
+
+                                                                  materna OU associar o registro numérico ao registro em língua
+                                                                  materna.
+
+                                                           5N1.2  TēĚŠƥĿǶČîƑîūƑēĚŞūČƭƎîēîƎūƑƭŞîŕĳîƑĿƙŞū~ÀƙĚƭǄîŕūƑ        5N2.2  Resolver problemas de multiplicação ou de divisão,
+                                                                  posicional(ou valor relativo) em um número natural de até 6             envolvendo números naturais de até 6 ordens, com os
+                                                                  ordens.                                                                 ƙĿĳŠĿǶČîēūƙēĚĲūƑŞîďĈūēĚĳƑƭƎūƙĿĳƭîĿƙɚĿŠČŕƭĿŠēū
+                                                                                                                                          repartição equitativa e medida), proporcionalidade ou
+                                                                                                                                          disposição retangular.
+
+                                                           5N1.3  Comparar OU ordenar números racionais (naturais de até 6         5N2.3  Resolver problemas de adição ou de subtração, envolvendo
+                                                                  ūƑēĚŠƙɈƑĚƎƑĚƙĚŠƥîďĈūĲƑîČĿūŠïƑĿîūƭēĚČĿŞîŕǶŠĿƥîîƥěîūƑēĚŞ         números racionais apenas na sua representação decimal
+
+                                                                  dos milésimos),com ou sem suporte da reta numérica.                     ǶŠĿƥîîƥěîūƑēĚŞēūƙŞĿŕěƙĿŞūƙɈČūŞūƙƙĿĳŠĿǶČîēūƙēĚ
+
+                                                                                                                                          ŏƭŠƥîƑɈîČƑĚƙČĚŠƥîƑɈƙĚƎîƑîƑɈƑĚƥĿƑîƑɈČūŞƎîƑîƑūƭČūŞƎŕĚƥîƑɍ
+
+                                                           5N1.4  Compor OU decompor números naturais de até 6 ordens              5N2.4  Resolver problemas de multiplicação ou de divisão,
+                                                                  na forma aditiva, ou em suas ordens, ou em adições e                    envolvendo números racionais apenas na sua representação
+                                                                                                                                          ēĚČĿŞîŕǶŠĿƥîîƥěîūƑēĚŞēūƙŞĿŕěƙĿŞūƙɈČūŞūƙƙĿĳŠĿǶČîēūƙ
+                                                                  multiplicações.                                                         de formação de gruposiguais (incluindo repartição equitativa
+                                                                                                                                          de medida), proporcionalidade ou disposição retangular.
+MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC
+                                                           5N1.5  Calcular o resultado de adições ou subtrações envolvendo         5N2.5 Resolver problemas que envolvam fração como resultado de umadivisão (quociente).
+                                                           5N1.6  númerosnaturais de até 6 ordens.
+                                                           5N1.7                                                                   5N2.6 Resolver problemas simples de contagem (combinatória).
+                                                                  Calcular o resultado de multiplicações ou divisões envolvendo
+                                                           5N1.8  númerosnaturais de até 6 ordens.                                            Resolver problemas que envolvam 10%, 25%, 50%, 75% e
+                                                           5N1.9                                                                   5N2.7 100%, associando essas representações, respectivamente, à
+                                                                  Associar o quociente de uma divisão com resto zero de um
+                                                                  número natural de até 6 ordens por 2, 3, 4, 5 e 10 às ideias de             décima parte,quarta parte, metade, três quartos e um inteiro.
+                                                                  metade, terça, quarta,quinta e décima partes.
+
+                                                                  Representar frações menores ou maiores que a unidade (por
+                                                                  meio de representações pictóricas) OU associar frações a
+                                                                  representações pictóricas.
+
+                                                                  TēĚŠƥĿǶČîƑfrações equivalentes.
+
+8
+                      QUADRO 2
+
+                      HABILIDADES DA MATRIZ DE MATEMÁTICA – 5º ANO DO ENSINO FUNDAMENTAL
+
+                                                                                                                                                                                                                                  (continuação)
+
+     EIXOS DO         EIXOS COGNITIVOS
+CONHECIMENTO
+               COMPREENDER E APLICAR CONCEITOS E PROCEDIMENTOS                                                                   RESOLVER PROBLEMAS E ARGUMENTAR
+
+               5A1.1  Inferir OU descrever atributos ou propriedades comuns que                                                  5A2.1 Resolver problemas que envolvam variação de proporcionalidadedireta entre duas grandezas.
+                      os elementos que constituem uma sequência recursiva de
+
+                      números naturaisapresentam.
+
+               5A1.2 Inferir o padrão ou a regularidade de uma sequência de ŠƮŞĚƑūƙŠîƥƭƑîĿƙūƑēĚŠîēūƙɈūċŏĚƥūƙūƭǶĳƭƑîƙɍ       5A2.2 Resolver problemas que envolvam a partilha de uma quantidadeem duas partes proporcionais.
+
+               5A1.3 Inferir os elementos ausentes em uma sequência de números ŠîƥƭƑîĿƙūƑēĚŠîēūƙɈūċŏĚƥūƙūƭǶĳƭƑîƙɍ
+
+ÁLGEBRA
+
+               5A1.4 Comparar diferentes sentenças de adições ou de subtrações de doisnúmeros naturais.
+
+               5A1.5  Determinar o número desconhecido que torna verdadeira
+                      uma igualdadeque envolve as operações fundamentais com
+
+                      números naturais de até 6 ordens.
+
+               5A1.6 TēĚŠƥĿǶČîƑɓĿŠĲĚƑĿƑa equação que modela um problema envolvendoadição, subtração, multiplicação ou divisão.                                                                                                                  MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC
+
+                                                                                                                                                                                                                                                 9
+                                                                  QUADRO 2
+
+                                                                  HABILIDADES DA MATRIZ DE MATEMÁTICA – 5º ANO DO ENSINO FUNDAMENTAL
+
+                                                                                                                                                                                                                        (continuação)
+
+                                                 EIXOS DO         EIXOS COGNITIVOS
+                                            CONHECIMENTO
+                                                           COMPREENDER E APLICAR CONCEITOS E PROCEDIMENTOS                                                                             RESOLVER PROBLEMAS E ARGUMENTAR
+                                           GEOMETRIA
+                                                           5G1.1  TēĚŠƥĿǶČîƑa localização OU a descrição/esboço do                                                             5G2.1  Descrever OU ĚƙċūďîƑo deslocamento de pessoas e/ou de
+                                                                  ēĚƙŕūČîŞĚŠƥūēĚƎĚƙƙūîƙĚɓūƭēĚūċŏĚƥūƙĚŞƑĚƎƑĚƙĚŠƥîďƉĚƙ                                                           ūċŏĚƥūƙĚŞƑĚƎƑĚƙĚŠƥîďƉĚƙċĿēĿŞĚŠƙĿūŠîĿƙɚŞîƎîƙɈČƑūƐƭĿƙ
+
+                                                                  bidimensionais (mapas, croquisetc.).                                                                                 etc.) ou plantasde ambientes, de acordo com condições
+
+                                                                                                                                                                                       dadas.
+
+                                                           5G1.2  Interpretar OU descrever a localização ou movimentação                                                        5G2.2 Construir/desenhar ǶĳƭƑîƙĳĚūŞěƥƑĿČîƙƎŕîŠîƙūƭĚƙƎîČĿîĿƙ quesatisfaçam condições dadas.
+                                                                  ēĚūċŏĚƥūƙūƭǶĳƭƑîƙĳĚūŞěƥƑĿČîƙŠūƎŕîŠūČîƑƥĚƙĿîŠūɚȂǻ
+
+                                                                  quadrante), indicandomudanças de direção, sentido ou giros.
+
+                                                           5G1.3 Reconhecer/nomear ǶĳƭƑîƙĳĚūŞěƥƑĿČîƙĚƙƎîČĿîĿƙɚƎƑĿƙŞîƙɈ pirâmides,cilindros, cones ou esferas).
+
+                                                           5G1.4  Reconhecer/nomear, contar OU comparar elementos de
+                                                                  ǶĳƭƑîƙĳĚūŞěƥƑĿČîƙĚƙƎîČĿîĿƙɚǄěƑƥĿČĚɈîƑĚƙƥîɈĲîČĚɈċîƙĚēĚ
+
+                                                                  prismas, pirâmides,cilindros, cones ou esferas).
+
+                                                           5G1.5  Relacionar ǶĳƭƑîƙĳĚūŞěƥƑĿČîƙĚƙƎîČĿîĿƙɚƎƑĿƙŞîƙƑĚƥūƙɈ
+                                                           5G1.6  pirâmides retas,cilindros retos ou cones retos) a suas
+                                                                  ƎŕîŠĿǶČîďƉĚƙɍ
+
+                                                                  Reconhecer/nomear ǶĳƭƑîƙĳĚūŞěƥƑĿČîƙƎŕîŠîƙɚƎūŕŁĳūŠūƙɈ
+                                                                  circunferência ou círculo).
+
+MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC                  5G1.7 Reconhecer/nomear, contar OU comparar elementos de ǶĳƭƑîƙĳĚūŞěƥƑĿČîƙƎŕîŠîƙɚǄěƑƥĿČĚɈŕîēūɈēĿîĳūŠîŕɈċîƙĚɛɍ
+
+                                                           5G1.8  Reconhecer ǶĳƭƑîƙĳĚūŞěƥƑĿČîƙƎŕîŠîƙČūŠĳƑƭĚŠƥĚƙ~À
+                                                           5G1.9  ƙĿŞĚƥƑĿîēĚƑĚǷĚǊĈūĚŞǶĳƭƑîƙūƭĚŞƎîƑĚƙēĚǶĳƭƑîƙ
+                                                                  geométricas planas.
+
+                                                                  Reconhecer a congruência dos ângulos e a proporcionalidade
+                                                                  ĚŠƥƑĚūƙŕîēūƙČūƑƑĚƙƎūŠēĚŠƥĚƙēĚǶĳƭƑîƙƎūŕĿĳūŠîĿƙ
+                                                                  em situações de ampliaçãoou de redução em malhas
+                                                                  quadriculadas.
+
+10
+                      QUADRO 2
+
+                      HABILIDADES DA MATRIZ DE MATEMÁTICA – 5º ANO DO ENSINO FUNDAMENTAL
+
+                                                                                                                                                                       (continuação)
+
+     EIXOS DO                                                                               EIXOS COGNITIVOS                          RESOLVER PROBLEMAS E ARGUMENTAR
+CONHECIMENTO   COMPREENDER E APLICAR CONCEITOS E PROCEDIMENTOS
+
+                          Reconhecer a unidade de medida ou o instrumento mais                                                        5M2.1 Explicar que o resultado de uma medida depende da unidade demedida utilizada.
+               5M1.1 apropriadopara medições de comprimento, área, massa,
+
+                          tempo, capacidade outemperatura.
+
+                          Estimar/inferir medida de comprimento, capacidade ou massa                                                             Resolver problemas que envolvam medidas de grandezas
+               5M1.2 ēĚūċŏĚƥūƙɈƭƥĿŕĿǕîŠēūƭŠĿēîēĚƙēĚŞĚēĿēîČūŠǄĚŠČĿūŠîĿƙūƭ                                                      5M2.2 ɚČūŞƎƑĿŞĚŠƥūɈŞîƙƙîɈƥĚŞƎūĚČîƎîČĿēîēĚɛĚŞƐƭĚĺîŏî
+
+                          não OU medirČūŞƎƑĿŞĚŠƥūɈČîƎîČĿēîēĚūƭŞîƙƙîēĚūċŏĚƥūƙɍ                                                               conversões entreas unidades mais usuais.
+
+GRANDEZAS E    5M1.3 Medir OU comparar ƎĚƑŁŞĚƥƑūūƭïƑĚîēĚǶĳƭƑîƙƎŕîŠîƙ desenhadas emmalha quadriculada.                           5M2.3 Resolver ƎƑūċŕĚŞîƙƐƭĚĚŠǄūŕǄîŞƎĚƑŁŞĚƥƑūēĚǶĳƭƑîƙ
+MEDIDAS                                                                                                                                          planas.
+                      Reconhecer volume como grandeza associada a sólidos
+               5M1.4  geométricos OU                                                                                                  5M2.4 Resolver ƎƑūċŕĚŞîƙƐƭĚĚŠǄūŕǄîŞïƑĚîēĚǶĳƭƑîƙƎŕîŠîƙɍ
+                      medir volumes por meio de empilhamento de cubos.
+
+               5M1.5 TēĚŠƥĿǶČîƑhoras em relógios analógicos OU associar horas em relógiosanalógicos e digitais. 5M2.5 Determinar o horário de início, o horário de término ou a duraçãode um acontecimento.
+
+               5M1.6 Relacionar valores de moedas e/ou cédulas do sistema ŞūŠĚƥïƑĿūċƑîƙĿŕĚĿƑūɈČūŞċîƙĚŠîƙĿŞîĳĚŠƙēĚƙƙĚƙūċŏĚƥūƙɍ  5M2.6 Resolver problemas que envolvam moedas e/ou cédulas do sistema monetário brasileiro.  MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC
+
+                                                                                                                                                                                                                                  11
+                                                                                 QUADRO 2
+
+                                                                                 HABILIDADES DA MATRIZ DE MATEMÁTICA – 5º ANO DO ENSINO FUNDAMENTAL
+
+                                                                                                                                                                                                                                        (conclusão)
+
+                                                EIXOS DO                                                                                 EIXOS COGNITIVOS                                              RESOLVER PROBLEMAS E ARGUMENTAR
+                                           CONHECIMENTO     COMPREENDER E APLICAR CONCEITOS E PROCEDIMENTOS
+
+                                                            5E1.1 TēĚŠƥĿǶČîƑ, entre eventos aleatórios, aqueles que têm menores, maiores ouiguais chances de ocorrência, sem utilizar frações.  5E2.1  Resolver problemas que envolvam dados apresentados em
+                                                                                                                                                                                                       ƥîċĚŕîƙɚƙĿŞƎŕĚƙūƭēĚēƭƎŕîĚŠƥƑîēîɛūƭĳƑïǶČūƙĚƙƥîƥŁƙƥĿČūƙ
+
+                                                                                                                                                                                                       (barras simples ou agrupadas, colunas simples ou agrupadas,
+
+                                                                                                                                                                                                       pictóricos oude linhas).
+
+                                                            5E1.2 gĚƑɓĿēĚŠƥĿǶČîƑOU comparar dados estatísticos expressos em tabelas(simples ou de dupla entrada).                              5E2.2  Argumentar OU analisar argumentações/conclusões com
+                                                                                                                                                                                                       base nos dados apresentados em tabelas (simples ou de
+
+                                                                                                                                                                                                       ēƭƎŕîĚŠƥƑîēîɛūƭĳƑïǶČūƙɚċîƑƑîƙƙĿŞƎŕĚƙūƭîĳƑƭƎîēîƙɈ
+
+                                                                                                                                                                                                       colunas simples ou agrupadas, pictóricos ou de linhas).
+
+                                                            5E1.3                gĚƑɓĿēĚŠƥĿǶČîƑOU comparar dados estatísticos expressos                                                        5E2.3  Determinar a probabilidade de ocorrência de um resultado
+                                                            5E1.4                ĚŞĳƑïǶČūƙɚċîƑƑîƙƙĿŞƎŕĚƙūƭîĳƑƭƎîēîƙɈČūŕƭŠîƙƙĿŞƎŕĚƙūƭ                                                          emeventos aleatórios, quando todos os resultados possíveis
+                                                                                 agrupadas, pictóricosou de linhas).
+                                                                                                                                                                                                       têm amesma chance de ocorrer (equiprováveis).
+                                                                                 TēĚŠƥĿǶČîƑos indivíduos (universo ou população-alvo da
+                                           PROBABILIDADE E                       pesquisa), asvariáveis ou os tipos de variáveis (quantitativas ou
+                                           ESTATÍSTICA                           ČîƥĚĳŬƑĿČîƙɛĚŞƭŞČūŠŏƭŠƥūēĚēîēūƙɍ
+
+                                                            5E1.5                Representar OU associar os dados de uma pesquisa estatística
+                                                                                 ou de umlevantamento em listas, tabelas (simples ou de dupla
+MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC                                 5E1.6  ĚŠƥƑîēîɛūƭĳƑïǶČūƙɚċîƑƑîƙƙĿŞƎŕĚƙūƭîĳƑƭƎîēîƙɈČūŕƭŠîƙ
+                                           Fonte: Elaborado pela Daeb/Inep.      simples ou agrupadas, pictóricos ou de linhas).
+
+                                                                                 Inferir îǶŠîŕĿēîēĚēĚƑĚîŕĿǕîďĈūēĚƭŞîƎĚƙƐƭĿƙîĚƙƥîƥŁƙƥĿČî
+                                                                                 ou de um levantamento, dada uma tabela (simples ou de dupla
+                                                                                 ĚŠƥƑîēîɛūƭĳƑïǶČūɚċîƑƑîƙƙĿŞƎŕĚƙūƭîĳƑƭƎîēîƙɈČūŕƭŠîƙ
+                                                                                 simples ou agrupadas, pictóricos ou de linhas) com os dados
+                                                                                 dessa pesquisa.
+
+12
+                                                                     QUADRO 3
+
+                       HABILIDADES DA MATRIZ DE MATEMÁTICA – 9º ANO DO ENSINO FUNDAMENTAL
+
+                                                                                                                             (continua)
+
+     EIXOS DO                                                           EIXOS COGNITIVOS
+CONHECIMENTO
+                       Compreender e aplicar conceitos e procedimentos                      Resolver problemas e argumentar
+NÚMEROS
+               9N1.1   Escrever números racionais (representação fracionária ou      9N2.1  Resolver problemas de adição, subtração, multiplicação,
+                       ēĚČĿŞîŕǶŠĿƥîɛĚŞƙƭîƑĚƎƑĚƙĚŠƥîďĈūƎūƑîŕĳîƑĿƙŞūƙūƭĚŞ            divisão,potenciação ou radiciação envolvendo números reais,
+               9N1.2   língua maternaOU associar o registro numérico ao registro            ĿŠČŕƭƙĿǄĚŠūƥîďĈūČĿĚŠƥŁǶČîɍ
+               9N1.3   em língua materna.
+               9N1.4
+               9N1.5   Compor OU decompor números racionais positivos                9N2.2 Resolver ƎƑūċŕĚŞîƙēĚČūŠƥîĳĚŞČƭŏîƑĚƙūŕƭďĈūĚŠǄūŕǄîî aplicação do princípio multiplicativo.
+               9N1.6   ɚƑĚƎƑĚƙĚŠƥîďĈūēĚČĿŞîŕǶŠĿƥîɛŠîĲūƑŞîîēĿƥĿǄîɈūƭĚŞƙƭîƙ
+               9N1.7   ordens, ou em adiçõese multiplicações.
+               9N1.8
+               9N1.9   TēĚŠƥĿǶČîƑnúmeros racionais ou irracionais.                  9N2.3  Resolver problemas que envolvam porcentagens, incluindo os
+               9N1.10                                                                       que lidam com acréscimos e decréscimos simples, aplicação de
+                                                                                            percentuais sucessivos e determinação das taxas percentuais.
+               9N1.11
+                       Comparar OU ordenar números reais, com ou sem suporte         9N2.4  Resolver problemas que envolvam as ideias de múltiplo,
+                       da retanumérica, OU aproximar números reais para múltiplos           divisor,máximo divisor comum ou mínimo múltiplo comum.
+                       da potênciade 10 mais próxima.
+
+                       Calcular o resultado de adições, subtrações, multiplicações
+                       ou divisões envolvendo números reais.
+
+                       Calcular o resultado de potenciação ou radiciação envolvendo                                                                                                         MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC
+                       números reais.
+
+                       Representar frações menores ou maiores que a unidade
+                       por meio de representações pictóricas OU associar frações a
+                       representações pictóricas.
+
+                       TēĚŠƥĿǶČîƑfrações equivalentes.
+
+                       Converter uma representação de um número racional
+                       positivo paraoutra representação.
+
+                       Determinar uma fração geratriz para uma dízima periódica.
+
+                       TēĚŠƥĿǶČîƑum número natural como primo, composto,
+                       “múltiplo/fator de” ou “divisor de” OU ĿēĚŠƥĿǶČîƑa
+                       decomposição de um número natural em fatores primos OU
+                       relacionar as propriedadesaritméticas (primo, composto,
+                       “múltiplo/fator de” ou “divisor de”) de um número natural à
+                       sua decomposição em fatores primos.
+
+                                                                                                                                                                                            13
+                                                                                                              QUADRO 3
+
+                                                                 HABILIDADES DA MATRIZ DE MATEMÁTICA – 9º ANO DO ENSINO FUNDAMENTAL
+
+                                                                                                                                                                                (continuação)
+
+                                                EIXOS DO                                                             EIXOS COGNITIVOS
+                                           CONHECIMENTO
+                                                                 Compreender e aplicar conceitos e procedimentos                       Resolver problemas e argumentar
+                                           ÁLGEBRA
+                                                          9A1.1  Resolver uma equação polinomial de 1º grau.                           Álgebra está contemplada como estratégia nas habilidades
+                                                                                                                                       “Resolver problemas” da unidade temática Números. Por isso,
+                                                          9A1.2                                                                        não foi incluída a habilidade “Resolver problemas que possam
+                                                                                                                                       serrepresentados por equações de 1º grau”.
+                                                          9A1.3
+                                                          9A1.4  Inferir uma equação, inequação polinomial de 1º grau ou um  9A2.1     Resolver problemas que envolvam variação de
+                                                          9A1.5  sistema de equações de 1º grau com duas incógnitas que                proporcionalidadedireta ou inversa entre duas ou mais
+                                                          9A1.6  modelaum problema.                                                    grandezas, inclusive escalas,divisões proporcionais e taxa de
+                                                          9A1.7                                                                        variação.
+                                                          9A1.8
+                                                                 TēĚŠƥĿǶČîƑuma representação algébrica para o padrão ou a   9A2.2 Resolver problemas que envolvam cálculo do valor numérico deexpressões algébricas.
+                                                                 regularidade de uma sequência de números racionais OU
+
+                                                                 representar algebricamente o padrão ou a regularidade de
+
+                                                                 uma
+
+                                                                 sequência de números racionais.
+
+                                                                 TēĚŠƥĿǶČîƑrepresentações algébricas equivalentes.          9A2.3 Resolver problemas que possam ser representados por
+                                                                                                                                         sistema deequações de 1º grau com duas incógnitas.
+
+MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC                        Associar uma equação polinomial de 1º grau com duas         9A2.4 Resolver problemas que possam ser representados por
+                                                                 variáveis auma reta no plano cartesiano.                                equaçõespolinomiais de 2º grau.
+
+                                                                 Inferir uma equação polinomial de 2º grau que modela um     9A2.5 Resolver ƎƑūċŕĚŞîƙƐƭĚĚŠǄūŕǄîŞĲƭŠďĈūîǶŞɍ
+                                                                 problema.
+
+                                                                 Resolver uma equação polinomial de 2º grau.
+
+                                                                 Associar ƭŞîēîƙƑĚƎƑĚƙĚŠƥîďƉĚƙēĚƭŞîĲƭŠďĈūîǶŞ
+                                                                 ou quadrática a outra de suas representações (tabular,
+                                                                 îŕĳěċƑĿČîɈĳƑïǶČîɛ~Àassociar uma situação que envolva
+                                                                 ĲƭŠďĈūîǶŞūƭƐƭîēƑïƥĿČîîƭŞîēîƙƙƭîƙƑĚƎƑĚƙĚŠƥîďƉĚƙ
+                                                                 ɚƥîċƭŕîƑɈîŕĳěċƑĿČîɈĳƑïǶČîɛɍ
+
+14
+                       QUADRO 3
+
+                       HABILIDADES DA MATRIZ DE MATEMÁTICA – 9º ANO DO ENSINO FUNDAMENTAL
+
+                                                                                                                               (continuação)
+
+     EIXOS DO                                                             EIXOS COGNITIVOS
+CONHECIMENTO
+                       Compreender e aplicar conceitos e procedimentos                        Resolver problemas e argumentar
+GEOMETRIA
+               9G1.1   TēĚŠƥĿǶČîƑɈŠūƎŕîŠūČîƑƥĚƙĿîŠūɈǶĳƭƑîƙūċƥĿēîƙƎūƑƭŞî        9G2.1  Descrever OU ĚƙċūďîƑo deslocamento de pessoas e/ou de
+               9G1.2   ūƭŞîĿƙƥƑîŠƙĲūƑŞîďƉĚƙĳĚūŞěƥƑĿČîƙɚƑĚǷĚǊĈūɈƥƑîŠƙŕîďĈūɈ              ūċŏĚƥūƙĚŞƑĚƎƑĚƙĚŠƥîďƉĚƙċĿēĿŞĚŠƙĿūŠîĿƙɚŞîƎîƙɈČƑūƐƭĿƙĚƥČɍɛɈ
+               9G1.3                                                                          plantas de ambientes ou vistas, de acordo com condições dadas.
+               9G1.4   rotação).
+               9G1.5
+                       Relacionar o número de vértices, faces ou arestas de prismas    9G2.2 Construir/desenhar ǶĳƭƑîƙĳĚūŞěƥƑĿČîƙƎŕîŠîƙūƭĚƙƎîČĿîĿƙƐƭĚ
+               9G1.6   ou pirâmides, em função do seu polígono da base.                            satisfaçam condições dadas.
+               9G1.7
+               9G1.8   Relacionar ūċŏĚƥūƙƥƑĿēĿŞĚŠƙĿūŠîĿƙāƙƙƭîƙƎŕîŠĿǶČîďƉĚƙūƭ     9G2.3  Resolver problemas que envolvam relações entre ângulos
+               9G1.9   vistas.                                                                formados por retas paralelas cortadas por uma transversal,
+               9G1.10                                                                         ângulos internos ou externos de polígonos ou cevianas (altura,
+                                                                                              bissetriz, mediana, mediatriz) de polígonos.
+
+                       ŕîƙƙĿǶČîƑpolígonos em regulares e não regulares.               9G2.4 Resolver problemas que envolvam relações métricas do triângulo
+                                                                                                   retângulo, incluindo o teorema de Pitágoras.
+
+                       TēĚŠƥĿǶČîƑpropriedades e relações existentes entre os          9G2.5 Resolver problemas que envolvam polígonos semelhantes.
+                       elementos de um triângulo (condição de existência, relações de
+                       ordem entre as medidas dos lados e as medidas dos ângulos
+                       internos, soma dos ângulos internos, determinação da medida
+                       de um ângulo interno ou externo).
+
+                        ŕîƙƙĿǶČîƑtriângulos ou quadriláteros em relação aos lados ou  9G2.6  Resolver problemas que envolvam aplicação das relações de           MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC
+                       aos ângulos internos.                                                  proporcionalidade abrangendo retas paralelas cortadas por
+                                                                                              transversais.
+
+                       Reconhecer polígonos semelhantes ou as relações existentes      9G2.7  Resolver problemas que envolvam relações entre os elementos
+                       entre ângulos e lados correspondentes nesses tipos de                  de uma circunferência/círculo (raio, diâmetro, corda, arco, ângulo
+                                                                                              central, ângulo inscrito).
+                       polígonos.
+
+                       Reconhecer circunferência/círculo como lugares geométricos,     9G2.8  Determinar o ponto médio de um segmento de reta ou a
+                       seus elementos (centro, raio, diâmetro, corda, arco, ângulo            distância entre dois pontos quaisquer, dadas as coordenadas
+                       central, ângulo inscrito).                                             desses pontos no plano cartesiano.
+
+                       TēĚŠƥĿǶČîƑretas ou segmentos de retas concorrentes, paralelos
+                       ou perpendiculares.
+
+                       TēĚŠƥĿǶČîƑrelações entre ângulos formados por retas paralelas
+                       cortadas por uma transversal.
+
+                                                                                                                                                                  15
+                                                                                QUADRO 3
+
+                                                                                HABILIDADES DA MATRIZ DE MATEMÁTICA – 9º ANO DO ENSINO FUNDAMENTAL
+
+                                                                                                                                                                                                              (coclusão)
+
+                                                EIXOS DO                                                                         EIXOS COGNITIVOS
+                                           CONHECIMENTO
+                                                                                Compreender e aplicar conceitos e procedimentos                        Resolver problemas e argumentar
+                                           GRANDEZAS E
+                                           MEDIDAS                                                                                              9M2.1  Resolver problemas que envolvam medidas de grandezas
+                                                                                                                                                       (comprimento, massa, tempo, temperatura, capacidade ou
+                                                                                                                                                       ǄūŕƭŞĚɛĚŞƐƭĚĺîŏîČūŠǄĚƑƙƉĚƙĚŠƥƑĚƭŠĿēîēĚƙŞîĿƙƭƙƭîĿƙɍ
+
+                                                                                                                                                9M2.2 Resolver ƎƑūċŕĚŞîƙƐƭĚĚŠǄūŕǄîŞƎĚƑŁŞĚƥƑūēĚǶĳƭƑîƙ
+                                                                                                                                                            planas.
+
+                                                                                                                                                9M2.3 Resolver ƎƑūċŕĚŞîƙƐƭĚĚŠǄūŕǄîŞïƑĚîēĚǶĳƭƑîƙƎŕîŠîƙɍ
+
+                                                                                                                                                9M2.4 Resolver problemas que envolvam volume de prismas retos ou
+                                                                                                                                                            cilindros retos.
+
+                                                          9E1.1                 TēĚŠƥĿǶČîƑos indivíduos (universo ou população-alvo da         9E2.1  Resolver problemas que envolvam dados estatísticos
+                                                                                pesquisa),as variáveis e os tipos de variáveis (quantitativas          apresentados em tabelas (simples ou de dupla entrada) ou
+                                                                                                                                                       ĳƑïǶČūƙɚċîƑƑîƙƙĿŞƎŕĚƙūƭîĳƑƭƎîēîƙɈČūŕƭŠîƙƙĿŞƎŕĚƙūƭ
+                                                                                ūƭČîƥĚĳŬƑĿČîƙɛĚŞƭŞČūŠŏƭŠƥūēĚēîēūƙɍ                               agrupadas, pictóricos, delinhas, de setores ou em histograma).
+
+                                                          9E1.2                 Representar OU associar os dados de uma pesquisa                9E2.2  Argumentar OU analisar argumentações/conclusões com
+                                                                                estatísticaou de um levantamento em listas, tabelas (simples           base nos dados apresentados em tabelas (simples ou de dupla
+MATRIZ DE REFERÊNCIA DE MATEMÁTICA - BNCC                                       ou de dupla                                                            ĚŠƥƑîēîɛūƭĳƑïǶČūƙɚċîƑƑîƙƙĿŞƎŕĚƙūƭîĳƑƭƎîēîƙɈČūŕƭŠîƙ
+                                                                                                                                                       simples ou agrupadas, pictóricos, de linhas, de setores ou em
+                                                                                ĚŠƥƑîēîɛūƭĳƑïǶČūƙɚċîƑƑîƙƙĿŞƎŕĚƙūƭîĳƑƭƎîēîƙɈČūŕƭŠîƙ             histograma).
+
+                                           PROBABILIDADE                        simples
+                                           E ESTATÍSTICA
+                                                                                ou agrupadas, pictóricos, de linhas, de setores, ou em
+
+                                                                                histograma).
+
+                                                          9E1.3                 Inferir îǶŠîŕĿēîēĚēîƑĚîŕĿǕîďĈūēĚƭŞîƎĚƙƐƭĿƙîĚƙƥîƥŁƙƥĿČî  9E2.3  Explicar/descrever os passos para a realização de uma
+                                                                                ou de um levantamento, dada uma tabela (simples ou de                  pesquisaestatística ou de um levantamento.
+                                                                                ēƭƎŕîĚŠƥƑîēîɛūƭĳƑïǶČūɚċîƑƑîƙƙĿŞƎŕĚƙūƭîĳƑƭƎîēîƙɈ
+                                                                                colunas simples ou agrupadas, pictóricos, de linhas, de
+                                                                                setores ou em histograma) comos dados dessa pesquisa.
+
+                                                                         9E1.4  Interpretar ūƙĿĳŠĿǶČîēūēîƙŞĚēĿēîƙēĚƥĚŠēğŠČĿîČĚŠƥƑîŕ      9E2.4  Resolver problemas que envolvam a probabilidade
+                                                                         9E1.5  (médiaaritmética simples, moda e mediana) ou da amplitude.             de ocorrência de um resultado em eventos aleatórios
+                                                                                                                                                       equiprováveisindependentes ou dependentes.
+                                           Fonte: Elaborado pela Daeb/Inep.
+                                                                                Calcular os valores de medidas de tendência central de uma
+                                                                                pesquisa estatística (média aritmética simples, moda ou
+                                                                                mediana).
+
+16
+
