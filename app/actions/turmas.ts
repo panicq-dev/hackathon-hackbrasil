@@ -174,7 +174,7 @@ export async function listarTurmasProfessor(): Promise<{
               COUNT(DISTINCT av.id)::text AS total_avaliacoes
          FROM turmas t
     LEFT JOIN alunos a ON a.turma_id = t.id AND a.ativo = true
-    LEFT JOIN avaliacoes av ON av.turma_id = t.id AND av.ativo = true
+    LEFT JOIN avaliacoes av ON av.turma_id = t.id AND av.ativo = true AND av.rascunho = false
         WHERE t.professor_id = $1 AND t.arquivada_em IS NULL
         GROUP BY t.id, t.nome, t.professor_id, t.criado_em
         ORDER BY t.criado_em DESC`,
