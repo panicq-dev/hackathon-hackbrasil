@@ -8,7 +8,12 @@ import {
   ArrowLeft,
   Users,
   Trash2,
+  Pencil,
+  Send,
+  Library,
 } from 'lucide-react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { Avaliacoes } from '@/src/types';
 import GeradorAvaliativo from '@/src/componentes/GeradorAvaliativo';
 import Avaliacao, { AvaliacaoCompleta } from '@/src/componentes/Avaliacao';
@@ -16,6 +21,8 @@ import PainelRespostasProfessor from '@/src/componentes/PainelRespostasProfessor
 import {
   listarAvaliacoes,
   AvaliacaoResumida,
+  definirRascunho,
+  removerQuestaoDoRascunho,
 } from '@/app/actions/avaliacoes';
 import { UsuarioSessao } from '@/src/lib/session';
 import { enviarParaLixeira } from '@/app/actions/lixeira';
@@ -35,6 +42,9 @@ export default function AvaliacoesView({ usuario }: { usuario: UsuarioSessao }) 
   const [carregando, setCarregando] = useState(true);
   const [erroCarregamento, setErroCarregamento] = useState('');
   const [avaliacaoEmOperacao, setAvaliacaoEmOperacao] = useState<string | null>(null);
+  // o banco de questões volta para cá com ?editar=<id> depois de adicionar questões ao rascunho
+  const [editandoId, setEditandoId] = useState<string | null>(useSearchParams().get('editar'));
+  const avaliacaoEditando = avaliacoes.find((item) => item.id === editandoId && item.rascunho) ?? null;
 
   const carregarDados = useCallback(async (mostrarCarregamento = true) => {
     if (mostrarCarregamento) setCarregando(true);
@@ -81,6 +91,7 @@ export default function AvaliacoesView({ usuario }: { usuario: UsuarioSessao }) 
       id: novaAvaliacao.id,
       criadoEm: new Date().toISOString(),
       ativo: true,
+      rascunho: true,
       questoes: novaAvaliacao.questoes,
       totalRespostas: 0,
     };
@@ -107,6 +118,39 @@ export default function AvaliacoesView({ usuario }: { usuario: UsuarioSessao }) 
     } finally {
       setAvaliacaoEmOperacao(null);
     }
+  }
+
+  async function alterarRascunho(item: AvaliacaoResumida, rascunho: boolean) {
+    if (rascunho) {
+      const aviso = item.totalRespostas
+        ? ` Ela já tem ${item.totalRespostas} resposta(s): mudar as questões pode desalinhar os relatórios.`
+        : '';
+      if (!window.confirm(`A avaliação #${item.id.slice(0, 8)} vai voltar para o rascunho e sumir para os alunos até ser publicada de novo.${aviso}`)) return;
+    }
+    setAvaliacaoEmOperacao(item.id);
+    setErroCarregamento('');
+    const res = await definirRascunho(item.id, rascunho);
+    setAvaliacaoEmOperacao(null);
+    if (res.erro) {
+      setErroCarregamento(res.erro);
+      return;
+    }
+    setAvaliacoes((atuais) => atuais.map((a) => (a.id === item.id ? { ...a, rascunho } : a)));
+    setEditandoId(rascunho ? item.id : null);
+  }
+
+  async function removerQuestao(item: AvaliacaoResumida, indice: number) {
+    if (!window.confirm(`Remover a questão ${indice + 1} desta avaliação?`)) return;
+    setAvaliacaoEmOperacao(item.id);
+    setErroCarregamento('');
+    const res = await removerQuestaoDoRascunho(item.id, indice);
+    setAvaliacaoEmOperacao(null);
+    if (res.erro || !res.questoes) {
+      setErroCarregamento(res.erro ?? 'Não foi possível remover a questão.');
+      return;
+    }
+    const questoes = res.questoes;
+    setAvaliacoes((atuais) => atuais.map((a) => (a.id === item.id ? { ...a, questoes } : a)));
   }
 
   const isProfessor = usuario.perfil === 'professor';
@@ -147,6 +191,70 @@ export default function AvaliacoesView({ usuario }: { usuario: UsuarioSessao }) 
             <p className="mt-3 font-sans text-base font-bold text-[#4A6B85]">
               Carregando avaliações...
             </p>
+          </div>
+        ) : isProfessor && avaliacaoEditando ? (
+          <div className="rounded-[40px_34px_42px_36px] border-[3px] border-[#0A2E4A] bg-white p-6 shadow-[0_8px_0_0_#0A2E4A] sm:p-8">
+            <button
+              type="button"
+              onClick={() => setEditandoId(null)}
+              className="mb-5 inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-[#0A2E4A] bg-[#FFC53D] px-4 py-2 font-sans text-xs font-extrabold shadow-[0_3px_0_0_#0A2E4A] transition hover:brightness-105 active:translate-y-0.5"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Voltar para avaliações
+            </button>
+
+            <h2 className="font-sans text-2xl font-extrabold">
+              Editando avaliação #{avaliacaoEditando.id.slice(0, 8)}
+            </h2>
+            <p className="mt-1 text-sm font-semibold text-[#4A6B85]">
+              Rascunho: os alunos só veem esta avaliação depois de publicada.
+            </p>
+
+            <ol className="mt-5 space-y-3">
+              {avaliacaoEditando.questoes.map((questao, indice) => (
+                <li
+                  key={`${questao.id ?? 'q'}-${indice}`}
+                  className="flex items-start gap-3 rounded-[20px] border-2 border-[#0A2E4A] bg-[#F7FBFF] p-4"
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#0A2E4A] bg-[#FFEFC2] text-xs font-extrabold">
+                    {indice + 1}
+                  </span>
+                  <p className="flex-1 text-sm font-semibold">{questao.enunciado}</p>
+                  <button
+                    type="button"
+                    aria-label={`Remover questão ${indice + 1}`}
+                    title="Remover questão"
+                    disabled={avaliacaoEmOperacao === avaliacaoEditando.id}
+                    onClick={() => void removerQuestao(avaliacaoEditando, indice)}
+                    className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-red-700 bg-red-100 text-red-700 shadow-[0_2px_0_0_#991B1B] transition hover:bg-red-200 disabled:opacity-50"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </li>
+              ))}
+            </ol>
+            {avaliacaoEditando.questoes.length === 0 && (
+              <p className="mt-5 text-sm font-bold text-[#4A6B85]">Nenhuma questão. Adicione do banco para publicar.</p>
+            )}
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href={`/banco-de-questoes?avaliacao=${encodeURIComponent(avaliacaoEditando.id)}`}
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-[#0A2E4A] bg-[#EBF5FF] px-4 py-2 font-sans text-xs font-extrabold text-[#1D63ED] shadow-[0_2px_0_0_#0A2E4A] transition hover:bg-[#BFE3F7] active:translate-y-0.5"
+              >
+                <Library className="h-4 w-4" />
+                Adicionar do banco de questões
+              </Link>
+              <button
+                type="button"
+                disabled={avaliacaoEmOperacao === avaliacaoEditando.id || avaliacaoEditando.questoes.length === 0}
+                onClick={() => void alterarRascunho(avaliacaoEditando, false)}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border-2 border-[#0A2E4A] bg-[#4ECDC4] px-4 py-2 font-sans text-xs font-extrabold shadow-[0_2px_0_0_#0A2E4A] transition hover:brightness-105 active:translate-y-0.5 disabled:opacity-50"
+              >
+                <Send className="h-4 w-4" />
+                Publicar para os alunos
+              </button>
+            </div>
           </div>
         ) : avaliacaoRespostasAberta ? (
           <PainelRespostasProfessor
@@ -214,9 +322,15 @@ export default function AvaliacoesView({ usuario }: { usuario: UsuarioSessao }) 
 
                     <div className="flex items-center gap-1.5">
                       {isProfessor ? (
-                        <span className="rounded-full border-2 border-[#0A2E4A] bg-[#EBF5FF] px-2.5 py-0.5 text-xs font-extrabold text-[#14507F]">
-                          {item.totalRespostas ?? 0} respondente(s)
-                        </span>
+                        item.rascunho ? (
+                          <span className="rounded-full border-2 border-[#0A2E4A] bg-[#FFEFC2] px-2.5 py-0.5 text-xs font-extrabold text-[#0A2E4A]">
+                            Rascunho
+                          </span>
+                        ) : (
+                          <span className="rounded-full border-2 border-[#0A2E4A] bg-[#EBF5FF] px-2.5 py-0.5 text-xs font-extrabold text-[#14507F]">
+                            {item.totalRespostas ?? 0} respondente(s)
+                          </span>
+                        )
                       ) : (
                         <span
                           className={`rounded-full border-2 border-[#0A2E4A] px-2.5 py-0.5 text-xs font-extrabold ${
@@ -257,6 +371,28 @@ export default function AvaliacoesView({ usuario }: { usuario: UsuarioSessao }) 
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#0A2E4A]/10 pt-3">
+                  {isProfessor && item.rascunho ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setEditandoId(item.id)}
+                        className="flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-xl border-2 border-[#0A2E4A] bg-[#EBF5FF] py-2 font-sans text-xs font-extrabold text-[#1D63ED] shadow-[0_2px_0_0_#0A2E4A] transition hover:bg-[#BFE3F7] active:translate-y-0.5"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                        Editar
+                      </button>
+                      <button
+                        type="button"
+                        disabled={avaliacaoEmOperacao === item.id || (item.questoes?.length ?? 0) === 0}
+                        onClick={() => void alterarRascunho(item, false)}
+                        className="flex cursor-pointer items-center justify-center gap-1 rounded-xl border-2 border-[#0A2E4A] bg-[#4ECDC4] px-3 py-2 font-sans text-xs font-extrabold shadow-[0_2px_0_0_#0A2E4A] transition hover:brightness-105 active:translate-y-0.5 disabled:opacity-50"
+                      >
+                        <Send className="h-3.5 w-3.5" />
+                        Publicar
+                      </button>
+                    </>
+                  ) : (
+                  <>
                   {/* Aluno: Abrir para responder */}
                   <button
                     type="button"
@@ -280,7 +416,18 @@ export default function AvaliacoesView({ usuario }: { usuario: UsuarioSessao }) 
                         <Users className="h-3.5 w-3.5" />
                         <span>Quem respondeu ({item.totalRespostas ?? 0})</span>
                       </button>
+                      <button
+                        type="button"
+                        disabled={avaliacaoEmOperacao === item.id}
+                        onClick={() => void alterarRascunho(item, true)}
+                        className="flex cursor-pointer items-center justify-center gap-1 rounded-xl border-2 border-[#0A2E4A] bg-white px-3 py-2 font-sans text-xs font-extrabold text-[#0A2E4A] shadow-[0_2px_0_0_#0A2E4A] transition hover:bg-gray-100 active:translate-y-0.5 disabled:opacity-50"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                        <span>Editar</span>
+                      </button>
                     </>
+                  )}
+                  </>
                   )}
                 </div>
               </div>
