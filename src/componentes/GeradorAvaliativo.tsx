@@ -28,6 +28,7 @@ export default function GeradorAvaliativo({ onAvaliacaoGerada }: GeradorAvaliati
   const [usarBancoComunidade, setUsarBancoComunidade] = useState(true);
   const [publicarNovasNaComunidade, setPublicarNovasNaComunidade] = useState(false);
   const [erroMateria, setErroMateria] = useState('');
+  const [erroGeracao, setErroGeracao] = useState('');
   const [carregando, setCarregando] = useState(false);
   const [feedbackEconomia, setFeedbackEconomia] = useState<string | null>(null);
 
@@ -49,6 +50,7 @@ export default function GeradorAvaliativo({ onAvaliacaoGerada }: GeradorAvaliati
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErroMateria('');
+    setErroGeracao('');
 
     if (!ehConteudoMatematica(conteudoPrincipal) || !ehConteudoMatematica(conteudoDetalhado)) {
       setErroMateria('⚠️ Apenas conteúdos de Matemática são aceitos. Remova termos de outras matérias e tente novamente.');
@@ -79,6 +81,11 @@ export default function GeradorAvaliativo({ onAvaliacaoGerada }: GeradorAvaliati
         onAvaliacaoGerada(resposta);
         setConteudoPrincipal('');
         setConteudoDetalhado('');
+      } else {
+        // a geração não cria prova incompleta nem com questão reprovada: avisa em vez de ficar em silêncio
+        setErroGeracao(
+          `Não foi possível montar ${quantidadeQuestoes} questões que passassem na conferência agora. Nenhuma avaliação foi criada; tente de novo em 1 minuto.`
+        );
       }
     } finally {
       setCarregando(false);
@@ -187,6 +194,13 @@ export default function GeradorAvaliativo({ onAvaliacaoGerada }: GeradorAvaliati
         {erroMateria && (
           <div className="flex items-center gap-2 rounded-[18px] border-2 border-[#8A1F1F] bg-[#FFE3E3] px-4 py-3 text-xs font-extrabold text-[#8A1F1F] shadow-[0_3px_0_0_#8A1F1F]">
             <span>{erroMateria}</span>
+          </div>
+        )}
+
+        {/* Aviso de geração que não chegou à quantidade pedida */}
+        {erroGeracao && (
+          <div role="alert" className="flex items-center gap-2 rounded-[18px] border-2 border-[#8A1F1F] bg-[#FFE3E3] px-4 py-3 text-xs font-extrabold text-[#8A1F1F] shadow-[0_3px_0_0_#8A1F1F]">
+            <span>{erroGeracao}</span>
           </div>
         )}
 

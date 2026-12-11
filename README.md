@@ -90,8 +90,34 @@ Depois que a IA responde, o servidor **valida e normaliza** tudo (`normalizarQue
 ids únicos, uma causa para cada etapa e nomes de causa padronizados. Por exemplo, "Soma de Fração", "soma frações" e
 "Adição de Frações" viram todos "Soma de Frações", para o diagnóstico não se fragmentar.
 
-As questões são geradas em lotes de 3, em paralelo, cada uma com um contexto diferente (compras, viagem, esporte...).
+As questões são geradas em lotes de até 6, em paralelo, cada uma com um contexto diferente (compras, viagem, esporte...).
+No plano gratuito do Groq (8 mil tokens por minuto), uma prova de 10 cabe em 2 chamadas, e o Groq deixa as 2 entrarem
+juntas; uma 3ª chamada esperaria cerca de 1 minuto pela cota. Se outra prova acabou de gastar a cota, o Groq responde
+413 e o sistema espera 30 s e tenta de novo (`comEsperaDaCota` em `src/lib/usoTokens.ts`). O revisor e as perguntas de
+pré-requisito usam um teto de saída que cabe no limite por minuto.
 Se o banco de questões já tem questões bem votadas sobre o tema, elas são reaproveitadas e só o que falta vai para a IA.
+
+Nenhuma questão chega ao aluno sem passar por duas conferências:
+
+1. **Conferência do código** (`src/lib/conferenciaQuestoes.ts`, sem IA): a IA escreve a conta de cada etapa e o servidor
+   calcula o gabarito. A questão é **recusada** se tiver menos de 3 etapas, se a conta usar um número que não está no
+   enunciado nem é resultado de etapa anterior (`#1`, `#2`...) ou diferença de dois dados (a taxa de variação), se a
+   resposta já aparecer no enunciado (até em outra unidade, como 1,75 kg → 1750 g, quando a etapa pede uma medida), se uma etapa pedir "a raiz" de uma equação com duas raízes positivas sem dizer qual,
+   ou se nenhuma etapa cobrar o conteúdo pedido (para equação do 2º grau, alguma conta tem de usar Bhaskara). Quando o
+   número que a IA escreveu não bate com a conta, vale a conta, e o revisor tem de chegar a ela.
+2. **Revisor independente** (`src/lib/revisorQuestoes.ts`): outro modelo (`openai/gpt-oss-20b`) resolve a questão só com o
+   enunciado, sem ver o gabarito, e julga critério por critério: dados coerentes, resposta única, resposta escondida,
+   conteúdo pedido e situação com sentido. A questão só passa se ele chegar aos mesmos números e aprovar os 5 critérios.
+
+Para equação do 2º grau, **o código escolhe a equação de cada questão** (uma raiz positiva e uma negativa, sem repetir
+equação nem gabarito na prova) e calcula ele mesmo as etapas 1 (Δ) e 2 (a raiz positiva). A IA só escreve a situação em
+que a equação aparece e a 3ª etapa, que usa a raiz. Assim a resposta é única e o Δ não depende da conta da IA. Quando
+uma questão é recusada, o terminal mostra o começo do enunciado e as etapas que a IA devolveu, para saber o que corrigir.
+
+A geração (`src/lib/geracaoQuestoes.ts`) pede o que falta com uma folga de 20%, repõe só as questões recusadas (dizendo
+à IA por que saíram) e **nunca entrega uma prova com menos questões do que o professor pediu**: se não chegar à
+quantidade em 4 rodadas, nenhuma avaliação é criada e a tela avisa o professor. Duas questões iguais, ou com os mesmos
+gabaritos, contam uma vez só. As questões do banco passam pelas mesmas regras.
 
 ### 2. Durante a prova, o erro vira uma investigação
 
@@ -136,6 +162,9 @@ Arquivos centrais, para quem está começando:
 |---|---|
 | `app/actions/gerarAvaliacao.ts` | Gera uma avaliação (banco de questões + IA) e grava no banco |
 | `src/lib/promptQuestoes.ts` | O texto enviado à IA e a validação do que ela devolve |
+| `src/lib/geracaoQuestoes.ts` | As rodadas de geração: quantidade exata ou nenhuma avaliação |
+| `src/lib/conferenciaQuestoes.ts` | A conferência do código: gabarito pela conta, resposta fora do enunciado, conteúdo pedido |
+| `src/lib/revisorQuestoes.ts` | O revisor independente, que resolve cada questão sem ver o gabarito |
 | `src/lib/sessaoAdaptativa.ts` | O fluxo "uma questão por vez" do aluno |
 | `src/lib/diagnosticoAdaptativo.ts` | A investigação das causas de cada erro |
 | `src/lib/relatorioAvaliacao.ts` | A correção e o relatório consolidado que o professor vê |
@@ -175,6 +204,8 @@ GROQ_API_KEY=gsk_...
 |---|---|---|
 | `DATABASE_URL` | Sim | Conexão com o PostgreSQL. No Neon, copie a *connection string* do painel. |
 | `GROQ_API_KEY` | Sim, para gerar avaliações e insights | Chamadas à IA. Sem ela, o resto do sistema funciona, mas não gera questões nem insights. |
+| `GROQ_LIMITE_TPM` | Não | Limite de tokens por minuto de cada modelo no seu plano do Groq. Padrão: `8000` (gratuito). No plano Developer, `250000` devolve o teto cheio de saída. |
+| `GROQ_MODELO_REVISOR` | Não | Modelo do revisor independente de questões. Padrão: `openai/gpt-oss-20b` (outra cota de tokens por minuto, diferente da do gerador). |
 | `SESSION_SECRET` | Não | Chave que assina o cookie de login. Se não for definida, é derivada do `DATABASE_URL`. Defina uma se quiser que trocar a senha do banco não deslogue todo mundo. |
 
 ### 3. Preparar o banco de dados

@@ -61,7 +61,8 @@ function expandirErrosComuns(valor: unknown): Registro[] | undefined {
 /**
  * Lote de questões da IA → o formato completo que `validarLoteQuestoes` espera.
  * `inicio` é a posição da primeira questão do lote na prova: ids únicos entre lotes paralelos.
- * Devolve null quando a estrutura não é reconhecível (a IA é pedida de novo).
+ * Uma questão malformada vira null no lugar dela (é descartada sozinha, sem derrubar as outras do lote).
+ * Devolve null só quando nenhuma questão é reconhecível (a IA é pedida de novo).
  */
 export function expandirLoteCompacto(dados: unknown, inicio = 0): { questoes: unknown[] } | null {
   if (!ehRegistro(dados)) return null;
@@ -70,13 +71,16 @@ export function expandirLoteCompacto(dados: unknown, inicio = 0): { questoes: un
 
   const questoes: unknown[] = [];
   for (const [i, q] of dados.q.entries()) {
-    if (!ehRegistro(q) || !Array.isArray(q.campos)) return null;
+    // sem a lista de campos inteira não dá para numerar as etapas (#1, #2...): a questão sai sozinha
+    if (!ehRegistro(q) || !Array.isArray(q.campos) || !q.campos.every(ehRegistro)) {
+      questoes.push(null);
+      continue;
+    }
     const idQuestao = `q${inicio + i + 1}`;
     const camposValidacao: Registro[] = [];
     const mapeamentoDeErros: Registro[] = [];
 
-    for (const [j, c] of q.campos.entries()) {
-      if (!ehRegistro(c)) return null;
+    for (const [j, c] of (q.campos as Registro[]).entries()) {
       const id = `${idQuestao}c${j + 1}`;
       camposValidacao.push({
         id,
@@ -97,7 +101,7 @@ export function expandirLoteCompacto(dados: unknown, inicio = 0): { questoes: un
     }
     questoes.push({ id: idQuestao, enunciado: q.enun, camposValidacao, mapeamentoDeErros });
   }
-  return { questoes };
+  return questoes.some((q) => q !== null) ? { questoes } : null;
 }
 
 /**

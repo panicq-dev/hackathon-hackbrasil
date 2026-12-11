@@ -5,6 +5,7 @@ import { sanitizarNoDiagnostico } from "./diagnosticoAdaptativo";
 import { expandirPerguntasPrerequisito } from "./formatoCompacto";
 import { avisoDeFalha, obterJsonCompleto } from "./groqJson";
 import { obterGroq } from "./groqCliente";
+import { tetoDeSaida } from "./usoTokens";
 
 function hipotesesDaArvore(no: NoDiagnostico | undefined): string[] {
   return no ? [no.hipotese, ...hipotesesDaArvore(no.seErrar), ...hipotesesDaArvore(no.seAcertar)] : [];
@@ -75,7 +76,7 @@ function chamarGroq(prompt: string) {
     reasoning_effort: "low",
     reasoning_format: "hidden",
     temperature: 0.2,
-    max_completion_tokens: 8192,
+    max_completion_tokens: tetoDeSaida([{ content: prompt }]), // cabe no limite por minuto (passar dele dá 413)
   });
 }
 

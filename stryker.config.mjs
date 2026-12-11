@@ -7,6 +7,7 @@ const config = {
   mutate: [
     "src/lib/**/*.ts",
     "!src/lib/**/*.test.ts",
+    "!src/lib/__fixtures__/**",
   ],
   vitest: {
     configFile: "vitest.config.ts",

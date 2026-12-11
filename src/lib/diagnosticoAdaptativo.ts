@@ -24,6 +24,7 @@ import {
   TipoDificuldade,
 } from "./causasRaiz";
 import { diagnosticoRapidoDemais, SinaisCampo, sinaisDaQuestao, tempoNormalizado } from "./sinaisResposta";
+import { respostaConferidaDaPergunta } from "./conferenciaQuestoes";
 
 export const CAUSA_PROCEDIMENTO = "Erro de Procedimento";
 export const CAUSA_INTERPRETACAO = "Interpretação de Enunciado";
@@ -565,7 +566,8 @@ function sanitizarConfirmacao(valor: unknown): NoDiagnostico["confirmacao"] {
   if (!pergunta || (typeof resposta !== "string" && typeof resposta !== "number") || String(resposta).trim() === "") {
     return undefined;
   }
-  return { pergunta, respostaCorreta: resposta };
+  const respostaCorreta = respostaConferidaDaPergunta(pergunta, resposta);
+  return respostaCorreta === null ? undefined : { pergunta, respostaCorreta };
 }
 
 /** Validação do JSON vindo da IA (fronteira de confiança): descarta nós incompletos. */
@@ -583,11 +585,14 @@ export function sanitizarNoDiagnostico(
     return undefined;
   }
   if (String(resposta).trim() === "") return undefined;
+  // "Quanto é 2³?" com resposta "6" marcaria como lacuna o aluno que acertou: vale a conta (e dízima sai)
+  const respostaCorreta = respostaConferidaDaPergunta(pergunta, resposta);
+  if (respostaCorreta === null) return undefined;
 
   const no: NoDiagnostico = {
     hipotese: canonicalizarCausaRaiz(hipoteseBruta),
     pergunta,
-    respostaCorreta: resposta,
+    respostaCorreta,
   };
   const confirmacao = sanitizarConfirmacao(v.confirmacao);
   const seErrar = sanitizarNoDiagnostico(v.seErrar, undefined, profundidade + 1);

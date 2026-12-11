@@ -33,7 +33,7 @@ const compacta = {
 
 // Tudo o que acontece depois da IA em gerarAvaliacao: expandir, conferir as contas, normalizar e renumerar.
 const pipeline = (dados: unknown) =>
-  normalizarIds(normalizarQuestoesGeradas(validarLoteQuestoes(dados) as EstruturaQuestao[]));
+  normalizarIds(normalizarQuestoesGeradas(validarLoteQuestoes(dados)?.aprovadas ?? []));
 
 describe("formato compacto das questões", () => {
   it("vira a estrutura completa, com a árvore de diagnóstico inteira", () => {
@@ -83,8 +83,17 @@ describe("formato compacto das questões", () => {
     expect(validarLoteQuestoes({ q: [{ enun: "E", campos: [] }] })).toBeNull();
   });
 
+  it("uma questão malformada sai sozinha, sem derrubar o lote (antes o lote inteiro era pedido de novo)", () => {
+    const lote = expandirLoteCompacto({ q: [compacta.q[0], { enun: "E", campos: ["x"] }] }, 0) as { questoes: unknown[] };
+    expect(lote.questoes).toHaveLength(2);
+    expect(lote.questoes[1]).toBeNull();
+    const conferido = validarLoteQuestoes({ q: [compacta.q[0], { enun: "E", campos: ["x"] }] });
+    expect(conferido?.aprovadas).toHaveLength(1);
+    expect(conferido?.recusadas).toEqual([{ numero: 2, tipo: "estrutura", motivo: "não é um objeto", resumo: "(questão malformada)" }]);
+  });
+
   it("campo sem erro recebe a causa padrão, como antes", () => {
-    const [q] = pipeline({ q: [{ enun: "E", campos: [{ rot: "Área (m²)", resp: "6", conta: "2*3" }, { rot: "Perímetro (m)", resp: "10", conta: "2*(2+3)" }] }] });
+    const [q] = pipeline({ q: [{ enun: "E", campos: [{ rot: "Área (m²)", resp: "6", conta: "2*3" }, { rot: "Perímetro (m)", resp: "10", conta: "2*(2+3)" }, { rot: "Área de 2 peças (m²)", resp: "12", conta: "2*#1" }] }] });
     expect(q.mapeamentoDeErros[0].erroProvavel).toBe("Interpretação de Enunciado");
   });
 
@@ -95,6 +104,7 @@ describe("formato compacto das questões", () => {
         campos: [
           { rot: "Área (m²)", resp: "8", conta: "2^3", erro: "Potenciação", diag: { perg: "p", resp: "8", conf: ["p2", "9"], se: { perg: "sem hipótese", resp: "1" } } },
           { rot: "Perímetro (m)", resp: "12", conta: "4*3", erro: "Perímetro" },
+          { rot: "Área de 2 peças (m²)", resp: "16", conta: "2*#1", erro: "Operações Básicas" },
         ],
       }],
     });

@@ -1,21 +1,16 @@
 'use server';
 
-import { obterGroq } from '@/src/lib/groqCliente';
 import { Avaliacoes, EstruturaQuestao } from '@/src/types';
 import { buscarTurmaAtivaDoProfessor, inserirAvaliacao } from '@/src/db/consultas';
 import { buscarQuestoesParaReaproveitar } from '@/src/db/bancoQuestoes';
 import { obterSessao } from '@/src/lib/session';
 import { publicarQuestaoComunidade } from './questoes';
-import { avisoDeFalha, obterJsonCompleto } from '@/src/lib/groqJson';
 import { normalizarIds } from '@/src/lib/normalizarIds';
 import { completarPrerequisitos } from '@/src/lib/perguntasPrerequisito';
-import {
-  montarPedidoLote,
-  PROMPT_SISTEMA_QUESTOES,
-  sortearContextos,
-  QUESTOES_POR_LOTE,
-  validarLoteQuestoes,
-} from '@/src/lib/promptQuestoes';
+import { conferirQuestaoSemConta, criteriosDoConteudo, type CriteriosConteudo } from '@/src/lib/conferenciaQuestoes';
+import { dependenciasGroq, gerarQuestoesConferidas } from '@/src/lib/geracaoQuestoes';
+import { revisarQuestoes } from '@/src/lib/revisorQuestoes';
+import { novoUsoTokens, resumoUso } from '@/src/lib/usoTokens';
 import {
   detectarMateriaProibida,
   ehTagMatematica,
@@ -28,57 +23,34 @@ export interface GerarAvaliacaoResultado extends Avaliacoes {
   tokensEconomizadosPercentual?: number;
 }
 
+// a tela oferece 5, 10, 15 ou 20; acima disso a geração gastaria a cota da IA de várias provas
+const MAXIMO_QUESTOES = 20;
+
 /**
- * Gera `quantidade` questões com a IA, em lotes paralelos.
- * Cada questão recebe um contexto próprio, então lotes que não se veem não se repetem.
+ * Questões do banco da comunidade passam pelas mesmas regras das geradas: a busca é por palavra
+ * ("segundo" também acha "segundos") e o banco guarda questões antigas, de antes da conferência.
  */
-async function gerarQuestoesComIa(principais: string, detalhados: string, quantidade: number): Promise<EstruturaQuestao[]> {
-  const groq = obterGroq();
-  const lotes: { inicio: number; qtd: number }[] = [];
-  for (let inicio = 0; inicio < quantidade; inicio += QUESTOES_POR_LOTE) {
-    lotes.push({ inicio, qtd: Math.min(QUESTOES_POR_LOTE, quantidade - inicio) });
-  }
-
-  // uma ordem de contextos por avaliação: provas do mesmo conteúdo não repetem as situações
-  const contextosDaProva = sortearContextos();
-  const resultados = await Promise.all(lotes.map(async ({ inicio, qtd }) => {
-    const mensagens = [
-      { role: 'system' as const, content: PROMPT_SISTEMA_QUESTOES },
-      { role: 'user' as const, content: montarPedidoLote(principais, detalhados, qtd, inicio, contextosDaProva) },
-    ];
-    const numeroLote = inicio / QUESTOES_POR_LOTE + 1;
-    const inicioLote = Date.now();
-    const lote = await obterJsonCompleto(
-      (falha) => groq.chat.completions.create({
-        model: 'openai/gpt-oss-120b',
-        messages: falha ? [...mensagens, { role: 'system' as const, content: avisoDeFalha(falha) }] : mensagens,
-        response_format: { type: 'json_object' as const },
-        reasoning_effort: 'low' as const,
-        reasoning_format: 'hidden' as const,
-        temperature: falha ? 0.1 : 0.2,
-        // se a anterior foi cortada, dá o dobro de espaço
-        max_completion_tokens: falha === 'cortado' ? 16384 : 8192,
-      }).then((resposta) => {
-        // separa o tempo gerando do tempo esperando (limite de uso do Groq, novas tentativas)
-        const uso = resposta.usage; 
-        console.info(
-          `[IA] lote ${numeroLote}: resposta em ${((Date.now() - inicioLote) / 1000).toFixed(1)}s desde o início do lote, ` +
-          `${uso?.total_time?.toFixed(1) ?? '?'}s gerando, ${uso?.prompt_tokens ?? '?'} tokens in / ${uso?.completion_tokens ?? '?'} out`
-        );
-        return resposta;
-      }),
-      // aceita o formato compacto e o completo (a expansão fica dentro da validação)
-      (dados) => validarLoteQuestoes(dados, inicio)
-    );
-    if (lote.length < qtd) console.warn('Groq devolveu menos questões que o pedido neste lote.');
-    return lote.slice(0, qtd);
-  }));
-
-  return normalizarQuestoesGeradas(resultados.flat());
+async function aproveitarDoBanco(
+  candidatas: EstruturaQuestao[],
+  quantidade: number,
+  criterios: CriteriosConteudo,
+  revisar: (questoes: EstruturaQuestao[]) => ReturnType<typeof revisarQuestoes>
+): Promise<EstruturaQuestao[]> {
+  // revisa só as mais bem votadas que cabem na prova: a que cair é reposta pela IA, sem gastar revisão à toa
+  const conferidas = candidatas.filter((q) => {
+    const r = conferirQuestaoSemConta(q, criterios);
+    if (!r.ok) console.warn(`[banco] questão ${q.bancoId ?? '?'} ignorada: ${r.motivo}`);
+    return r.ok;
+  }).slice(0, quantidade);
+  if (conferidas.length === 0) return [];
+  const revisao = await revisar(conferidas);
+  revisao.recusadas.forEach((r) => console.warn(`[banco] questão ${r.questao.bancoId ?? '?'} ignorada: ${r.motivo}`));
+  return revisao.aprovadas.slice(0, quantidade);
 }
 
 /**
- * Monta uma avaliação: reaproveita questões bem votadas do banco e gera só o que faltar.
+ * Monta uma avaliação com EXATAMENTE `quantidadeQuestoes` questões conferidas: reaproveita as do banco que
+ * passam nas regras e gera só o que faltar. Se não der para chegar à quantidade, não cria nada.
  * Devolve null quando o pedido é bloqueado (outra matéria, sem permissão) ou algo falha.
  */
 export async function gerarAvaliacao(
@@ -100,6 +72,10 @@ export async function gerarAvaliacao(
     }
     const professorId = Number(sessao.id);
 
+    if (!Number.isInteger(quantidadeQuestoes) || quantidadeQuestoes < 1 || quantidadeQuestoes > MAXIMO_QUESTOES) {
+      throw new Error(`Quantidade de questões inválida: ${quantidadeQuestoes}.`);
+    }
+
     const turmaFinal = turmaId?.trim() || null;
     if (turmaFinal && !(await buscarTurmaAtivaDoProfessor(turmaFinal, professorId))) {
       throw new Error('Turma não encontrada ou inativa.');
@@ -115,16 +91,34 @@ export async function gerarAvaliacao(
       return null;
     }
 
-    const questoesDoBanco = (opcoes?.usarBancoComunidade ?? true)
-      ? await buscarQuestoesParaReaproveitar(conteudosPrincipais, quantidadeQuestoes)
+    // o conteúdo é o que o professor pôs no campo principal; o detalhamento só vale se o principal não for reconhecido
+    const peloPrincipal = criteriosDoConteudo(conteudosPrincipais);
+    const criterios = peloPrincipal.conteudos.length ? peloPrincipal : criteriosDoConteudo(conteudosDetalhados);
+    const conteudoParaRevisor = conteudosDetalhados.trim()
+      ? `${conteudosPrincipais} (foco: ${conteudosDetalhados.trim()})`
+      : conteudosPrincipais;
+    const uso = novoUsoTokens();
+    const revisar = (questoes: EstruturaQuestao[]) => revisarQuestoes(questoes, conteudoParaRevisor, uso);
+
+    const inicio = Date.now();
+    const candidatasDoBanco = (opcoes?.usarBancoComunidade ?? true)
+      ? await buscarQuestoesParaReaproveitar(conteudosPrincipais, quantidadeQuestoes * 2)
       : [];
-    const qtdParaGerar = Math.max(0, quantidadeQuestoes - questoesDoBanco.length);
-    const inicioIa = Date.now();
+    const questoesDoBanco = await aproveitarDoBanco(candidatasDoBanco, quantidadeQuestoes, criterios, revisar);
+
+    const qtdParaGerar = quantidadeQuestoes - questoesDoBanco.length;
     const novasQuestoes = qtdParaGerar > 0
-      ? await gerarQuestoesComIa(conteudosPrincipais, conteudosDetalhados, qtdParaGerar)
+      ? normalizarQuestoesGeradas(
+          await gerarQuestoesConferidas(qtdParaGerar, dependenciasGroq(conteudosPrincipais, conteudosDetalhados, criterios, revisar, uso))
+        )
       : [];
-    if (qtdParaGerar > 0) {
-      console.info(`[IA] ${novasQuestoes.length} questões geradas em ${((Date.now() - inicioIa) / 1000).toFixed(1)}s (${questoesDoBanco.length} vieram do banco)`);
+    console.info(
+      `[IA] ${novasQuestoes.length} questões geradas e ${questoesDoBanco.length} do banco em ${((Date.now() - inicio) / 1000).toFixed(1)}s (${resumoUso(uso)})`
+    );
+
+    const questoes = [...questoesDoBanco, ...novasQuestoes];
+    if (questoes.length !== quantidadeQuestoes) {
+      throw new Error(`A avaliação ficou com ${questoes.length} questões, e foram pedidas ${quantidadeQuestoes}.`);
     }
 
     if (opcoes?.publicarNovasQuestoes) {
@@ -138,11 +132,11 @@ export async function gerarAvaliacao(
     }
 
     const inicioPre = Date.now();
-    const questoesFinais = normalizarIds(
-      await completarPrerequisitos([...questoesDoBanco, ...novasQuestoes].slice(0, quantidadeQuestoes))
-    );
+    const questoesFinais = normalizarIds(await completarPrerequisitos(questoes));
     console.info(`[IA] pré-requisitos completados em ${((Date.now() - inicioPre) / 1000).toFixed(1)}s`);
-    if (questoesFinais.length === 0) return null;
+    if (questoesFinais.length !== quantidadeQuestoes) {
+      throw new Error(`A avaliação ficou com ${questoesFinais.length} questões, e foram pedidas ${quantidadeQuestoes}.`);
+    }
 
     const id = await inserirAvaliacao(questoesFinais, professorId, turmaFinal);
 
