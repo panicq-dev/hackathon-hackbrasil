@@ -75,3 +75,33 @@ describe("causasRaiz", () => {
     });
   });
 });
+
+import { CATALOGO_DIFICULDADES, tipoDaCausa } from "./causasRaiz";
+
+describe("catálogo de dificuldades", () => {
+  it("cada código, nome e sinônimo aponta para uma única dificuldade", () => {
+    const dono = new Map<string, string>();
+    for (const d of CATALOGO_DIFICULDADES) {
+      for (const rotulo of [d.nome, d.codigo, ...(d.sinonimos ?? [])]) {
+        const chave = normalizarChaveCausaRaiz(rotulo);
+        expect(dono.get(chave) ?? d.nome, `"${rotulo}" duplicado`).toBe(d.nome);
+        dono.set(chave, d.nome);
+      }
+    }
+  });
+
+  it("unifica sinônimos e códigos no nome canônico", () => {
+    expect(canonicalizarCausaRaiz("Adição de Frações")).toBe("Soma de Frações");
+    expect(canonicalizarCausaRaiz("FRAC_SOMA")).toBe("Soma de Frações");
+    expect(canonicalizarCausaRaiz("Equação do Segundo Grau")).toBe("Equação de 2º Grau");
+    expect(canonicalizarCausaRaiz("Multiplicação")).toBe("Operações Básicas");
+    expect(canonicalizarCausaRaiz("Desatenção ou Erro de Cálculo")).toBe("Erro de Procedimento");
+  });
+
+  it("informa o tipo da dificuldade", () => {
+    expect(tipoDaCausa("Potência")).toBe("conceitual");
+    expect(tipoDaCausa("Leitura do Enunciado")).toBe("interpretacao");
+    expect(tipoDaCausa("Erro de Cálculo")).toBe("procedimental");
+    expect(tipoDaCausa("Possível Chute")).toBe("chute");
+  });
+});
