@@ -11,6 +11,7 @@
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run",
     "db:migrate": "node scripts/apply-lixeira-migration.mjs",
+    "db:seed:demo": "node scripts/seed-demo-users.mjs",
     "db:historico": "node scripts/gerar-historico-turmas.mjs"
   },
   "dependencies": {
