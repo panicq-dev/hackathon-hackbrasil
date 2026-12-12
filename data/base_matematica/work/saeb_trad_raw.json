@@ -1,0 +1,652 @@
+[
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D1",
+  "id": "SAEB5_D1",
+  "tema": "Espaço e Forma",
+  "descricao": "Identificar a localização/movimentação de objeto em mapas, croquis e outras representações gráficas.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D2",
+  "id": "SAEB5_D2",
+  "tema": "Espaço e Forma",
+  "descricao": "Identificar propriedades comuns e diferenças entre poliedros e corpos redondos, relacionando figuras tridimensionais com suas planificações.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D3",
+  "id": "SAEB5_D3",
+  "tema": "Espaço e Forma",
+  "descricao": "Identificar propriedades comuns e diferenças entre figuras bidimensionais pelo número de lados, pelos tipos de ângulos.",
+  "conferido_pde_2008": "redação difere no caderno PDE 2008"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D4",
+  "id": "SAEB5_D4",
+  "tema": "Espaço e Forma",
+  "descricao": "Identificar quadriláteros observando as posições relativas entre seus lados (paralelos, concorrentes, perpendiculares).",
+  "conferido_pde_2008": "redação difere no caderno PDE 2008"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D5",
+  "id": "SAEB5_D5",
+  "tema": "Espaço e Forma",
+  "descricao": "Reconhecer a conservação ou modificação de medidas dos lados, do perímetro, da área em ampliação e/ou redução de figuras poligonais usando malhas quadriculadas.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D6",
+  "id": "SAEB5_D6",
+  "tema": "Grandezas e Medidas",
+  "descricao": "Estimar a medida de grandezas utilizando unidades de medida convencionais ou não.",
+  "conferido_pde_2008": "redação difere no caderno PDE 2008"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D7",
+  "id": "SAEB5_D7",
+  "tema": "Grandezas e Medidas",
+  "descricao": "Resolver problemas significativos utilizando unidades de medida padronizadas como km/m/ cm/mm, kg/g/mg, l/ml.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D8",
+  "id": "SAEB5_D8",
+  "tema": "Grandezas e Medidas",
+  "descricao": "Estabelecer relações entre unidades de medida de tempo.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D9",
+  "id": "SAEB5_D9",
+  "tema": "Grandezas e Medidas",
+  "descricao": "Estabelecer relações entre o horário de início e término e/ou o intervalo da duração de um evento ou acontecimento.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D10",
+  "id": "SAEB5_D10",
+  "tema": "Grandezas e Medidas",
+  "descricao": "Num problema, estabelecer trocas entre cédulas e moedas do sistema monetário brasileiro, em função de seus valores.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D11",
+  "id": "SAEB5_D11",
+  "tema": "Grandezas e Medidas",
+  "descricao": "Resolver problema envolvendo o cálculo do perímetro de figuras planas, desenhadas em malhas quadriculadas.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D12",
+  "id": "SAEB5_D12",
+  "tema": "Grandezas e Medidas",
+  "descricao": "Resolver problema envolvendo o cálculo ou estimativa de áreas de figuras planas, desenhadas em malhas quadriculadas.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D13",
+  "id": "SAEB5_D13",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Reconhecer e utilizar características do sistema de numeração decimal, tais como agrupamentos e trocas na base 10 e princípio do valor posicional.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D14",
+  "id": "SAEB5_D14",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Identificar a localização de números naturais na reta numérica.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D15",
+  "id": "SAEB5_D15",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Reconhecer a decomposição de números naturais nas suas diversas ordens.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D16",
+  "id": "SAEB5_D16",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Reconhecer a composição e a decomposição de números naturais em sua forma polinomial.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D17",
+  "id": "SAEB5_D17",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Calcular o resultado de uma adição ou subtração de números naturais.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D18",
+  "id": "SAEB5_D18",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Calcular o resultado de uma multiplicação ou divisão de números naturais.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D19",
+  "id": "SAEB5_D19",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Resolver problema com números naturais, envolvendo diferentes significados da adição ou subtração: juntar, alteração de um estado inicial (positiva ou negativa), comparação e mais de uma transformação (positiva ou negativa).",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D20",
+  "id": "SAEB5_D20",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Resolver problema com números naturais, envolvendo diferentes significados da multiplicação ou divisão: multiplicação comparativa, idéia de proporcionalidade, configuração retangular e combinatória.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D21",
+  "id": "SAEB5_D21",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Identificar diferentes representações de um mesmo número racional.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D22",
+  "id": "SAEB5_D22",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Identificar a localização de números racionais representados na forma decimal na reta numérica.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D23",
+  "id": "SAEB5_D23",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Resolver problema utilizando a escrita decimal de cédulas e moedas do sistema monetário brasileiro.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D24",
+  "id": "SAEB5_D24",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Identificar fração como representação que pode estar associada a diferentes significados.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D25",
+  "id": "SAEB5_D25",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Resolver problema com números racionais expressos na forma decimal envolvendo diferentes significados da adição ou subtração.",
+  "conferido_pde_2008": "redação difere no caderno PDE 2008"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D26",
+  "id": "SAEB5_D26",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Resolver problema envolvendo noções de porcentagem (25%, 50%, 100%).",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D27",
+  "id": "SAEB5_D27",
+  "tema": "Tratamento da Informação",
+  "descricao": "Ler informações e dados apresentados em tabelas.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 5,
+  "serie_equivalente": "4ª série",
+  "codigo": "D28",
+  "id": "SAEB5_D28",
+  "tema": "Tratamento da Informação",
+  "descricao": "Ler informações e dados apresentados em gráficos (particularmente em gráficos de colunas).",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D1",
+  "id": "SAEB9_D1",
+  "tema": "Espaço e Forma",
+  "descricao": "Identificar a localização/movimentação de objeto em mapas, croquis e outras representações gráficas.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D2",
+  "id": "SAEB9_D2",
+  "tema": "Espaço e Forma",
+  "descricao": "Identificar propriedades comuns e diferenças entre figuras bidimensionais e tridimensionais, relacionando-as com as suas planificações.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D3",
+  "id": "SAEB9_D3",
+  "tema": "Espaço e Forma",
+  "descricao": "Identificar propriedades de triângulos pela comparação de medidas de lados e ângulos.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D4",
+  "id": "SAEB9_D4",
+  "tema": "Espaço e Forma",
+  "descricao": "Identificar relação entre quadriláteros por meio de suas propriedades.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D5",
+  "id": "SAEB9_D5",
+  "tema": "Espaço e Forma",
+  "descricao": "Reconhecer a conservação ou modificação de medidas dos lados, do perímetro, da área em ampliação e/ou redução de figuras poligonais usando malhas quadriculadas.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D6",
+  "id": "SAEB9_D6",
+  "tema": "Espaço e Forma",
+  "descricao": "Reconhecer ângulos como mudança de direção ou giros, identificando ângulos retos e não-retos.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D7",
+  "id": "SAEB9_D7",
+  "tema": "Espaço e Forma",
+  "descricao": "Reconhecer que as imagens de uma figura construída por uma transformação homotética são semelhantes, identificando propriedades e/ou medidas que se modificam ou não se alteram.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D8",
+  "id": "SAEB9_D8",
+  "tema": "Espaço e Forma",
+  "descricao": "Resolver problema utilizando propriedades dos polígonos (soma de seus ângulos internos, número de diagonais, cálculo da medida de cada ângulo interno nos polígonos regulares).",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D9",
+  "id": "SAEB9_D9",
+  "tema": "Espaço e Forma",
+  "descricao": "Interpretar informações apresentadas por meio de coordenadas cartesianas.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D10",
+  "id": "SAEB9_D10",
+  "tema": "Espaço e Forma",
+  "descricao": "Utilizar relações métricas do triângulo retângulo para resolver problemas significativos.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D11",
+  "id": "SAEB9_D11",
+  "tema": "Espaço e Forma",
+  "descricao": "Reconhecer círculo/circunferência, seus elementos e algumas de suas relações.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D12",
+  "id": "SAEB9_D12",
+  "tema": "Grandezas e Medidas",
+  "descricao": "Resolver problema envolvendo o cálculo de perímetro de figuras planas.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D13",
+  "id": "SAEB9_D13",
+  "tema": "Grandezas e Medidas",
+  "descricao": "Resolver problema envolvendo o cálculo de área de figuras planas.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D14",
+  "id": "SAEB9_D14",
+  "tema": "Grandezas e Medidas",
+  "descricao": "Resolver problema envolvendo noções de volume.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D15",
+  "id": "SAEB9_D15",
+  "tema": "Grandezas e Medidas",
+  "descricao": "Resolver problema utilizando relações entre diferentes unidades de medida.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D16",
+  "id": "SAEB9_D16",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Identificar a localização de números inteiros na reta numérica.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D17",
+  "id": "SAEB9_D17",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Identificar a localização de números racionais na reta numérica.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D18",
+  "id": "SAEB9_D18",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Efetuar cálculos com números inteiros, envolvendo as operações (adição, subtração, multiplicação, divisão, potenciação).",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D19",
+  "id": "SAEB9_D19",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Resolver problema com números naturais, envolvendo diferentes significados das operações (adição, subtração, multiplicação, divisão, potenciação).",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D20",
+  "id": "SAEB9_D20",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Resolver problema com números inteiros envolvendo as operações (adição, subtração, multiplicação, divisão, potenciação).",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D21",
+  "id": "SAEB9_D21",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Reconhecer as diferentes representações de um número racional.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D22",
+  "id": "SAEB9_D22",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Identificar fração como representação que pode estar associada a diferentes significados.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D23",
+  "id": "SAEB9_D23",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Identificar frações equivalentes.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D24",
+  "id": "SAEB9_D24",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Reconhecer as representações decimais dos números racionais como uma extensão do sistema de numeração decimal, identificando a existência de “ordens” como décimos, centésimos e milésimos.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D25",
+  "id": "SAEB9_D25",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Efetuar cálculos que envolvam operações com números racionais (adição, subtração, multiplicação, divisão, potenciação).",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D26",
+  "id": "SAEB9_D26",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Resolver problema com números racionais envolvendo as operações (adição, subtração, multiplicação, divisão, potenciação).",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D27",
+  "id": "SAEB9_D27",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Efetuar cálculos simples com valores aproximados de radicais.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D28",
+  "id": "SAEB9_D28",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Resolver problema que envolva porcentagem.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D29",
+  "id": "SAEB9_D29",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Resolver problema que envolva variação proporcional, direta ou inversa, entre grandezas.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D30",
+  "id": "SAEB9_D30",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Calcular o valor numérico de uma expressão algébrica.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D31",
+  "id": "SAEB9_D31",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Resolver problema que envolva equação do 2º grau.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D32",
+  "id": "SAEB9_D32",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Identificar a expressão algébrica que expressa uma regularidade observada em seqüências de números ou figuras (padrões).",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D33",
+  "id": "SAEB9_D33",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Identificar uma equação ou inequação do 1º grau que expressa um problema.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D34",
+  "id": "SAEB9_D34",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Identificar um sistema de equações do 1º grau que expressa um problema.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D35",
+  "id": "SAEB9_D35",
+  "tema": "Números e Operações/Álgebra e Funções",
+  "descricao": "Identificar a relação entre as representações algébrica e geométrica de um sistema de equações do 1º grau.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D36",
+  "id": "SAEB9_D36",
+  "tema": "Tratamento da Informação",
+  "descricao": "Resolver problema envolvendo informações apresentadas em tabelas e/ou gráficos.",
+  "conferido_pde_2008": "texto idêntico"
+ },
+ {
+  "matriz": "Saeb tradicional (temas e descritores)",
+  "ano": 9,
+  "serie_equivalente": "8ª série",
+  "codigo": "D37",
+  "id": "SAEB9_D37",
+  "tema": "Tratamento da Informação",
+  "descricao": "Associar informações apresentadas em listas e/ou tabelas simples aos gráficos que as representam e vice-versa.",
+  "conferido_pde_2008": "texto idêntico"
+ }
+]
