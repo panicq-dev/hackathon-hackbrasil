@@ -16,15 +16,17 @@ export type UsuarioSessao = {
 };
 
 const NOME_COOKIE = "hackbrasil_session";
-const CHAVE_DESENVOLVIMENTO = "hackbrasil-chave-secreta-sessao-2026";
 const DURACAO_SEGUNDOS = 7 * 24 * 60 * 60; // 7 dias
 
-/** A chave padrão está no código-fonte: com ela qualquer um forjaria sessões, então só vale fora de produção. */
+/**
+ * Chave que assina o cookie. SESSION_SECRET é opcional: sem ela, a chave é derivada do DATABASE_URL,
+ * que já é secreto e existe em todo ambiente. Uma chave fixa no código deixaria qualquer um forjar login.
+ * Trocar a senha do banco muda a chave e desloga todo mundo uma vez.
+ */
 function chaveSecreta(): string {
-  const chave = process.env.SESSION_SECRET;
-  if (chave) return chave;
-  if (process.env.NODE_ENV === "production") throw new Error("Defina SESSION_SECRET no ambiente de produção.");
-  return CHAVE_DESENVOLVIMENTO;
+  const base = process.env.SESSION_SECRET || process.env.DATABASE_URL;
+  if (!base) throw new Error("Defina DATABASE_URL (ou SESSION_SECRET) para assinar as sessões.");
+  return crypto.createHash("sha256").update(`hackbrasil-sessao:${base}`).digest("base64url");
 }
 
 function assinar(dado: string): string {
