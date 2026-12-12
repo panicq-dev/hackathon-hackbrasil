@@ -1,5 +1,5 @@
 import type { EstruturaQuestao } from "@/src/types";
-import { CATALOGO_DIFICULDADES, prerequisitosDe } from "./causasRaiz";
+import { CATALOGO_DIFICULDADES, habilidadesBnccDe, prerequisitosDe } from "./causasRaiz";
 import { avaliarExpressao } from "./expressaoMatematica";
 import { expandirLoteCompacto } from "./formatoCompacto";
 
@@ -12,7 +12,8 @@ export const QUESTOES_POR_LOTE = 3;
 const LISTA_CAUSAS = CATALOGO_DIFICULDADES.filter((d) => !d.somenteSistema)
   .map((d) => {
     const pre = prerequisitosDe(d.nome);
-    return `• ${d.nome} — ${d.definicao}${pre.length ? ` [pré: ${pre.join(', ')}]` : ''}`;
+    const bncc = habilidadesBnccDe(d.nome).map((h) => h.codigo);
+    return `• ${d.nome} — ${d.definicao}${bncc.length ? ` [BNCC: ${bncc.join(' ')}]` : ''}${pre.length ? ` [pré: ${pre.join(', ')}]` : ''}`;
   })
   .join('\n');
 

@@ -6,6 +6,7 @@ import {
   completarPrerequisitos,
   PERGUNTAS_POR_PREREQUISITO,
   prerequisitosSemPergunta,
+  promptPerguntasPrerequisito,
   validarPerguntasPrerequisito,
 } from "./perguntasPrerequisito";
 import { NoDiagnostico } from "@/src/types";
@@ -114,5 +115,14 @@ describe("perguntas de pré-requisito", () => {
     const chamar = vi.fn().mockResolvedValue(respostaIa({ perguntas: [operacoes] }));
     const [q] = await completarPrerequisitos(prova(), chamar, banco);
     expect(q.mapeamentoDeErros[0].perguntasPrerequisito).toEqual([operacoes]);
+  });
+});
+
+describe("promptPerguntasPrerequisito", () => {
+  it("informa a habilidade BNCC que cada pergunta deve testar", () => {
+    const prompt = promptPerguntasPrerequisito(["Soma de Frações", "Fórmula de Bhaskara"]);
+    expect(prompt).toContain("Dificuldades: Soma de Frações | Fórmula de Bhaskara");
+    expect(prompt).toContain("- Soma de Frações (BNCC EF06MA10 6º ano: ");
+    expect(prompt).toContain("- Fórmula de Bhaskara\n");
   });
 });

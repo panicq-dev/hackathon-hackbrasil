@@ -44,7 +44,12 @@ describe("criarPromptInsightsAluno", () => {
     const dados = JSON.parse(dadosJson);
 
     expect(dados.conteudosComErros).toEqual([
-      { conteudo: "Regra de Sinais", ocorrencias: 3 },
+      {
+        conteudo: "Regra de Sinais",
+        ocorrencias: 3,
+        habilidadesBncc: ["EF07MA03", "EF07MA04"],
+        preRequisitos: ["Operações Básicas"],
+      },
     ]);
     expect(dados.questoesComErro[0]).toMatchObject({
       conteudo: "Regra de Sinais",

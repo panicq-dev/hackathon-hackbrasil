@@ -1,6 +1,6 @@
 import { pool } from "@/src/db";
 import { EstruturaQuestao, MapeamentoErro, NoDiagnostico } from "@/src/types";
-import { prerequisitosDe } from "./causasRaiz";
+import { habilidadesBnccDe, prerequisitosDe } from "./causasRaiz";
 import { sanitizarNoDiagnostico } from "./diagnosticoAdaptativo";
 import { expandirPerguntasPrerequisito } from "./formatoCompacto";
 import { avisoDeFalha, obterJsonCompleto } from "./groqJson";
@@ -55,9 +55,17 @@ export function validarPerguntasPrerequisito(dados: unknown, pedidos: string[]):
 /** Quantas perguntas diferentes guardar por pré-requisito: cada prova sorteia uma, para o aluno não decorar. */
 export const PERGUNTAS_POR_PREREQUISITO = 5;
 
+/** "Dificuldade (BNCC EF06MA10: Resolver e elaborar problemas...)", para a pergunta testar a habilidade certa. */
+function comHabilidades(dificuldade: string): string {
+  const habilidades = habilidadesBnccDe(dificuldade).map((h) => `${h.codigo} ${h.ano}º ano: ${h.descricao}`);
+  return habilidades.length ? `${dificuldade} (BNCC ${habilidades.join("; ")})` : dificuldade;
+}
+
 export function promptPerguntasPrerequisito(pedidos: string[]): string {
   return `Crie ${PERGUNTAS_POR_PREREQUISITO} perguntas curtas e DIFERENTES ENTRE SI de Matemática para cada dificuldade abaixo, para testar se o aluno domina esse pré-requisito.
 Dificuldades: ${pedidos.join(" | ")}
+Habilidades BNCC de cada dificuldade (teste a habilidade, no nível de ano indicado):
+${pedidos.map((p) => `- ${comHabilidades(p)}`).join("\n")}
 Regras:
 - Pergunta curta, direta, SEM contexto, testando SÓ aquela dificuldade (ex.: "Operações Básicas" → "Quanto é 7 × 8?"). Varie os números e, quando couber, a operação entre as perguntas da mesma dificuldade.
 - Resposta: um único número ou palavra, fácil de conferir.
