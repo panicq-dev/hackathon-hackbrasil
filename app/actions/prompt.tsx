@@ -131,12 +131,14 @@ ${LISTA_CAUSAS}
 9. Os IDs dos campos de validação e mapeamento de erros devem ser únicos, sem espaços, em camelCase (ex.: "deltaBhaskara", "valorX1", "resultadoFinal").
 10. GARANTIA DE VALIDAÇÃO EXISTENTE: todo campo em "camposValidacao" DEVE ter exatamente um item correspondente em "mapeamentoDeErros" com o MESMO "id", e nenhum item de "mapeamentoDeErros" pode referenciar um "id" inexistente.
 11. QUESTÃO DIAGNÓSTICA (o erro é uma HIPÓTESE, não um veredito): cada item de "mapeamentoDeErros" DEVE ter um "diagnostico" que investiga se aquele erroProvavel é mesmo a causa.
-   - "diagnostico" = {"hipotese", "pergunta", "respostaCorreta", "seErrar", "seAcertar"}.
+   - "diagnostico" = {"hipotese", "pergunta", "respostaCorreta", "confirmacao", "seErrar", "seAcertar"}.
    - "pergunta": curta, direta, SEM contexto, testando SÓ a hipótese (ex.: hipótese "Potenciação" → "Quanto é 2³?"; resposta "8").
    - "respostaCorreta": um único número ou palavra, fácil de conferir.
+   - "confirmacao" (OBRIGATÓRIA em todo nó): {"pergunta", "respostaCorreta"} testando a MESMA hipótese com outros números (ex.: "Quanto é 3²?"; "9"). Um erro só não confirma uma lacuna.
    - "seErrar" (opcional): nó do mesmo formato que aprofunda para uma lacuna MAIS BÁSICA (ex.: Potenciação → "Operações Básicas": "Quanto é 2 × 2 × 2?").
    - "seAcertar" (opcional): nó do mesmo formato que testa uma causa ALTERNATIVA para o erro (ex.: "Interpretação de Enunciado").
    - No máximo 2 níveis abaixo da raiz. A "hipotese" de cada nó deve vir da lista canônica.
+12. ERROS TÍPICOS: cada item de "mapeamentoDeErros" DEVE ter "errosComuns": de 1 a 3 respostas ERRADAS prováveis para aquele campo e a causa de cada uma (nome da lista canônica). Ex.: campo "2³" → [{"valor": "6", "causa": "Potenciação"}, {"valor": "5", "causa": "Operações Básicas"}]. O valor deve ser exatamente o número que o aluno digitaria.
 
 ESTILOS DE QUESTÃO PARA VARIAR (escolha diferentes para cada questão):
 - Problema de aplicação com dados reais (porcentagem, juros simples/compostos, desconto)
@@ -161,7 +163,7 @@ Lembre-se: questão estilo vestibular = enunciado rico + dados concretos + resol
             role: 'user' as const,
             content: `${montarPrompt(qtdLote, novasQuestoes.map((q) => q.enunciado.slice(0, 80)))}
 
-Responda SOMENTE com um JSON no formato: {"questoes": [{"id": "string", "enunciado": "string", "camposValidacao": [{"id": "string", "label": "string", "tipo": "texto|numero|alternativa", "respostaCorreta": "string"}], "mapeamentoDeErros": [{"id": "string", "erroProvavel": "string", "diagnostico": {"hipotese": "string", "pergunta": "string", "respostaCorreta": "string", "seErrar": {"hipotese": "string", "pergunta": "string", "respostaCorreta": "string"}, "seAcertar": {"hipotese": "string", "pergunta": "string", "respostaCorreta": "string"}}}]}]}`
+Responda SOMENTE com um JSON no formato: {"questoes": [{"id": "string", "enunciado": "string", "camposValidacao": [{"id": "string", "label": "string", "tipo": "texto|numero|alternativa", "respostaCorreta": "string"}], "mapeamentoDeErros": [{"id": "string", "erroProvavel": "string", "errosComuns": [{"valor": "string", "causa": "string"}], "diagnostico": {"hipotese": "string", "pergunta": "string", "respostaCorreta": "string", "confirmacao": {"pergunta": "string", "respostaCorreta": "string"}, "seErrar": {"hipotese": "string", "pergunta": "string", "respostaCorreta": "string", "confirmacao": {"pergunta": "string", "respostaCorreta": "string"}}, "seAcertar": {"hipotese": "string", "pergunta": "string", "respostaCorreta": "string", "confirmacao": {"pergunta": "string", "respostaCorreta": "string"}}}}]}]}`
           }
         ];
         const lote = await obterJsonCompleto(

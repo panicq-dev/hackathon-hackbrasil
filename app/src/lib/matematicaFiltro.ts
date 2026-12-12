@@ -1,6 +1,6 @@
 import { EstruturaQuestao } from "@/app/src/types";
 import { canonicalizarCausaRaiz, normalizarChaveCausaRaiz } from "./causasRaiz";
-import { sanitizarNoDiagnostico } from "./diagnosticoAdaptativo";
+import { sanitizarErrosComuns, sanitizarNoDiagnostico } from "./diagnosticoAdaptativo";
 
 export const MATERIAS_PROIBIDAS = [
   "português",
@@ -71,6 +71,7 @@ export function normalizarQuestoesGeradas(questoes: EstruturaQuestao[]): Estrutu
     const idsCampos = new Set(campos.map((c) => c.id));
     const mapaPorCampo = new Map<string, string>();
     const diagnosticoPorCampo = new Map<string, unknown>();
+    const errosComunsPorCampo = new Map<string, unknown>();
 
     for (const item of questao.mapeamentoDeErros ?? []) {
       const id = idOriginalParaNovo.get(item.id?.trim() ?? "");
@@ -83,12 +84,19 @@ export function normalizarQuestoesGeradas(questoes: EstruturaQuestao[]): Estrutu
       }
       mapaPorCampo.set(id, rotulosUnificados.get(chave) ?? canonica);
       diagnosticoPorCampo.set(id, item.diagnostico);
+      errosComunsPorCampo.set(id, item.errosComuns);
     }
 
     const mapeamentoValidado = campos.map((campo) => {
       const erroProvavel = mapaPorCampo.get(campo.id) ?? "Interpretação de Enunciado";
       const diagnostico = sanitizarNoDiagnostico(diagnosticoPorCampo.get(campo.id), erroProvavel);
-      return diagnostico ? { id: campo.id, erroProvavel, diagnostico } : { id: campo.id, erroProvavel };
+      const errosComuns = sanitizarErrosComuns(errosComunsPorCampo.get(campo.id));
+      return {
+        id: campo.id,
+        erroProvavel,
+        ...(diagnostico && { diagnostico }),
+        ...(errosComuns && { errosComuns }),
+      };
     });
 
     return {

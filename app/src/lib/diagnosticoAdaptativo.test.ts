@@ -5,7 +5,8 @@ import {
   CAUSA_INTERPRETACAO,
   CAUSA_PROCEDIMENTO,
   adicionarQuestao,
-  causasInvestigadas,
+  conclusoesPorCampo,
+  consolidarComProva,
   estadoVazio,
   iniciarDiagnostico,
   perguntaAtual,
@@ -79,7 +80,7 @@ describe("diagnóstico adaptativo", () => {
     // descartou as duas: sabe o conteúdo e entendeu o enunciado → errou a execução
     const descartouTudo = responderDiagnostico(estado, "2³");
     expect(descartouTudo.concluidas[0]).toMatchObject({ causaRaiz: CAUSA_PROCEDIMENTO, tipo: "procedimental" });
-    expect(causasInvestigadas(descartouTudo).get("lado")).toBe(CAUSA_PROCEDIMENTO);
+    expect(conclusoesPorCampo(descartouTudo).get("lado")?.causaRaiz).toBe(CAUSA_PROCEDIMENTO);
   });
 
   it("resposta rápida demais na questão vira possível chute, não lacuna", () => {
@@ -103,7 +104,7 @@ describe("diagnóstico adaptativo", () => {
       mapeamentoDeErros: [{ ...questoes[0].mapeamentoDeErros[0], id: "lado2" }] };
     estado = adicionarQuestao(estado, outra, { lado2: "6" });
     expect(perguntaAtual(estado)).toBeNull();
-    expect(causasInvestigadas(estado).get("lado2")).toBe("Operações Básicas");
+    expect(conclusoesPorCampo(estado).get("lado2")?.causaRaiz).toBe("Operações Básicas");
   });
 
   it("o estado sobrevive a JSON (checkpoint no banco)", () => {
@@ -119,5 +120,85 @@ describe("diagnóstico adaptativo", () => {
       "Potência"
     );
     expect(no).toEqual({ hipotese: "Potenciação", pergunta: "2²?", respostaCorreta: 4 });
+  });
+
+  describe("critério (B)", () => {
+    // mesma árvore, agora com pergunta de confirmação e erros típicos
+    const comConfirmacao: EstruturaQuestao = {
+      ...questoes[0],
+      mapeamentoDeErros: [
+        {
+          id: "lado",
+          erroProvavel: "Potenciação",
+          errosComuns: [{ valor: "6", causa: "Potenciação" }, { valor: "5", causa: "Operações Básicas" }],
+          diagnostico: {
+            hipotese: "Potenciação",
+            pergunta: "Quanto é 2³?",
+            respostaCorreta: "8",
+            confirmacao: { pergunta: "Quanto é 3²?", respostaCorreta: "9" },
+            seErrar: { hipotese: "Operações Básicas", pergunta: "Quanto é 2 × 2 × 2?", respostaCorreta: "8" },
+          },
+        },
+        questoes[0].mapeamentoDeErros[1],
+      ],
+    };
+    const iniciar = (lado: string) => adicionarQuestao(estadoVazio(), comConfirmacao, { lado, area: "1" }, 60_000);
+
+    it("B1: um erro pede confirmação; dois erros confirmam com confiança alta", () => {
+      let estado = iniciar("7");
+      estado = responderDiagnostico(estado, "6", 5000);
+      expect(perguntaAtual(estado)).toBe("Quanto é 3²?");
+      estado = responderDiagnostico(estado, "6", 5000); // errou de novo
+      expect(perguntaAtual(estado)).toBe("Quanto é 2 × 2 × 2?");
+      estado = responderDiagnostico(estado, "8", 5000);
+      expect(estado.concluidas[0]).toMatchObject({ causaRaiz: "Potenciação", confianca: "alta" });
+    });
+
+    it("B1: acertar a confirmação desmente o primeiro erro", () => {
+      let estado = iniciar("7");
+      estado = responderDiagnostico(estado, "6", 5000);
+      estado = responderDiagnostico(estado, "9", 5000);
+      expect(estado.concluidas[0].descartadas).toEqual(["Potenciação"]);
+      expect(estado.concluidas[0].causaRaiz).not.toBe("Potenciação");
+    });
+
+    it("B2: sem pergunta de confirmação a confiança é média; chute é baixa", () => {
+      let estado = iniciarDiagnostico(questoes, errouTudo);
+      estado = responderDiagnostico(estado, "6");
+      estado = responderDiagnostico(estado, "8");
+      expect(estado.concluidas[0]).toMatchObject({ causaRaiz: "Potenciação", confianca: "media" });
+      const chute = responderDiagnostico(adicionarQuestao(estadoVazio(), questoes[0], errouTudo, 60_000), "1", 300);
+      expect(chute.concluidas[0].confianca).toBe("baixa");
+    });
+
+    it("B3: erro típico aponta a hipótese e começa pela pergunta certa", () => {
+      const estado = iniciar("5"); // "5" = erro típico de Operações Básicas
+      expect(estado.pendentes[0].hipoteseInicial).toBe("Operações Básicas");
+      expect(perguntaAtual(estado)).toBe("Quanto é 2 × 2 × 2?");
+    });
+
+    it("B4: acertar o mesmo conteúdo em outra questão reduz a confiança", () => {
+      let estado = iniciar("7");
+      estado = responderDiagnostico(estado, "6", 5000);
+      estado = responderDiagnostico(estado, "6", 5000);
+      estado = responderDiagnostico(estado, "8", 5000);
+      const outra: EstruturaQuestao = {
+        enunciado: "Quanto é 5²?",
+        camposValidacao: [{ id: "pot", label: "Potência", tipo: "numero", respostaCorreta: "25" }],
+        mapeamentoDeErros: [{ id: "pot", erroProvavel: "Potenciação" }],
+      };
+      const final = consolidarComProva(estado, [comConfirmacao, outra], { lado: "7", area: "1", pot: "25" });
+      expect(final.concluidas[0].confianca).toBe("media");
+    });
+
+    it("B5: o limite de chute se ajusta ao ritmo do aluno", () => {
+      let estado = estadoVazio();
+      for (const tempo of [900, 1000, 1100]) {
+        estado = responderDiagnostico({ ...estado, pendentes: iniciar("7").pendentes }, "8", tempo);
+      }
+      // aluno rápido: 1000ms não é mais suspeito para ele
+      const rapido = responderDiagnostico({ ...estado, pendentes: iniciar("7").pendentes }, "1", 1000);
+      expect(rapido.pendentes[0]?.aguardandoConfirmacao).toBe(true);
+    });
   });
 });

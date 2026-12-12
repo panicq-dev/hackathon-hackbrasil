@@ -11,6 +11,9 @@ const MS_POR_PALAVRA = 120;
 const MS_POR_CAMPO = 2000;
 // pergunta diagnóstica é curta ("Quanto é 2³?"), mas ler e digitar leva pelo menos isso
 const MS_MINIMO_DIAGNOSTICO = 1500;
+// com histórico, "rápido demais" passa a ser relativo ao ritmo do próprio aluno
+const FRACAO_DO_RITMO = 0.35;
+const RESPOSTAS_PARA_CALIBRAR = 2;
 
 export interface SinaisCampo {
   /** Respondeu rápido demais ou repetiu a mesma resposta em todas as etapas. */
@@ -26,8 +29,26 @@ export function tempoMinimoQuestaoMs(enunciado: string, totalCampos: number): nu
   return palavras * MS_POR_PALAVRA + totalCampos * MS_POR_CAMPO;
 }
 
-export function diagnosticoRapidoDemais(tempoMs?: number): boolean {
-  return tempoMs !== undefined && tempoMs < MS_MINIMO_DIAGNOSTICO;
+function mediana(valores: number[]): number {
+  const ordenados = [...valores].sort((a, b) => a - b);
+  const meio = Math.floor(ordenados.length / 2);
+  return ordenados.length % 2 ? ordenados[meio] : (ordenados[meio - 1] + ordenados[meio]) / 2;
+}
+
+/** Sem histórico usa o padrão; com histórico, uma fração da mediana do aluno, dentro de [min, max]. */
+export function limiteCalibrado(ritmo: number[], padrao: number, min: number, max: number): number {
+  if (ritmo.length < RESPOSTAS_PARA_CALIBRAR) return padrao;
+  return Math.min(max, Math.max(min, FRACAO_DO_RITMO * mediana(ritmo)));
+}
+
+/** Tempo da questão dividido pelo mínimo esperado: 1 = no limite de quem leu e calculou. */
+export function tempoNormalizado(questao: EstruturaQuestao, tempoMs: number): number {
+  return tempoMs / tempoMinimoQuestaoMs(questao.enunciado, questao.camposValidacao?.length ?? 0);
+}
+
+/** `ritmo` = tempos (ms) das perguntas diagnósticas anteriores do mesmo aluno. */
+export function diagnosticoRapidoDemais(tempoMs?: number, ritmo: number[] = []): boolean {
+  return tempoMs !== undefined && tempoMs < limiteCalibrado(ritmo, MS_MINIMO_DIAGNOSTICO, 800, 3000);
 }
 
 function paraNumero(texto: string): number | null {
@@ -42,16 +63,17 @@ export function copiouDadoDoEnunciado(enunciado: string, resposta: string | numb
   return dados.includes(valor);
 }
 
-/** Sinais de cada campo ERRADO de uma questão. */
+/** Sinais de cada campo ERRADO de uma questão. `ritmo` = tempos normalizados das questões anteriores. */
 export function sinaisDaQuestao(
   questao: EstruturaQuestao,
   respostas: Record<string, string | number>,
-  tempoMs?: number
+  tempoMs?: number,
+  ritmo: number[] = []
 ): Map<string, SinaisCampo> {
   const campos = questao.camposValidacao ?? [];
   const valores = campos.map((c) => String(respostas[c.id] ?? "").trim().toLowerCase());
   const repetidas = campos.length >= 2 && valores[0] !== "" && valores.every((v) => v === valores[0]);
-  const rapida = tempoMs !== undefined && tempoMs < tempoMinimoQuestaoMs(questao.enunciado, campos.length);
+  const rapida = tempoMs !== undefined && tempoNormalizado(questao, tempoMs) < limiteCalibrado(ritmo, 1, 0.5, 1.5);
 
   const sinais = new Map<string, SinaisCampo>();
   let acertouAntes = false;
