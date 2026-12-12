@@ -5,6 +5,10 @@ import pg from 'pg';
 dotenv.config({ path: new URL('../.env', import.meta.url) });
 
 const { Pool } = pg;
+
+// Dono da "Turma de demonstração": professor.teste2. Os botões de demo da landing (app/actions/demo.ts)
+// entram como professor.teste2 e aluno.teste2, então o aluno precisa estar na turma desse professor.
+const INDICE_PROFESSOR_DA_TURMA = 1;
 const CONTAS_DE_TESTE = {
   professores: [
     { nome: 'Professor teste 1', email: 'professor.teste1@example.test', senha: 'ProfTeste1!' },
@@ -136,7 +140,7 @@ async function main() {
         salvarProfessor(client, conta, hashes[index])
       )
     );
-    const turmaId = await obterTurmaDemo(client, professores[0]);
+    const turmaId = await obterTurmaDemo(client, professores[INDICE_PROFESSOR_DA_TURMA]);
 
     for (let index = 0; index < CONTAS_DE_TESTE.alunos.length; index += 1) {
       await salvarAluno(

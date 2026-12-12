@@ -1,5 +1,7 @@
 // Dados públicos do site, usados em SEO (buscadores) e GEO (motores de IA generativa).
-export const SITE_URL = "https://iteach-hackbrasil.vercel.app";
+// Endereço oficial do site, sem barra no final. Para trocar de domínio, defina NEXT_PUBLIC_SITE_URL na Vercel:
+// canonical, Open Graph, sitemap, robots e JSON-LD passam a usar o novo endereço (o public/llms.txt é estático e muda à mão).
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://iteach-hackbrasil.vercel.app").replace(/\/+$/, "");
 export const SITE_NOME = "iTeach";
 export const SITE_TITULO = "iTeach | Avaliações de Matemática com IA e diagnóstico de aprendizagem";
 export const SITE_DESCRICAO =
