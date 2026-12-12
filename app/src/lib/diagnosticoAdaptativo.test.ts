@@ -5,7 +5,11 @@ import {
   CAUSA_INTERPRETACAO,
   CAUSA_PROCEDIMENTO,
   adicionarQuestao,
+  classificarLacunas,
   conclusoesPorCampo,
+  EstadoDiagnostico,
+  iniciarRepescagem,
+  MAX_REINVESTIGACOES_POR_PROVA,
   consolidarComProva,
   estadoVazio,
   iniciarDiagnostico,
@@ -96,15 +100,24 @@ describe("diagnóstico adaptativo", () => {
     expect(estado.concluidas[0]).toMatchObject({ causaRaiz: CAUSA_CHUTE, confirmadas: [] });
   });
 
-  it("não pergunta de novo uma hipótese já investigada", () => {
+  it("confiança média: um novo erro no mesmo conteúdo reabre e as duas evidências viram alta", () => {
     let estado = iniciarDiagnostico(questoes, errouTudo);
     estado = responderDiagnostico(estado, "6");
-    estado = responderDiagnostico(estado, "6"); // Operações Básicas confirmada
+    estado = responderDiagnostico(estado, "6"); // Operações Básicas confirmada (média: sem confirmação)
+    expect(estado.concluidas[0].confianca).toBe("media");
     const outra = { ...questoes[0], camposValidacao: [{ ...questoes[0].camposValidacao[0], id: "lado2" }],
       mapeamentoDeErros: [{ ...questoes[0].mapeamentoDeErros[0], id: "lado2" }] };
     estado = adicionarQuestao(estado, outra, { lado2: "6" });
+    expect(perguntaAtual(estado)).toBe("Quanto é 2³?"); // reabriu
+    estado = responderDiagnostico(estado, "6");
+    estado = responderDiagnostico(estado, "6");
+    expect(estado.concluidas.map((c) => c.confianca)).toEqual(["alta", "alta"]);
+    // já é alta: um terceiro erro reaproveita sem perguntar
+    const terceira = { ...outra, camposValidacao: [{ ...outra.camposValidacao[0], id: "lado3" }],
+      mapeamentoDeErros: [{ ...outra.mapeamentoDeErros[0], id: "lado3" }] };
+    estado = adicionarQuestao(estado, terceira, { lado3: "6" });
     expect(perguntaAtual(estado)).toBeNull();
-    expect(conclusoesPorCampo(estado).get("lado2")?.causaRaiz).toBe("Operações Básicas");
+    expect(conclusoesPorCampo(estado).get("lado3")?.causaRaiz).toBe("Operações Básicas");
   });
 
   it("o estado sobrevive a JSON (checkpoint no banco)", () => {
@@ -200,5 +213,81 @@ describe("diagnóstico adaptativo", () => {
       const rapido = responderDiagnostico({ ...estado, pendentes: iniciar("7").pendentes }, "1", 1000);
       expect(rapido.pendentes[0]?.aguardandoConfirmacao).toBe(true);
     });
+  });
+
+  describe("busca ativa por evidência forte", () => {
+    const comConfirmacao: EstruturaQuestao = {
+      ...questoes[0],
+      mapeamentoDeErros: [
+        {
+          id: "lado",
+          erroProvavel: "Potenciação",
+          diagnostico: {
+            hipotese: "Potenciação",
+            pergunta: "Quanto é 2³?",
+            respostaCorreta: "8",
+            confirmacao: { pergunta: "Quanto é 3²?", respostaCorreta: "9" },
+          },
+        },
+        questoes[0].mapeamentoDeErros[1],
+      ],
+    };
+    const segunda: EstruturaQuestao = {
+      enunciado: "Quanto é 10% de 50?",
+      camposValidacao: [{ id: "pct", label: "Resultado", tipo: "numero", respostaCorreta: "5" }],
+      mapeamentoDeErros: [{ id: "pct", erroProvavel: "Porcentagem" }],
+    };
+
+    it("chute é retestado depois da próxima questão, sem a suspeita", () => {
+      let estado = adicionarQuestao(estadoVazio(), comConfirmacao, errouTudo, 60_000);
+      estado = responderDiagnostico(estado, "1", 300); // rápido demais: chute
+      expect(estado.concluidas[0].causaRaiz).toBe(CAUSA_CHUTE);
+      expect(perguntaAtual(estado)).toBeNull(); // não volta logo em seguida
+      estado = adicionarQuestao(estado, segunda, { pct: "5" }, 30_000);
+      expect(perguntaAtual(estado)).toBe("Quanto é 2³?"); // volta mais adiante
+      estado = responderDiagnostico(estado, "6", 5000);
+      estado = responderDiagnostico(estado, "6", 5000);
+      expect(conclusoesPorCampo(estado).get("lado")).toMatchObject({ causaRaiz: "Potenciação", confianca: "alta" });
+      expect(estado.concluidas).toHaveLength(1); // a nova conclusão substitui o chute
+    });
+
+    it("repescagem no fim faz a confirmação que ficou sem uso", () => {
+      // média: confirmou com uma evidência porque o nó só ganhou confirmação depois
+      let estado = iniciarDiagnostico([questoes[0]], errouTudo);
+      estado = responderDiagnostico(estado, "6");
+      estado = responderDiagnostico(estado, "8");
+      estado = {
+        ...estado,
+        concluidas: estado.concluidas.map((c) => ({ ...c, noFinal: comConfirmacao.mapeamentoDeErros[0].diagnostico })),
+      };
+      estado = iniciarRepescagem(estado);
+      expect(perguntaAtual(estado)).toBe("Quanto é 3²?");
+      expect(responderDiagnostico(estado, "6").concluidas[0].confianca).toBe("alta");
+      expect(responderDiagnostico(estado, "9").concluidas[0].causaRaiz).not.toBe("Potenciação");
+      expect(iniciarRepescagem(responderDiagnostico(estado, "6")).pendentes).toHaveLength(0); // roda uma vez
+    });
+
+    it("respeita o limite de reinvestigações por prova", () => {
+      let estado: EstadoDiagnostico = { ...estadoVazio(), extrasUsados: MAX_REINVESTIGACOES_POR_PROVA };
+      estado = adicionarQuestao(estado, comConfirmacao, errouTudo, 60_000);
+      estado = responderDiagnostico(estado, "1", 300);
+      expect(estado.adiadas).toHaveLength(0);
+    });
+  });
+
+  it("relatório: só alta confirma, média vira suspeita, baixa some", () => {
+    const r = classificarLacunas(
+      [
+        { causa: "Potenciação", confianca: "alta" },
+        { causa: "Porcentagem", confianca: "media" },
+        { causa: "Regra de Três", confianca: "baixa" },
+        { causa: "Perímetro", confianca: null },
+        { causa: "Perímetro", confianca: null }, // prova antiga: regra de 2 erros
+        { causa: "Volume de Sólidos", confianca: null },
+      ],
+      2
+    );
+    expect(r.confirmadas.sort()).toEqual(["Perímetro", "Potenciação"]);
+    expect(r.suspeitas).toEqual(["Porcentagem"]);
   });
 });
