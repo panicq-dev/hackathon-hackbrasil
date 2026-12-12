@@ -28,3 +28,16 @@ describe("obterJsonCompleto", () => {
     await expect(obterJsonCompleto(vi.fn().mockRejectedValue(new Error("rede")), validar)).rejects.toThrow("rede");
   });
 });
+
+describe("limite de uso (429)", () => {
+  it("espera o tempo pedido e tenta de novo sem gastar tentativa", async () => {
+    const limite = { status: 429, headers: new Headers({ "retry-after": "19" }) };
+    const chamar = vi.fn()
+      .mockRejectedValueOnce(limite)
+      .mockResolvedValueOnce({ choices: [{ finish_reason: "stop", message: { content: '{"ok":1}' } }] });
+    const esperar = vi.fn().mockResolvedValue(undefined);
+    const r = await obterJsonCompleto(chamar, (d) => d, 1, esperar);
+    expect(r).toEqual({ ok: 1 });
+    expect(esperar.mock.calls[0][0]).toBeGreaterThanOrEqual(19000);
+  });
+});
