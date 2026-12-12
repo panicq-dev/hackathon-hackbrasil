@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { pool } from '@/src/db';
-import { buscarTurmaAtivaDoProfessor, inserirAvaliacao, lerJson } from '@/src/db/consultas';
+import { buscarAvaliacaoEditavel, buscarTurmaAtivaDoProfessor, inserirAvaliacao, lerJson } from '@/src/db/consultas';
 import {
   questaoDoBanco,
   SOMENTE_MATEMATICA_SQL,
@@ -241,6 +241,20 @@ export async function votarQuestao(
   }
 }
 
+/** Questões do banco (públicas ou do próprio professor), já com os pré-requisitos completos. */
+async function carregarQuestoesDoBanco(questoesBancoIds: number[], professorId: number): Promise<EstruturaQuestao[]> {
+  const { rows } = await pool.query(
+    `SELECT q.id, q.questao
+       FROM questoes q
+       JOIN materias_tag m ON m.id = q.materia_tag_id
+      WHERE q.id = ANY($1::int[])
+        AND (q.publica = true OR q.professor_id = $2)
+        AND ${SOMENTE_MATEMATICA_SQL}`,
+    [questoesBancoIds, professorId]
+  );
+  return rows.length ? completarPrerequisitos(rows.map(questaoDoBanco)) : [];
+}
+
 export async function criarAvaliacaoComQuestoesBanco(
   questoesBancoIds: number[],
   turmaId?: string
@@ -262,25 +276,48 @@ export async function criarAvaliacaoComQuestoesBanco(
       return { sucesso: false, erro: 'Turma não encontrada ou inativa.' };
     }
 
-    // só questões públicas ou do próprio professor
-    const { rows } = await pool.query(
-      `SELECT q.id, q.questao
-         FROM questoes q
-         JOIN materias_tag m ON m.id = q.materia_tag_id
-        WHERE q.id = ANY($1::int[])
-          AND (q.publica = true OR q.professor_id = $2)
-          AND ${SOMENTE_MATEMATICA_SQL}`,
-      [questoesBancoIds, professorId]
-    );
-    if (rows.length === 0) {
+    const doBanco = await carregarQuestoesDoBanco(questoesBancoIds, professorId);
+    if (doBanco.length === 0) {
       return { sucesso: false, erro: 'Questões não encontradas.' };
     }
 
-    const questoes = normalizarIds(await completarPrerequisitos(rows.map(questaoDoBanco)));
+    const questoes = normalizarIds(doBanco);
     const avaliacaoId = await inserirAvaliacao(questoes, professorId, turmaFinal);
     return { sucesso: true, avaliacaoId };
   } catch (error) {
     console.error('Erro ao criar avaliação com questões do banco:', error);
     return { sucesso: false, erro: 'Falha ao salvar avaliação.' };
+  }
+}
+
+/** Acrescenta questões do banco ao fim de uma avaliação em rascunho. */
+export async function adicionarQuestoesBancoAoRascunho(
+  avaliacaoId: string,
+  questoesBancoIds: number[]
+): Promise<{ sucesso: boolean; erro?: string }> {
+  try {
+    const professorId = await professorLogado();
+    if (professorId === null) {
+      return { sucesso: false, erro: 'Apenas professores podem editar avaliações.' };
+    }
+    if (!Array.isArray(questoesBancoIds) || questoesBancoIds.length === 0 || !questoesBancoIds.every(Number.isSafeInteger)) {
+      return { sucesso: false, erro: 'Questões inválidas.' };
+    }
+    const avaliacao = await buscarAvaliacaoEditavel(avaliacaoId, professorId);
+    if (!avaliacao) return { sucesso: false, erro: 'Avaliação não encontrada.' };
+    if (!avaliacao.rascunho) return { sucesso: false, erro: 'A avaliação precisa estar em rascunho para receber questões.' };
+
+    const novas = await carregarQuestoesDoBanco(questoesBancoIds, professorId);
+    if (novas.length === 0) return { sucesso: false, erro: 'Questões não encontradas.' };
+
+    const questoes = normalizarIds([...avaliacao.questoes, ...novas]);
+    await pool.query(`UPDATE avaliacoes SET conteudo = $2::jsonb WHERE id = $1`, [
+      avaliacaoId,
+      JSON.stringify({ ...avaliacao.conteudo, questoes }),
+    ]);
+    return { sucesso: true };
+  } catch (error) {
+    console.error('Erro ao adicionar questões do banco:', error);
+    return { sucesso: false, erro: 'Falha ao adicionar questões.' };
   }
 }

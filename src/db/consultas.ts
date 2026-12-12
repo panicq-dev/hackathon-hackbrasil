@@ -40,19 +40,39 @@ export async function alunoEstaAtivo(alunoId: number): Promise<boolean> {
   return (rowCount ?? 0) > 0;
 }
 
-/** Grava a avaliação e devolve o id gerado pelo banco. */
+/** Grava a avaliação como rascunho (alunos não veem) e devolve o id gerado pelo banco. */
 export async function inserirAvaliacao(
   questoes: EstruturaQuestao[],
   professorId: number,
   turmaId: string | null
 ): Promise<string> {
   const { rows } = await pool.query<{ id: string }>(
-    `INSERT INTO avaliacoes (conteudo, professor_id, turma_id)
-     VALUES ($1::jsonb, $2, $3)
+    `INSERT INTO avaliacoes (conteudo, professor_id, turma_id, rascunho)
+     VALUES ($1::jsonb, $2, $3, true)
      RETURNING id`,
     [JSON.stringify({ questoes }), professorId, turmaId]
   );
   return String(rows[0].id);
+}
+
+/** Avaliação ativa que o professor pode editar (criada por ele ou de uma turma dele), ou null. */
+export async function buscarAvaliacaoEditavel(
+  avaliacaoId: string,
+  professorId: number
+): Promise<{ rascunho: boolean; conteudo: Record<string, unknown>; questoes: EstruturaQuestao[] } | null> {
+  if (!avaliacaoId || typeof avaliacaoId !== "string") return null;
+  const { rows } = await pool.query<{ rascunho: boolean; conteudo: { questoes?: EstruturaQuestao[] } | string }>(
+    `SELECT a.rascunho, a.conteudo
+       FROM avaliacoes a
+  LEFT JOIN turmas t ON t.id = a.turma_id
+      WHERE a.id = $1 AND a.ativo = true
+        AND (a.professor_id = $2 OR (t.professor_id = $2 AND t.arquivada_em IS NULL))
+      LIMIT 1`,
+    [avaliacaoId, professorId]
+  );
+  if (!rows[0]) return null;
+  const conteudo = lerJson(rows[0].conteudo) ?? {};
+  return { rascunho: rows[0].rascunho, conteudo, questoes: conteudo.questoes ?? [] };
 }
 
 let tabelaRespostasPronta = false;

@@ -54,7 +54,7 @@ export async function carregarDadosTurma(
     }>(
       `SELECT id, criado_em, conteudo
          FROM avaliacoes
-        WHERE turma_id = $1 AND ativo = true
+        WHERE turma_id = $1 AND ativo = true AND rascunho = false
         ORDER BY criado_em DESC`,
       [turmaId]
     ),

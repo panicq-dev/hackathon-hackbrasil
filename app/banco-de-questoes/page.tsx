@@ -35,6 +35,7 @@ async function ConteudoBancoQuestoes({ searchParams }: { searchParams: Parametro
       questoesIniciais={[]}
       turmasIniciais={[]}
       filtrosIniciais={{ busca, tag, apenasMinhas, ordenacao }}
+      avaliacaoDestino={obterParametro(parametros.avaliacao)}
     />
   );
 }

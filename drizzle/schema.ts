@@ -134,6 +134,7 @@ export const avaliacoes = pgTable("avaliacoes", {
 	codigo: text().default(sql`('APM-'::text || nextval('avaliacao_codigo_seq'::regclass))`).notNull(),
 	questoesIds: text("questoes_ids").default('').notNull(),
 	ativo: boolean().default(true).notNull(),
+	rascunho: boolean().default(false).notNull(),
 	arquivadaEm: timestamp("arquivada_em", { withTimezone: true, mode: 'string' }),
 	lixeiraId: uuid("lixeira_id"),
 	criadoEm: timestamp("criado_em", { withTimezone: true, mode: 'string' }).defaultNow().notNull(),
