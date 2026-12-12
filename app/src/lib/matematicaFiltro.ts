@@ -54,13 +54,18 @@ export function ehTagMatematica(tag?: string): boolean {
 
 export function normalizarQuestoesGeradas(questoes: EstruturaQuestao[]): EstruturaQuestao[] {
   const rotulosUnificados = new Map<string, string>();
+  const idsUsados = new Set<string>(); // respostas são salvas por id: ele precisa ser único na avaliação
 
   return questoes.map((questao, qIdx) => {
+    const idOriginalParaNovo = new Map<string, string>();
     const campos = (Array.isArray(questao.camposValidacao) ? questao.camposValidacao : []).map(
-      (campo, cIdx) => ({
-        ...campo,
-        id: campo.id?.trim() || `q${qIdx + 1}Campo${cIdx + 1}`,
-      })
+      (campo, cIdx) => {
+        const original = campo.id?.trim() || `q${qIdx + 1}Campo${cIdx + 1}`;
+        const id = idsUsados.has(original) ? `${original}Q${qIdx + 1}C${cIdx + 1}` : original;
+        idsUsados.add(id);
+        if (!idOriginalParaNovo.has(original)) idOriginalParaNovo.set(original, id);
+        return { ...campo, id };
+      }
     );
 
     const idsCampos = new Set(campos.map((c) => c.id));
@@ -68,7 +73,7 @@ export function normalizarQuestoesGeradas(questoes: EstruturaQuestao[]): Estrutu
     const diagnosticoPorCampo = new Map<string, unknown>();
 
     for (const item of questao.mapeamentoDeErros ?? []) {
-      const id = item.id?.trim();
+      const id = idOriginalParaNovo.get(item.id?.trim() ?? "");
       if (!id || !idsCampos.has(id)) continue;
 
       const canonica = canonicalizarCausaRaiz(item.erroProvavel ?? "");
