@@ -35,6 +35,11 @@ export const PERGUNTAS_FREQUENTES = [
       'Não. O navegador recebe só a próxima pergunta. O gabarito fica no servidor, que refaz toda a correção a cada resposta.',
   },
   {
+    pergunta: 'O iTeach segue a BNCC?',
+    resposta:
+      'Sim. As avaliações são de Matemática e cada dificuldade é ligada às habilidades da BNCC do ensino fundamental e aos descritores do Saeb. Para descobrir de onde vem um erro, o iTeach usa uma base própria com 397 relações de pré-requisito entre 163 conteúdos, ligados às 247 habilidades de Matemática da BNCC do 1º ao 9º ano. Exemplo: somar e subtrair números naturais (EF03MA05) vem antes de operar com números inteiros (EF07MA04).',
+  },
+  {
     pergunta: 'Quanto custa o iTeach?',
     resposta:
       'O plano grátis permite gerar cerca de uma avaliação a cada dois minutos. Os planos pagos, para professores e para instituições como escolas, terão preço calculado pelo uso da IA na geração das provas. Aplicar e corrigir provas não usa IA.',

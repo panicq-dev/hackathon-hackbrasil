@@ -283,7 +283,7 @@ export default function LandingPage() {
             <Link href="/login" className={`hidden rounded-full px-3.5 py-2 ${F_ACAO} text-base font-bold no-underline hover:bg-[#C6EFE9] sm:block`}>
               Entrar
             </Link>
-            {/* <BotaoDemo tamanho="compacto" texto="Ver demo" /> */}
+            <BotaoDemo tamanho="compacto" texto="Ver demo" />
           </div>
         </nav>
       </header>
@@ -310,7 +310,7 @@ export default function LandingPage() {
                 uma base mais antiga, leitura errada do enunciado, deslize na conta ou chute. O professor recebe o que precisa revisar, aluno por aluno.
               </p>
               <div className="mt-8 flex flex-wrap gap-3.5">
-                {/* <BotaoDemo texto="Ver demo do professor" /> */}
+                <BotaoDemo texto="Ver demo do professor" />
                 <Link href="/register" className={BTN_SECUNDARIO}>
                   Criar conta grátis
                 </Link>
@@ -648,7 +648,7 @@ export default function LandingPage() {
             </h2>
             <p className={`${LEAD} mx-auto`}>Entre na demo e veja o painel de um professor com turmas e diagnósticos prontos, sem criar conta.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3.5">
-              {/* <BotaoDemo texto="Ver demo do professor" /> */}
+              <BotaoDemo texto="Ver demo do professor" />
               <Link href="/register" className={BTN_SECUNDARIO}>
                 Criar conta grátis
               </Link>

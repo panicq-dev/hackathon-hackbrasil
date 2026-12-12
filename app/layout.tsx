@@ -65,7 +65,7 @@ const jsonLd = {
       operatingSystem: "Web",
       inLanguage: "pt-BR",
       description: SITE_DESCRICAO,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "BRL", description: "Plano grátis; planos pagos em definição" },
       audience: { "@type": "EducationalAudience", educationalRole: ["teacher", "student"] },
       featureList: [
         "Geração de avaliações de Matemática com IA alinhadas à BNCC",

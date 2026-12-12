@@ -43,3 +43,6 @@ next-env.d.ts
 
 # material interno (roteiros, apresentação): fora da aplicação
 /docs/
+
+# IDE
+.idea/
