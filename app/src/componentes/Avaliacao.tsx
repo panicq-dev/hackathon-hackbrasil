@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Send, CheckCircle2, AlertCircle, Info, Sparkles, Share2, Check, Globe } from 'lucide-react';
+import { CheckCircle2, AlertCircle, Info, Sparkles, Share2, Check, Globe } from 'lucide-react';
 import { Avaliacoes, EstruturaQuestao } from '@/app/src/types/index';
-import { salvarRespostaAluno } from '@/app/actions/avaliacoes';
 import { publicarQuestaoComunidade } from '@/app/actions/questoes';
 import InvestigacaoDiagnostica from './InvestigacaoDiagnostica';
+import FluxoAvaliacaoAluno from './FluxoAvaliacaoAluno';
 
 const LIMITE_CARACTERES_RESPOSTA = 100;
 
@@ -28,7 +28,6 @@ export default function Avaliacao({
   const [respostas, setRespostas] = useState<Record<string, string | number>>(
     avaliacao?.minhasRespostas ?? {}
   );
-  const [salvando, setSalvando] = useState(false);
   const [mensagemSucesso, setMensagemSucesso] = useState(
     avaliacao?.respondidaPorMim ? 'Você já enviou suas respostas para esta avaliação.' : ''
   );
@@ -101,38 +100,19 @@ export default function Avaliacao({
     }
   }
 
-  async function handleEnviar(e: React.FormEvent) {
-    e.preventDefault();
-    if (!avaliacao?.id) return;
-
-    setErro('');
-    setMensagemSucesso('');
-    setSalvando(true);
-
-    try {
-      const res = await salvarRespostaAluno(avaliacao.id, respostas);
-      if (res.erro) {
-        setErro(res.erro);
-      } else {
-        setMensagemSucesso('Respostas salvas e enviadas com sucesso!');
-        setEnviada(true);
-        if (onRespostasEnviadas) {
-          await onRespostasEnviadas(avaliacao.id);
-        }
-      }
-    } catch {
-      setErro('Erro ao registrar as respostas. Verifique sua conexão e tente novamente.');
-    } finally {
-      setSalvando(false);
-    }
+  async function handleFluxoConcluido(respostasFluxo: Record<string, string>) {
+    setRespostas(respostasFluxo);
+    setEnviada(true);
+    setMensagemSucesso('Respostas salvas e enviadas com sucesso!');
+    if (avaliacao?.id && onRespostasEnviadas) await onRespostasEnviadas(avaliacao.id);
   }
 
   const isProfessor = perfilUsuario === 'professor';
-  const jaRespondida = !isProfessor && Boolean(avaliacao?.respondidaPorMim);
+  const jaRespondida = !isProfessor && enviada;
 
   return (
     <div className="space-y-5">
-    <form onSubmit={handleEnviar} className="space-y-5 font-sans text-[#0A2E4A]">
+    <div className="space-y-5 font-sans text-[#0A2E4A]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#0A2E4A]/15 pb-4">
         <div>
           <h2 className="font-sans text-2xl font-extrabold text-[#0A2E4A]">
@@ -192,7 +172,7 @@ export default function Avaliacao({
         </div>
       )}
 
-      {avaliacao.questoes.map((questao: EstruturaQuestao, index: number) => {
+      {(isProfessor || enviada) && avaliacao.questoes.map((questao: EstruturaQuestao, index: number) => {
         const errosMap = new Map<string, string>();
         questao.mapeamentoDeErros?.forEach((m) => {
           errosMap.set(m.id, m.erroProvavel);
@@ -279,24 +259,11 @@ export default function Avaliacao({
         );
       })}
 
-      {/* Apenas aluno pode enviar respostas */}
+      {/* Aluno responde uma questão por vez; a validação fica no servidor */}
       {!isProfessor && !enviada && (
-        <div className="pt-2">
-          <button
-            type="submit"
-            disabled={salvando}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-[18px] border-[3px] border-[#0A2E4A]
-              bg-[linear-gradient(160deg,#5AA9E6_0%,#2496ED_45%,#1D63ED_100%)] px-6 py-3.5
-              font-sans text-base font-extrabold text-white
-              shadow-[0_6px_0_0_#16457E] transition hover:brightness-105 active:translate-y-1 active:shadow-[0_2px_0_0_#16457E]
-              disabled:opacity-60"
-          >
-            <Send className="h-5 w-5" />
-            {salvando ? 'Gravando respostas...' : 'Enviar respostas da avaliação'}
-          </button>
-        </div>
+        <FluxoAvaliacaoAluno avaliacaoId={avaliacao.id} onConcluir={handleFluxoConcluido} />
       )}
-    </form>
+    </div>
     {!isProfessor && enviada && <InvestigacaoDiagnostica avaliacaoId={avaliacao.id} />}
     </div>
   );
