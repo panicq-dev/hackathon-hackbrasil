@@ -72,6 +72,7 @@ describe("estatisticasAluno", () => {
         causaRaiz: "Soma de Frações",
         totalErros: 2,
         percentualSobreErros: 100,
+        habilidadesBncc: ["EF06MA10"],
       },
     ]);
   });

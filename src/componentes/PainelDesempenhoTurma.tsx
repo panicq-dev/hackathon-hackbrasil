@@ -8,6 +8,7 @@ import { CAUSA_GERAL, type DificuldadesTurma } from "@/src/lib/estatisticasAluno
 import GraficosTurma from "@/src/componentes/GraficosTurma";
 import MapaCalorTurma from "@/src/componentes/MapaCalorTurma";
 import { linkQuestao } from "@/src/lib/rotasQuestao";
+import CurriculoCausa from "@/src/componentes/CurriculoCausa";
 
 type Props = {
   turmaId: string;
@@ -169,6 +170,7 @@ export default function PainelDesempenhoTurma({
                     <div className="h-2.5 overflow-hidden rounded-full bg-[#EBF5FF]">
                       <div className="h-full rounded-full bg-[#FF8A65]" style={{ width: `${(causa.totalErros / causas[0].totalErros) * 100}%` }} />
                     </div>
+                    <CurriculoCausa habilidadesBncc={causa.habilidadesBncc} preRequisitos={causa.preRequisitos} />
                   </li>
                 ))}
               </ul>

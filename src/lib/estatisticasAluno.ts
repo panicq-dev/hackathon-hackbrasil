@@ -11,6 +11,8 @@ import {
   agruparCausasRaiz,
   canonicalizarCausaRaiz,
   MINIMO_ERROS_CAUSA_RAIZ,
+  habilidadesBnccDe,
+  prerequisitosDe,
 } from "./causasRaiz";
 
 export const CAUSA_GERAL = "Conceito geral do conteúdo";
@@ -19,6 +21,10 @@ export type CausaRaizEstatistica = {
   causaRaiz: string;
   totalErros: number;
   percentualSobreErros: number;
+  /** Códigos BNCC da dificuldade (só para as do catálogo ligadas à BNCC do EF). */
+  habilidadesBncc?: string[];
+  /** Pré-requisitos curriculares diretos da dificuldade, pelo nome. */
+  preRequisitos?: string[];
 };
 
 export type QuestaoCriticaAluno = {
@@ -117,6 +123,15 @@ function obterCausaRaiz(questao: EstruturaQuestao, campoId: string): string {
   return canonicalizarCausaRaiz(mapeamento?.erroProvavel ?? "", CAUSA_GERAL);
 }
 
+function curriculoDaCausa(causa: string): Pick<CausaRaizEstatistica, "habilidadesBncc" | "preRequisitos"> {
+  const habilidadesBncc = habilidadesBnccDe(causa).map((h) => h.codigo);
+  const preRequisitos = prerequisitosDe(causa);
+  return {
+    ...(habilidadesBncc.length ? { habilidadesBncc } : {}),
+    ...(preRequisitos.length ? { preRequisitos } : {}),
+  };
+}
+
 function calcularRankingCausas(contagens: Map<string, number>): CausaRaizEstatistica[] {
   const confirmadas = agruparCausasRaiz(contagens.entries(), MINIMO_ERROS_CAUSA_RAIZ);
   const totalErrosConfirmados = confirmadas.reduce((total, item) => total + item.totalErros, 0);
@@ -126,6 +141,7 @@ function calcularRankingCausas(contagens: Map<string, number>): CausaRaizEstatis
     percentualSobreErros: totalErrosConfirmados > 0
       ? Math.round((item.totalErros / totalErrosConfirmados) * 100)
       : 0,
+    ...curriculoDaCausa(item.causaRaiz),
   }));
 }
 

@@ -17,6 +17,7 @@ import { gerarInsightsAluno, obterEstatisticasDoAluno } from "@/app/actions/alun
 import type { InsightsAluno } from "@/src/lib/insightsPedagogicos";
 import DashboardChrome from "@/src/componentes/DashboardChrome";
 import CartaoQuestaoRevisar from "@/src/componentes/CartaoQuestaoRevisar";
+import CurriculoCausa from "@/src/componentes/CurriculoCausa";
 import type { UsuarioSessao } from "@/src/lib/session";
 import type { EstatisticasAluno } from "@/src/lib/estatisticasAluno";
 
@@ -481,9 +482,12 @@ export default function AlunoDetalheView({
                     {[...estatisticas.causasRaiz]
                       .sort((a, b) => a.causaRaiz.localeCompare(b.causaRaiz, "pt-BR"))
                       .map((causa) => (
-                        <li key={causa.causaRaiz} className="flex justify-between gap-2 rounded-xl bg-[#FFF1F1] px-3 py-2 text-xs font-bold">
-                          <span>{causa.causaRaiz}</span>
-                          <span>{causa.totalErros} respostas incorretas</span>
+                        <li key={causa.causaRaiz} className="rounded-xl bg-[#FFF1F1] px-3 py-2 text-xs font-bold">
+                          <div className="flex justify-between gap-2">
+                            <span>{causa.causaRaiz}</span>
+                            <span>{causa.totalErros} respostas incorretas</span>
+                          </div>
+                          <CurriculoCausa habilidadesBncc={causa.habilidadesBncc} preRequisitos={causa.preRequisitos} />
                         </li>
                       ))}
                   </ul>
