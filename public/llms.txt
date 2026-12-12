@@ -1,0 +1,30 @@
+# iTeach
+
+> O iTeach é uma plataforma web gratuita, em português, que gera avaliações de Matemática com inteligência artificial e descobre **por que** cada aluno errou. Criada no HackBrasil 2026.
+
+## O problema
+Professores sabem quem errou uma questão, mas raramente sabem por quê. "Questão 3 errada" não diz se o aluno não domina frações, leu mal o enunciado ou chutou.
+
+## Como o iTeach resolve
+- O professor gera uma avaliação de Matemática com IA, alinhada à BNCC e ao Saeb, revisa o rascunho e publica para a turma.
+- O aluno responde uma questão por vez. Quando erra uma etapa, o sistema faz perguntas diagnósticas curtas (ex.: "Quanto é 2³?") para testar hipóteses sobre a causa do erro.
+- O diagnóstico é adaptativo: várias causas raiz competem para explicar o erro e a mais provável é confirmada pelas respostas do aluno.
+- O professor recebe um mapa de lacunas de aprendizagem por turma, por aluno e por questão, com insights e recomendações de estudo gerados por IA.
+- Há um banco de questões compartilhado entre professores, com busca e votação.
+
+## Para quem
+- Professores de Matemática do ensino fundamental e médio.
+- Alunos, que entram na turma com um código de 8 caracteres fornecido pelo professor.
+
+## Páginas
+- [Início / login](https://iteach-hackbrasil.vercel.app/): acesso de professores e alunos, com modo de teste para demonstração.
+- [Cadastro](https://iteach-hackbrasil.vercel.app/register): criação de conta de professor ou aluno.
+
+## Fatos rápidos
+- Nome: iTeach
+- Categoria: plataforma educacional / avaliação diagnóstica com IA
+- Idioma: português do Brasil
+- Disciplina: Matemática
+- Base curricular: BNCC e matrizes do Saeb
+- Preço: gratuito
+- Origem: HackBrasil 2026
