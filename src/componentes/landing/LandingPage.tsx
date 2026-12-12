@@ -5,7 +5,6 @@ import { Baloo_2, Bricolage_Grotesque, Nunito } from 'next/font/google';
 import {
   BookOpenCheck,
   Check,
-  CircleDollarSign,
   ClipboardCheck,
   Clock3,
   Database,
@@ -15,12 +14,10 @@ import {
   Library,
   Lock,
   Repeat,
-  School,
   ScanSearch,
   ShieldCheck,
   Sparkles,
   Trophy,
-  UserRound,
   X,
 } from 'lucide-react';
 import BotaoDemo from './BotaoDemo';
@@ -37,7 +34,7 @@ const F_ACAO = 'font-[family-name:var(--font-acao)]';
 const BORDA = 'border-[3px] border-[#0A2E4A]';
 const TATIL =
   'cursor-pointer transition motion-safe:duration-150 hover:brightness-105 active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1D63ED]/40';
-const BTN_SECUNDARIO = `inline-flex min-h-12 items-center justify-center gap-2 rounded-full ${BORDA} bg-white px-6 ${F_ACAO} text-lg font-extrabold text-[#0A2E4A] no-underline shadow-[0_4px_0_0_#0A2E4A] ${TATIL}`;
+const LINK_CONTA = `${F_ACAO} text-base font-bold text-[#14507F] underline decoration-2 underline-offset-4 hover:text-[#0A2E4A] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1D63ED]/40 rounded-full`;
 const H2 = `${F_TITULO} text-[clamp(30px,4.4vw,46px)] font-extrabold leading-[1.05] tracking-tight`;
 const LEAD = 'mt-4 max-w-[62ch] text-[clamp(17px,1.6vw,19px)] text-[#4A6B85]';
 const SECAO = 'relative px-5 py-20 md:py-24';
@@ -175,8 +172,13 @@ const PASSOS = [
 ];
 
 const CAUSAS = [
-  { nome: 'Conteúdo', texto: 'Ainda não domina o assunto da questão.', exemplo: 'Não sabe calcular 2³.', cor: 'bg-[#FFC53D]', icone: BookOpenCheck },
-  { nome: 'Base mais antiga', texto: 'A dificuldade vem de um conteúdo anterior.', exemplo: 'Erra porcentagem porque erra divisão.', cor: 'bg-[#FFEFC2]', icone: Layers },
+  {
+    nome: 'Conteúdo',
+    texto: 'Não domina o assunto da questão ou um conteúdo anterior a ele. O iTeach aponta qual dos dois.',
+    exemplo: 'Erra juros porque não sabe potência.',
+    cor: 'bg-[#FFC53D]',
+    icone: BookOpenCheck,
+  },
   { nome: 'Interpretação', texto: 'Não entendeu o que o enunciado pedia.', exemplo: 'Copiou um número do enunciado.', cor: 'bg-[#BFE3F7]', icone: Eye },
   { nome: 'Procedimento', texto: 'Sabe o conteúdo, mas errou a execução.', exemplo: 'Errou uma conta no meio do caminho.', cor: 'bg-[#4ECDC4]', icone: ClipboardCheck },
   { nome: 'Chute', texto: 'Respondeu sem tentar resolver.', exemplo: 'Rápido demais para o próprio ritmo.', cor: 'bg-[#FFE3E3]', icone: Clock3 },
@@ -206,34 +208,10 @@ const DIFERENCIAIS = [
   { icone: Sparkles, titulo: 'Stack moderna', texto: 'Next.js, React, PostgreSQL e modelos abertos no Groq, com deploy na Vercel.' },
 ];
 
-const PLANOS = [
-  {
-    nome: 'Grátis',
-    para: 'Para conhecer e usar com uma turma',
-    destaque: 'Cerca de uma avaliação a cada dois minutos',
-    itens: ['Turmas e alunos', 'Diagnóstico de cada erro', 'Painel da turma e do aluno', 'Banco de questões'],
-    cor: 'bg-white',
-    icone: Sparkles,
-    disponivel: true,
-  },
-  {
-    nome: 'Professor',
-    para: 'Para quem aplica provas toda semana',
-    destaque: 'Preço calculado pelo uso da IA',
-    itens: ['Tudo do plano grátis', 'Mais avaliações, sem esperar a cota grátis da IA'],
-    cor: 'bg-[#FFEFC2]',
-    icone: UserRound,
-    disponivel: false,
-  },
-  {
-    nome: 'Instituição',
-    para: 'Para escolas e redes de ensino',
-    destaque: 'Preço calculado pelo uso da IA',
-    itens: ['Tudo do plano Professor', 'Para todos os professores da escola ou rede'],
-    cor: 'bg-[#C6EFE9]',
-    icone: School,
-    disponivel: false,
-  },
+const BASE_CURRICULAR = [
+  { valor: '247', rotulo: 'habilidades da BNCC', detalhe: 'Toda a Matemática do 1º ao 9º ano, com os itens do Saeb correspondentes.', cor: 'bg-[#FFEFC2]' },
+  { valor: '163', rotulo: 'conteúdos de Matemática', detalhe: 'Organizam as habilidades em temas que o professor reconhece.', cor: 'bg-[#C6EFE9]' },
+  { valor: '397', rotulo: 'relações de pré-requisito', detalhe: 'Dizem qual conteúdo depende de qual. É por elas que o iTeach acha a origem de um erro.', cor: 'bg-[#BFE3F7]' },
 ];
 
 /* ---------- Página ---------- */
@@ -269,7 +247,7 @@ export default function LandingPage() {
               ['#problema', 'O problema'],
               ['#como-funciona', 'Como funciona'],
               ['#diferenciais', 'Diferenciais'],
-              ['#planos', 'Planos'],
+              ['#bncc', 'BNCC'],
               ['#equipe', 'Equipe'],
             ].map(([href, texto]) => (
               <li key={href}>
@@ -283,7 +261,7 @@ export default function LandingPage() {
             <Link href="/login" className={`hidden rounded-full px-3.5 py-2 ${F_ACAO} text-base font-bold no-underline hover:bg-[#C6EFE9] sm:block`}>
               Entrar
             </Link>
-            <BotaoDemo tamanho="compacto" texto="Ver demo" />
+            <BotaoDemo perfil="professor" tamanho="compacto" texto="Ver demo" />
           </div>
         </nav>
       </header>
@@ -306,15 +284,25 @@ export default function LandingPage() {
                 Seu aluno errou. O iTeach descobre por quê.
               </h1>
               <p className="mt-5 max-w-[60ch] text-[clamp(18px,1.8vw,21px)] text-[#4A6B85]">
-                Provas de Matemática geradas com IA que, a cada erro, fazem perguntas rápidas ao aluno para achar a causa real: falta de conteúdo,
-                uma base mais antiga, leitura errada do enunciado, deslize na conta ou chute. O professor recebe o que precisa revisar, aluno por aluno.
+                Provas de Matemática do ensino fundamental, geradas com IA, que a cada erro fazem perguntas rápidas ao aluno para achar a causa real: falta de conteúdo
+                (às vezes de um conteúdo anterior), leitura errada do enunciado, deslize na conta ou chute. O professor recebe o que precisa revisar,
+                aluno por aluno.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3.5">
-                <BotaoDemo texto="Ver demo do professor" />
-                <Link href="/register" className={BTN_SECUNDARIO}>
-                  Criar conta grátis
-                </Link>
+              <div className="mt-8 flex flex-wrap items-start gap-3.5">
+                <BotaoDemo perfil="professor" texto="Demo do professor" />
+                <BotaoDemo perfil="aluno" texto="Demo do aluno" />
               </div>
+              <p className="mt-4 text-base text-[#4A6B85]">
+                Quer outra conta de teste?{' '}
+                <Link href="/login" className={LINK_CONTA}>
+                  Veja todas no modo de teste
+                </Link>
+                . Para usar com a sua turma,{' '}
+                <Link href="/register" className={LINK_CONTA}>
+                  crie uma conta grátis
+                </Link>
+                .
+              </p>
               <ul className="mt-7 flex list-none flex-wrap gap-x-6 gap-y-2.5 p-0 text-[15px] font-bold text-[#4A6B85]">
                 {['Demo sem cadastro', 'Funciona no navegador e no celular', 'Gabarito nunca exposto ao aluno'].map((t) => (
                   <li key={t} className="flex items-center gap-2">
@@ -398,7 +386,7 @@ export default function LandingPage() {
             <h2 id="titulo-quem" className={H2}>
               Feito para quem ensina e para quem aprende
             </h2>
-            <p className={LEAD}>Professores de Matemática do ensino fundamental e médio, as escolas onde eles dão aula e os alunos de cada turma.</p>
+            <p className={LEAD}>Professores de Matemática do ensino fundamental, do 1º ao 9º ano, as escolas onde eles dão aula e os alunos de cada turma.</p>
             <div className="mt-10 grid gap-7 md:grid-cols-2">
               {[
                 { nome: 'Professor', frase: 'Pare de montar prova do zero e de adivinhar por que a turma foi mal.', itens: PROFESSOR, fundo: 'bg-[#FFEFC2]', bolha: 'bg-[#FFC53D]', forma: 'rounded-[30px_38px_28px_40px]', Icone: ShieldCheck },
@@ -460,7 +448,7 @@ export default function LandingPage() {
               Cada erro cai em uma causa que o professor consegue tratar
             </h2>
             <p className={`${LEAD} text-[#C6EFE9]`}>Cada causa pede uma ação diferente na sala de aula. Por isso o iTeach separa uma da outra.</p>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {CAUSAS.map(({ nome, texto, exemplo, cor, icone: Icone }) => (
                 <article key={nome} className="rounded-[26px] border-[3px] border-white bg-white p-5 text-[#0A2E4A] shadow-[0_6px_0_0_#FFC53D]">
                   <Bolha cor={cor}>
@@ -509,54 +497,42 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Planos */}
-        <section id="planos" aria-labelledby="titulo-planos" className={`${SECAO} border-y-[3px] border-[#0A2E4A] bg-white`}>
+        {/* BNCC e Saeb */}
+        <section id="bncc" aria-labelledby="titulo-bncc" className={`${SECAO} border-y-[3px] border-[#0A2E4A] bg-white`}>
           <div className={WRAP}>
-            <h2 id="titulo-planos" className={H2}>
-              Comece grátis. Pague só pelo que a IA gerar.
+            <h2 id="titulo-bncc" className={H2}>
+              Alinhado à BNCC e ao Saeb
             </h2>
             <p className={LEAD}>
-              Gerar uma prova usa IA e tem custo. Aplicar e corrigir não usa. Por isso o preço dos planos pagos acompanha a geração de provas, e não o
-              número de alunos.
+              As provas e os pré-requisitos que o iTeach investiga vêm de uma base curricular de Matemática montada pelo time a partir dos documentos
+              oficiais do MEC e do INEP.
             </p>
-            <div className="mt-10 grid gap-6 lg:grid-cols-3">
-              {PLANOS.map(({ nome, para, destaque, itens, cor, icone: Icone, disponivel }) => (
-                <article key={nome} className={`flex flex-col rounded-[32px] ${BORDA} ${cor} p-7 shadow-[0_8px_0_0_#0A2E4A]`}>
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <Bolha cor="bg-[#FFC53D]">
-                        <Icone className={ic} strokeWidth={2.4} aria-hidden />
-                      </Bolha>
-                      <h3 className={`${F_TITULO} text-2xl font-extrabold`}>{nome}</h3>
-                    </div>
-                    {!disponivel && (
-                      <span className={`rounded-full border-2 border-[#0A2E4A] bg-white px-3 ${F_ACAO} text-[13px] font-extrabold leading-6`}>Em breve</span>
-                    )}
-                  </div>
-                  <p className="mt-3 text-[#4A6B85]">{para}</p>
-                  <p className={`mt-4 flex items-start gap-2 rounded-[18px] border-2 border-[#0A2E4A] bg-[#EBF5FF] px-3.5 py-2.5 ${F_ACAO} text-base font-extrabold leading-snug`}>
-                    <CircleDollarSign className="mt-0.5 h-5 w-5 flex-none" strokeWidth={2.4} aria-hidden />
-                    {destaque}
-                  </p>
-                  <ul className="m-0 mt-5 grid flex-1 list-none content-start gap-2.5 p-0 text-base">
-                    {itens.map((t) => (
-                      <li key={t} className="flex gap-2.5">
-                        <Check className="mt-1 h-5 w-5 flex-none text-[#0F5132]" strokeWidth={2.8} aria-hidden />
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                  {disponivel && (
-                    <Link
-                      href="/register"
-                      className={`mt-6 inline-flex min-h-12 items-center justify-center rounded-full ${BORDA} bg-[#FFC53D] ${F_ACAO} text-lg font-extrabold text-[#0A2E4A] no-underline shadow-[0_4px_0_0_#0A2E4A] ${TATIL}`}
-                    >
-                      Criar conta grátis
-                    </Link>
-                  )}
-                </article>
+            <dl className="m-0 mt-10 grid gap-5 sm:grid-cols-3">
+              {BASE_CURRICULAR.map((n) => (
+                <div key={n.rotulo} className={`rounded-[28px] ${BORDA} ${n.cor} p-6 shadow-[0_5px_0_0_#0A2E4A]`}>
+                  <dt className="sr-only">{n.rotulo}</dt>
+                  <dd className="m-0">
+                    <span className={`${F_TITULO} block text-[clamp(44px,5vw,60px)] font-extrabold leading-none`}>{n.valor}</span>
+                    <span className={`${F_ACAO} mt-2 block text-lg font-extrabold leading-snug`}>{n.rotulo}</span>
+                    <span className="mt-1 block text-[15px] text-[#4A6B85]">{n.detalhe}</span>
+                  </dd>
+                </div>
               ))}
+            </dl>
+            <div className={`mt-8 grid items-center gap-4 rounded-[26px] ${BORDA} bg-[#EBF5FF] p-6 md:grid-cols-[auto_minmax(0,1fr)]`}>
+              <Bolha cor="bg-[#4ECDC4]" tamanho="h-12 w-12">
+                <Layers className="h-6 w-6 text-[#0A2E4A]" strokeWidth={2.4} aria-hidden />
+              </Bolha>
+              <p className="text-base">
+                <b className={F_ACAO}>Exemplo de pré-requisito:</b> &ldquo;Operações com números inteiros&rdquo; (EF07MA04, 7º ano) depende de
+                &ldquo;Adição e subtração com naturais&rdquo; (EF03MA05, 3º ano), porque os cálculos com os módulos são feitos com números naturais.
+                Se o aluno erra uma conta com inteiros, o iTeach também testa essa base.
+              </p>
             </div>
+            <p className="mt-5 max-w-[80ch] text-sm text-[#4A6B85]">
+              Fontes: BNCC, versão homologada (MEC, 2018), e matrizes de referência de Matemática do Saeb (INEP). Os pré-requisitos são uma proposta
+              pedagógica do iTeach e ainda passam por revisão de professores.
+            </p>
           </div>
         </section>
 
@@ -583,7 +559,17 @@ export default function LandingPage() {
                       {p.nome[0]}
                     </span>
                     <span>
-                      <span className={`${F_ACAO} block text-lg font-extrabold leading-tight`}>{p.nome}</span>
+                      {p.perfil ? (
+                        <a
+                          href={p.perfil}
+                          rel="noopener"
+                          className={`${F_ACAO} block text-lg font-extrabold leading-tight underline decoration-2 underline-offset-4 hover:text-[#14507F]`}
+                        >
+                          {p.nome}
+                        </a>
+                      ) : (
+                        <span className={`${F_ACAO} block text-lg font-extrabold leading-tight`}>{p.nome}</span>
+                      )}
                       <span className="text-[15px] text-[#4A6B85]">{p.funcao}</span>
                     </span>
                   </li>
@@ -650,13 +636,22 @@ export default function LandingPage() {
             <h2 id="titulo-final" className={`${F_TITULO} mx-auto max-w-[16ch] text-[clamp(34px,5vw,56px)] font-extrabold leading-[1.05]`}>
               Ensine o que cada aluno realmente precisa
             </h2>
-            <p className={`${LEAD} mx-auto`}>Entre na demo e veja o painel de um professor com turmas e diagnósticos prontos, sem criar conta.</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3.5">
-              <BotaoDemo texto="Ver demo do professor" />
-              <Link href="/register" className={BTN_SECUNDARIO}>
-                Criar conta grátis
-              </Link>
+            <p className={`${LEAD} mx-auto`}>Entre como professor ou como aluno e veja o iTeach por dentro, sem criar conta.</p>
+            <div className="mt-8 flex flex-wrap items-start justify-center gap-3.5">
+              <BotaoDemo perfil="professor" texto="Demo do professor" />
+              <BotaoDemo perfil="aluno" texto="Demo do aluno" />
             </div>
+            <p className="mt-4 text-base text-[#4A6B85]">
+              Também dá para{' '}
+              <Link href="/login" className={LINK_CONTA}>
+                entrar com outra conta de teste
+              </Link>{' '}
+              ou{' '}
+              <Link href="/register" className={LINK_CONTA}>
+                criar uma conta grátis
+              </Link>{' '}
+              para usar com a sua turma.
+            </p>
           </div>
         </section>
       </main>

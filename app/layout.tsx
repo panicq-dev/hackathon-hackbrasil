@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL),
+  metadataBase: new URL(SITE_URL),
   title: { default: SITE_TITULO, template: `%s | ${SITE_NOME}` },
   description: SITE_DESCRICAO,
   applicationName: SITE_NOME,
@@ -65,7 +65,7 @@ const jsonLd = {
       operatingSystem: "Web",
       inLanguage: "pt-BR",
       description: SITE_DESCRICAO,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "BRL", description: "Plano grátis; planos pagos em definição" },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
       audience: { "@type": "EducationalAudience", educationalRole: ["teacher", "student"] },
       featureList: [
         "Geração de avaliações de Matemática com IA alinhadas à BNCC",

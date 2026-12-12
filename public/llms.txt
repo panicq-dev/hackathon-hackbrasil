@@ -1,6 +1,6 @@
 # iTeach
 
-> O iTeach é uma plataforma web, em português, com plano grátis, que gera avaliações de Matemática com inteligência artificial e descobre **por que** cada aluno errou. Criada no HackBrasil 2026.
+> O iTeach é uma plataforma web gratuita, em português, que gera avaliações de Matemática com inteligência artificial e descobre **por que** cada aluno errou. Criada no HackBrasil 2026.
 
 ## O problema
 Professores sabem quem errou uma questão, mas raramente sabem por quê. "Questão 3 errada" não diz se o aluno não domina frações, leu mal o enunciado ou chutou.
@@ -14,12 +14,12 @@ Professores sabem quem errou uma questão, mas raramente sabem por quê. "Quest�
 - Há um banco de questões compartilhado entre professores, com busca e votação.
 
 ## Para quem
-- Professores de Matemática do ensino fundamental e médio.
+- Professores de Matemática do ensino fundamental (1º ao 9º ano).
 - Alunos, que entram na turma com um código de 8 caracteres fornecido pelo professor.
 
 ## Páginas
-- [Início](https://iteach-hackbrasil.vercel.app): apresentação do iTeach, como funciona e perguntas frequentes.
-- [Entrar](https://iteach-hackbrasil.vercel.app/login): acesso de professores e alunos.
+- [Início](https://iteach-hackbrasil.vercel.app): apresentação do iTeach, como funciona, alinhamento à BNCC e perguntas frequentes. Tem os botões "Demo do professor" e "Demo do aluno", que entram em contas fictícias de demonstração sem cadastro.
+- [Entrar](https://iteach-hackbrasil.vercel.app/login): acesso de professores e alunos, com modo de teste que lista todas as contas fictícias de demonstração.
 - [Demo sem cadastro](https://iteach-hackbrasil.vercel.app/demo): entra direto no painel de um professor de demonstração, sem criar conta.
 - [Cadastro](https://iteach-hackbrasil.vercel.app/register): criação de conta de professor ou aluno.
 
@@ -28,6 +28,7 @@ Professores sabem quem errou uma questão, mas raramente sabem por quê. "Quest�
 - Categoria: plataforma educacional / avaliação diagnóstica com IA
 - Idioma: português do Brasil
 - Disciplina: Matemática
+- Etapa: ensino fundamental (1º ao 9º ano)
 - Base curricular: BNCC e matrizes do Saeb
-- Preço: gratuito hoje (plano grátis com cerca de uma avaliação gerada a cada dois minutos). Planos pagos futuros para professores e escolas estão em definição, cobrados pela geração de provas com IA; aplicar e corrigir provas não usa IA.
+- Preço: gratuito
 - Origem: HackBrasil 2026
