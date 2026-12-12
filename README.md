@@ -39,15 +39,28 @@ com perguntas curtas. O professor recebe um mapa de lacunas de aprendizagem por 
 | **Dashboard** (`/dashboard`) | Criar turmas. Cada turma ganha um código de 8 caracteres, que os alunos usam no cadastro. |
 | **Turma** (`/dashboard/turmas/[id]`) | Desempenho por ano e bimestre, alunos por faixa (consolidado ≥ 80%, em desenvolvimento 50–79%, precisa de apoio < 50%) e as dificuldades mais frequentes da turma. |
 | **Aluno** (`/dashboard/turmas/[id]/alunos/[alunoId]`) | Evolução do aluno, questões críticas, causas raiz e **insights gerados pela IA** (resumo, conteúdos para retomar, recomendações de estudo, próxima prática). |
-| **Avaliações** (`/avaliacoes`) | Gerar avaliações com IA e abrir o relatório de respostas de cada uma. |
-| **Banco de Questões** (`/banco-de-questoes`) | Questões compartilhadas entre professores: buscar, votar 👍/👎 e montar uma avaliação só com questões do banco, sem chamar a IA. |
+| **Avaliações** (`/avaliacoes`) | Gerar avaliações com IA, revisar o rascunho, publicar para os alunos e abrir o relatório de respostas de cada uma. |
+| **Banco de Questões** (`/banco-de-questoes`) | Questões compartilhadas entre professores: buscar, votar 👍/👎, montar uma avaliação só com questões do banco (sem chamar a IA) ou acrescentá-las a um rascunho. |
 | **Lixeira** (`/lixeira`) | Turmas, alunos e avaliações vão para a lixeira antes de serem excluídos; dá para restaurar. |
 | **Configurações** (`/configuracoes`) | Escolher o avatar do perfil. |
+
+### Rascunho e publicação
+
+Toda avaliação nova, gerada pela IA ou montada no banco de questões, nasce como **rascunho**: só o professor a vê.
+
+| Situação | O professor pode | O aluno vê? |
+|---|---|---|
+| **Rascunho** | Editar (tirar questões ou trazer outras do banco), publicar ou mover para a lixeira | Não |
+| **Publicada** | Ver questões e respostas, mover para a lixeira ou **editar**, o que a devolve ao rascunho até ser publicada de novo | Sim |
+
+Editar uma avaliação que já tem respostas renumera as questões; o painel avisa antes, porque os relatórios antigos podem
+ficar desalinhados.
 
 ### Aluno
 
 1. Cadastra-se em `/register` com o **código da turma** e a matrícula.
-2. Vê as avaliações ativas da turma em `/avaliacoes`.
+2. Vê em `/avaliacoes` as avaliações **publicadas** da sua turma atual (e as gerais, sem turma, criadas pelo professor
+   dela). Rascunhos e avaliações na lixeira nunca aparecem, e o servidor recusa respondê-las mesmo com o link.
 3. Responde **uma questão por vez**, sem ver o gabarito nem se acertou.
 4. Quando erra, o sistema faz **perguntas diagnósticas curtas** (ex.: "Quanto é 2³?") para descobrir a causa.
 5. Ao terminar, vê o resultado da investigação: quais dificuldades apareceram e de onde vêm.
@@ -127,8 +140,14 @@ src/lib/              regras de negócio puras e testáveis: correção, diagnó
 src/db/               acesso ao banco: conexão e consultas compartilhadas
 src/types/            tipos comuns (questão, avaliação, perfil)
 drizzle/              esquema do banco (schema.ts) e migrações SQL
-scripts/              script que aplica as migrações
+scripts/              scripts do banco: migrações, contas de demonstração e histórico das turmas
+data/                 base curricular de Matemática (BNCC + Saeb): fontes oficiais, modelo e scripts Python
 ```
+
+A pasta `data/base_matematica` guarda as fontes oficiais (BNCC e matrizes do Saeb), a decomposição pedagógica proposta
+pelo iTeach (`modelo/`) e os `entregaveis/` gerados a partir delas. O catálogo de pré-requisitos usado pelo diagnóstico,
+`src/lib/causasRaizBase.json`, sai desses entregáveis: não edite à mão, rode
+`data/base_matematica/scripts/gerar_causas_raiz.py`.
 
 Arquivos centrais, para quem está começando:
 
@@ -183,7 +202,7 @@ GROQ_API_KEY=gsk_...
 npm run db:migrate
 ```
 
-Esse comando aplica as migrações de `drizzle/0001` a `drizzle/0005` (lixeira, avatares de perfil e matrícula única por turma) dentro de uma transação.
+Esse comando aplica as migrações de `drizzle/0001` a `drizzle/0006` (lixeira, avatares de perfil, matrícula única por turma e rascunho de avaliações) dentro de uma transação.
 As migrações são idempotentes: pode rodar de novo sem problema.
 
 A tabela `respostas_avaliacoes` é criada sozinha na primeira vez que alguém abre as avaliações.
@@ -232,6 +251,7 @@ O script cria/atualiza três professores, uma turma de demonstração e três al
 | `npm run test:mutation` | Testes de mutação (Stryker) → `reports/mutation/` |
 | `npm run db:migrate` | Aplica as migrações SQL |
 | `npm run db:seed:demo` | Cria/atualiza as contas fictícias em banco separado de teste |
+| `npm run db:historico` | Gera um histórico de avaliações para as turmas (dados de demonstração dos gráficos) |
 
 ---
 
