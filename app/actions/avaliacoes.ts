@@ -9,7 +9,13 @@ import {
   MINIMO_ERROS_CAUSA_RAIZ,
 } from "@/app/src/lib/causasRaiz";
 import { EstruturaQuestao } from "@/app/src/types";
-import { conclusoesPorCampo, Confianca, EstadoDiagnostico } from "@/app/src/lib/diagnosticoAdaptativo";
+import {
+  classificarLacunas,
+  conclusoesPorCampo,
+  Confianca,
+  contaComoLacuna,
+  EstadoDiagnostico,
+} from "@/app/src/lib/diagnosticoAdaptativo";
 import { EntradaHistorico, ItemSessao, reproduzirSessao } from "@/app/src/lib/sessaoAdaptativa";
 
 let tabelaInicializada = false;
@@ -87,7 +93,10 @@ export type AnaliseAluno = {
   totalCampos: number;
   totalAcertos: number;
   porcentagemAcerto: number;
+  /** Só evidência forte (confiança alta, ou erro repetido em prova sem investigação). */
   lacunasIdentificadas: string[];
+  /** Confiança média: indício, ainda não confirmado. */
+  suspeitas: string[];
 };
 
 export type RelatorioConsolidado = {
@@ -101,6 +110,8 @@ export type RelatorioConsolidado = {
   dataGeracao: string;
   alunos: AnaliseAluno[];
   lacunasGeraisTurma: Record<string, number>;
+  /** Quantos alunos têm cada suspeita (confiança média). */
+  suspeitasGeraisTurma: Record<string, number>;
 };
 
 export type RankingCausaRaiz = {
@@ -501,13 +512,14 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
     );
 
     const lacunasGerais: Record<string, number> = {};
+    const suspeitasGerais: Record<string, number> = {};
 
     const alunosAnalise: AnaliseAluno[] = respostasRes.rows.map((row) => {
       const respostasAluno = row.respostas ?? {};
       const conclusoes = conclusoesPorCampo(row.diagnostico);
       let totalCampos = 0;
       let totalAcertos = 0;
-      const errosAlunoPorCausa = new Map<string, number>();
+      const errosDoAluno: Array<{ causa: string; confianca: Confianca | null }> = [];
 
       const diagnosticoQuestoes: DiagnosticoQuestao[] = questoes.map((q, qIndex) => {
         const mapaErros = new Map<string, string>();
@@ -525,9 +537,10 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
             totalAcertos++;
           } else {
             const erroProvavel = mapaErros.get(campo.id) ?? "Conceito Geral do Conteúdo";
-            // conclusão de baixa confiança aparece no detalhe, mas não conta como lacuna
-            if (conclusoes.get(campo.id)?.confianca !== "baixa") {
-              errosAlunoPorCausa.set(erroProvavel, (errosAlunoPorCausa.get(erroProvavel) ?? 0) + 1);
+            const confianca = conclusoes.get(campo.id)?.confianca ?? null;
+            errosDoAluno.push({ causa: erroProvavel, confianca });
+            // só evidência forte entra na contagem da turma; média e baixa ficam no detalhe
+            if (contaComoLacuna(confianca)) {
               lacunasGerais[erroProvavel] = (lacunasGerais[erroProvavel] || 0) + 1;
             }
           }
@@ -551,10 +564,8 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
       });
 
       const porcentagem = totalCampos > 0 ? Math.round((totalAcertos / totalCampos) * 100) : 0;
-      const lacunasConfirmadas = agruparCausasRaiz(
-        errosAlunoPorCausa.entries(),
-        MINIMO_ERROS_CAUSA_RAIZ
-      ).map((item) => item.causaRaiz);
+      const { confirmadas: lacunasConfirmadas, suspeitas } = classificarLacunas(errosDoAluno, MINIMO_ERROS_CAUSA_RAIZ);
+      suspeitas.forEach((s) => (suspeitasGerais[s] = (suspeitasGerais[s] || 0) + 1));
 
       return {
         aluno: {
@@ -570,6 +581,7 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
         totalAcertos,
         porcentagemAcerto: porcentagem,
         lacunasIdentificadas: lacunasConfirmadas,
+        suspeitas,
       };
     });
 
@@ -584,6 +596,7 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
       dataGeracao: new Date().toISOString(),
       alunos: alunosAnalise,
       lacunasGeraisTurma: lacunasGerais,
+      suspeitasGeraisTurma: suspeitasGerais,
     };
 
     return { ok: true, relatorio };
@@ -731,7 +744,7 @@ export async function obterFeedbackAluno(avaliacaoId: string): Promise<{
     const conclusoes = conclusoesPorCampo(respostaRes.rows[0].diagnostico);
     let totalCampos = 0;
     let totalAcertos = 0;
-    const errosAlunoPorCausa = new Map<string, number>();
+    const errosDoAluno: Array<{ causa: string; confianca: Confianca | null }> = [];
 
     const questoesFeedback: FeedbackQuestaoAluno[] = questoes.map((q, qIndex) => {
       const mapaErros = new Map<string, string>();
@@ -750,9 +763,7 @@ export async function obterFeedbackAluno(avaliacaoId: string): Promise<{
           totalAcertos++;
         } else {
           causaRaiz = mapaErros.get(c.id) ?? "Conceito Geral";
-          if (conclusoes.get(c.id)?.confianca !== "baixa") {
-            errosAlunoPorCausa.set(causaRaiz, (errosAlunoPorCausa.get(causaRaiz) ?? 0) + 1);
-          }
+          errosDoAluno.push({ causa: causaRaiz, confianca: conclusoes.get(c.id)?.confianca ?? null });
         }
 
         return {
@@ -772,10 +783,7 @@ export async function obterFeedbackAluno(avaliacaoId: string): Promise<{
     });
 
     const porcentagem = totalCampos > 0 ? Math.round((totalAcertos / totalCampos) * 100) : 0;
-    const lacunasConfirmadas = agruparCausasRaiz(
-      errosAlunoPorCausa.entries(),
-      MINIMO_ERROS_CAUSA_RAIZ
-    ).map((item) => item.causaRaiz);
+    const lacunasConfirmadas = classificarLacunas(errosDoAluno, MINIMO_ERROS_CAUSA_RAIZ).confirmadas;
 
     return {
       ok: true,
