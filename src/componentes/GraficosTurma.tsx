@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { TrendingUp } from "lucide-react";
 import type { HistoricoTurma } from "@/app/actions/turmas";
 import { aproveitamentoPorPeriodo } from "@/src/lib/desempenho";
@@ -21,18 +21,14 @@ function Linha({
   x,
   cor,
   rotulo,
-  outra,
-  abaixoNoEmpate = false,
 }: {
   valores: (number | undefined)[];
   x: (i: number) => number;
   cor: string;
   rotulo: string;
-  outra?: (number | undefined)[]; // linha comparada: o rótulo vai para o lado oposto a ela
-  abaixoNoEmpate?: boolean;
 }) {
   const pontos = valores.flatMap((v, i) =>
-    v === undefined ? [] : [[x(i), y(v), v, (outra?.[i] ?? -1) > v || (abaixoNoEmpate && outra?.[i] === v)] as const]
+    v === undefined ? [] : [[x(i), y(v), v] as const]
   );
   if (pontos.length === 0) return null;
   return (
@@ -45,14 +41,14 @@ function Linha({
         strokeLinejoin="round"
         strokeLinecap="round"
       />
-      {pontos.map(([px, py, v, abaixo]) => (
+      {pontos.map(([px, py, v]) => (
         <g key={px}>
           <circle cx={px} cy={py} r={6} fill={cor} stroke="#0A2E4A" strokeWidth={2.5}>
             <title>{`${rotulo}: ${v}%`}</title>
           </circle>
           <text
             x={px}
-            y={abaixo ? py + 22 : py - 12}
+            y={py - 12}
             textAnchor="middle"
             className="fill-[#0A2E4A] text-[13px] font-extrabold"
           >
@@ -65,18 +61,28 @@ function Linha({
 }
 
 export default function GraficosTurma({ historico }: Props) {
-  const [alunoId, setAlunoId] = useState<number | null>(null);
-  const comRespostas = historico.alunos.filter((aluno) => aluno.avaliacoes.length > 0);
-  const alunoSelecionado = historico.alunos.find((aluno) => aluno.id === alunoId) ?? null;
-
   const turma = useMemo(
     () => aproveitamentoPorPeriodo(historico.alunos.flatMap((aluno) => aluno.avaliacoes)),
     [historico]
   );
   const periodos = [...turma.keys()].slice(-MAXIMO_PERIODOS);
-  const aluno = alunoSelecionado ? aproveitamentoPorPeriodo(alunoSelecionado.avaliacoes) : null;
   const valoresTurma = periodos.map((chave) => turma.get(chave));
-  const valoresAluno = aluno ? periodos.map((chave) => aluno.get(chave)) : undefined;
+  const valores = periodos.map((chave) => turma.get(chave) as number);
+  const ultimo = valores.at(-1) ?? 0;
+  const variacao = valores.length > 1 ? ultimo - valores[valores.length - 2] : null;
+  const melhor = valores.length ? Math.max(...valores) : 0;
+  const chaveMelhor = periodos[valores.lastIndexOf(melhor)];
+  const naMeta = valores.filter((v) => v >= META).length;
+  const estatisticas = [
+    {
+      rotulo: "Último bimestre",
+      valor: `${ultimo}%`,
+      detalhe:
+        variacao === null ? "primeiro registro" : `${variacao > 0 ? "+" : ""}${variacao} p.p. vs. anterior`,
+    },
+    { rotulo: "Melhor bimestre", valor: `${melhor}%`, detalhe: chaveMelhor ? `${chaveMelhor.split("-")[1]}º bim ${chaveMelhor.split("-")[0]}` : "" },
+    { rotulo: "Bimestres na meta", valor: `${naMeta} de ${valores.length}`, detalhe: `meta de ${META}%` },
+  ];
 
   const passo = periodos.length > 1 ? (R - L - 2 * RECUO) / (periodos.length - 1) : 0;
   const x = (i: number) => (periodos.length > 1 ? L + RECUO + passo * i : (L + R) / 2);
@@ -93,22 +99,6 @@ export default function GraficosTurma({ historico }: Props) {
             Aproveitamento da turma ao longo dos períodos letivos.
           </p>
         </div>
-        <label className="rounded-[14px] border-2 border-[#0A2E4A] bg-[#EBF5FF] px-3 py-2 shadow-[0_2px_0_0_#0A2E4A]">
-          <span className="sr-only">Comparar aluno</span>
-          <select
-            aria-label="Comparar aluno"
-            value={alunoId ?? ""}
-            onChange={(event) => setAlunoId(event.target.value ? Number(event.target.value) : null)}
-            className="max-w-[200px] cursor-pointer bg-transparent text-sm font-extrabold outline-none"
-          >
-            <option value="">Comparar com um aluno</option>
-            {comRespostas.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.nome}
-              </option>
-            ))}
-          </select>
-        </label>
       </div>
 
       {periodos.length === 0 ? (
@@ -154,24 +144,25 @@ export default function GraficosTurma({ historico }: Props) {
                 </g>
               );
             })}
-            <Linha valores={valoresTurma} outra={valoresAluno} x={x} cor="#4ECDC4" rotulo="Turma" />
-            {valoresAluno && alunoSelecionado && (
-              <Linha valores={valoresAluno} outra={valoresTurma} x={x} cor="#FF8A65" rotulo={alunoSelecionado.nome} abaixoNoEmpate />
-            )}
+            <Linha valores={valoresTurma} x={x} cor="#4ECDC4" rotulo="Turma" />
           </svg>
           <ul className="mt-2 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-bold text-[#0A2E4A]">
             <li className="flex items-center gap-2">
               <span className="h-2 w-7 rounded-full bg-[#4ECDC4] ring-2 ring-[#0A2E4A]" /> Média da turma
             </li>
-            {alunoSelecionado && (
-              <li className="flex items-center gap-2">
-                <span className="h-2 w-7 rounded-full bg-[#FF8A65] ring-2 ring-[#0A2E4A]" /> {alunoSelecionado.nome}
-              </li>
-            )}
             <li className="flex items-center gap-2">
               <span className="w-7 border-t-[3px] border-dashed border-[#FFC53D]" /> Meta ({META}%)
             </li>
           </ul>
+          <dl className="mt-4 grid grid-cols-3 gap-3">
+            {estatisticas.map((e) => (
+              <div key={e.rotulo} className="rounded-[14px] border-2 border-[#0A2E4A] bg-[#EBF5FF] px-3 py-2 shadow-[0_2px_0_0_#0A2E4A]">
+                <dt className="text-xs font-bold text-[#4A6B85]">{e.rotulo}</dt>
+                <dd className="font-sans text-xl font-extrabold">{e.valor}</dd>
+                <dd className="text-xs font-semibold text-[#4A6B85]">{e.detalhe}</dd>
+              </div>
+            ))}
+          </dl>
         </>
       )}
     </section>
