@@ -14,6 +14,8 @@ export interface MapeamentoErro {
   diagnostico?: NoDiagnostico;
   /** Respostas erradas típicas e o que cada uma revela (ex.: 2³ → "6" = multiplicou base e expoente). */
   errosComuns?: ErroComum[];
+  /** Perguntas geradas para pré-requisitos que a árvore não testa: assim a origem pode ser investigada. */
+  perguntasPrerequisito?: NoDiagnostico[];
 }
 
 export interface ErroComum {
@@ -48,6 +50,19 @@ export interface EstruturaQuestao {
   camposValidacao: CampoValidacao[];
   mapeamentoDeErros: MapeamentoErro[];
   publicadaNaComunidade?: boolean;
+}
+
+/** Questão como o aluno a recebe: sem gabarito nem mapa de erros (a correção é no servidor). */
+export type QuestaoSemGabarito = Pick<EstruturaQuestao, 'id' | 'enunciado'> & {
+  camposValidacao: Omit<CampoValidacao, 'respostaCorreta'>[];
+};
+
+export function semGabarito(q: EstruturaQuestao): QuestaoSemGabarito {
+  return {
+    id: q.id,
+    enunciado: q.enunciado,
+    camposValidacao: (q.camposValidacao ?? []).map(({ id, label, tipo }) => ({ id, label, tipo })),
+  };
 }
 
 export interface QuestaoComunidade {

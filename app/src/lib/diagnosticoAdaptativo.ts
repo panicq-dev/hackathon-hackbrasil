@@ -425,7 +425,7 @@ export function adicionarQuestao(
 ): EstadoDiagnostico {
   const ritmo = estado.ritmo ?? { questoes: [], diagnosticos: [] };
   const banco = (questao.mapeamentoDeErros ?? []).reduce(
-    (b, m) => juntarBanco(b, perguntasDaArvore(m.diagnostico)),
+    (b, m) => juntarBanco(b, [...perguntasDaArvore(m.diagnostico), ...(m.perguntasPrerequisito ?? []).flatMap((n) => perguntasDaArvore(n))]),
     estado.banco ?? []
   );
   const comBanco: EstadoDiagnostico = { ...estado, banco, memoria: estado.memoria ?? memoriaVazia() };
