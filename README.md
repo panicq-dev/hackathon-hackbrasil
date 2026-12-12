@@ -108,7 +108,7 @@ Se o banco de questões já tem questões bem votadas sobre o tema, elas são re
 
 ### 2. Durante a prova, o erro vira uma investigação
 
-O aluno erra uma etapa → o sistema trata o erro como **sintoma** e não como veredito. Várias causas competem para explicá-lo:
+Quando o aluno erra uma etapa, o sistema trata o erro como **sintoma**, não como veredito. Várias causas competem para explicá-lo:
 
 - **lacuna de conteúdo** (ex.: não sabe porcentagem);
 - **lacuna mais básica** (ex.: a dificuldade com porcentagem vem de divisão) — testada pelos pré-requisitos do catálogo;
@@ -190,7 +190,7 @@ Arquivos centrais, para quem está começando:
 | `src/lib/diagnosticoAdaptativo.ts` | A investigação das causas de cada erro |
 | `src/lib/relatorioAvaliacao.ts` | A correção e o relatório consolidado que o professor vê |
 | `src/lib/causasRaiz.ts` | O catálogo de dificuldades e a padronização dos nomes |
-| `src/lib/session.ts` | Login: cookie assinado com HMAC-SHA256 (chave do `SESSION_SECRET` ou derivada do `DATABASE_URL`), validade de 7 dias |
+| `src/lib/session.ts` | Login: cookie assinado com HMAC-SHA256 (chave do `SESSION_SECRET` ou derivada do `DATABASE_URL`), validade de 7 dias. Após 5 senhas erradas, o e-mail fica bloqueado por 15 minutos (`limiteTentativas.ts`) |
 
 **Regra de segurança importante:** tudo que é exportado de um arquivo `"use server"` vira um endpoint que qualquer pessoa
 pode chamar. Por isso toda action checa a sessão logo no início, e funções que não checam (como
@@ -203,8 +203,8 @@ pode chamar. Por isso toda action checa a sessão logo no início, e funções q
 ### Pré-requisitos
 
 - **Node.js 20** ou mais novo
-- **PostgreSQL** — recomendado: [Neon](https://neon.tech) (o plano gratuito basta)
-- **Chave da API do Groq** — crie em [console.groq.com](https://console.groq.com)
+- **PostgreSQL**; recomendado: [Neon](https://neon.tech) (o plano gratuito basta)
+- **Chave da API do Groq**: crie em [console.groq.com](https://console.groq.com)
 
 ### 1. Instalar as dependências
 
@@ -340,6 +340,3 @@ Se alterar o banco, rode `npm run db:migrate` apontando o `.env` para o banco de
 |---|---|---|
 | Professor | `m@m.com` | `Maria1010` |
 
----
-
-Feito com foco em inovação pedagógica e engenharia de software — HackBrasil 2026.

@@ -9,6 +9,7 @@ import {
   Perfil,
   UsuarioSessao,
 } from "@/src/lib/session";
+import { estaBloqueado, limparFalhas, registrarFalha } from "@/src/lib/limiteTentativas";
 
 export type DadosLogin = {
   perfil: Perfil;
@@ -51,6 +52,11 @@ export async function loginUsuario(d: DadosLogin): Promise<ResultadoLogin> {
       return { erro: MSG_CREDENCIAIS };
     }
 
+    const chaveLimite = `${d.perfil}:${email}`;
+    if (estaBloqueado(chaveLimite)) {
+      return { erro: "Muitas tentativas. Aguarde 15 minutos e tente de novo." };
+    }
+
     // aluno só entra se a conta e a turma estiverem ativas
     const consulta = d.perfil === "professor"
       ? `SELECT id, nome, email, senha_hash, avatar_id, NULL AS matricula, NULL AS turma_id
@@ -77,7 +83,11 @@ export async function loginUsuario(d: DadosLogin): Promise<ResultadoLogin> {
     const row = rows[0];
     // compara mesmo sem usuário (hash falso) para o tempo de resposta não revelar quais e-mails existem
     const senhaConfere = await bcrypt.compare(senha, row?.senha_hash ?? HASH_FALSO);
-    if (!row || !senhaConfere) return { erro: MSG_CREDENCIAIS };
+    if (!row || !senhaConfere) {
+      registrarFalha(chaveLimite);
+      return { erro: MSG_CREDENCIAIS };
+    }
+    limparFalhas(chaveLimite);
 
     const usuario: Omit<UsuarioSessao, "exp"> = {
       id: row.id,

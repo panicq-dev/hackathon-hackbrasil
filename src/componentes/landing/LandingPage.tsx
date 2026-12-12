@@ -323,6 +323,10 @@ export default function LandingPage() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 text-[15px] text-[#4A6B85]">
+                Alinhado à BNCC e ao Saeb: 397 relações de pré-requisito entre 163 conteúdos, ligados às 247 habilidades de Matemática do ensino
+                fundamental. Acesso direto: <a href="/demo" className="font-bold underline">iteach-hackbrasil.vercel.app/demo</a> (demo sem cadastro).
+              </p>
             </div>
             <Simulacao />
           </div>

@@ -19,7 +19,8 @@ Professores sabem quem errou uma questão, mas raramente sabem por quê. "Quest�
 
 ## Páginas
 - [Início](https://iteach-hackbrasil.vercel.app): apresentação do iTeach, como funciona e perguntas frequentes.
-- [Entrar](https://iteach-hackbrasil.vercel.app/login): acesso de professores e alunos. A landing page tem o botão "Ver demo do professor", que entra numa conta de demonstração sem cadastro.
+- [Entrar](https://iteach-hackbrasil.vercel.app/login): acesso de professores e alunos.
+- [Demo sem cadastro](https://iteach-hackbrasil.vercel.app/demo): entra direto no painel de um professor de demonstração, sem criar conta.
 - [Cadastro](https://iteach-hackbrasil.vercel.app/register): criação de conta de professor ou aluno.
 
 ## Fatos rápidos
@@ -28,5 +29,5 @@ Professores sabem quem errou uma questão, mas raramente sabem por quê. "Quest�
 - Idioma: português do Brasil
 - Disciplina: Matemática
 - Base curricular: BNCC e matrizes do Saeb
-- Preço: plano grátis (cerca de uma avaliação gerada a cada dois minutos); planos pagos para professores e escolas estão em definição, com preço pela geração de provas com IA. Aplicar e corrigir provas não usa IA.
+- Preço: gratuito hoje (plano grátis com cerca de uma avaliação gerada a cada dois minutos). Planos pagos futuros para professores e escolas estão em definição, cobrados pela geração de provas com IA; aplicar e corrigir provas não usa IA.
 - Origem: HackBrasil 2026

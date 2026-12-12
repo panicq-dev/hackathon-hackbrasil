@@ -97,7 +97,7 @@ export default function Register() {
   }
 
   return (
-    <div
+    <main
       className="relative flex min-h-screen flex-1 flex-col items-center justify-center overflow-hidden bg-[#F4FAFF]
         bg-[image:radial-gradient(circle_at_12%_8%,#BFE3F7_0%,transparent_42%),radial-gradient(circle_at_88%_92%,#C6EFE9_0%,transparent_40%),radial-gradient(circle_at_78%_12%,#FFEFC2_0%,transparent_30%)]
         px-4 py-12 font-sans text-[#0A2E4A]"
@@ -379,6 +379,6 @@ export default function Register() {
 
         </div>
       </form>
-    </div>
+    </main>
   );
 }
