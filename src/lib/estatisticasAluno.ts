@@ -87,10 +87,13 @@ export type PontoEvolucaoTurma = {
 /** Aluno × habilidade (causa raiz testada pelo campo): % de acertos, null sem tentativas. */
 export type MapaHabilidades = {
   habilidades: string[];
+  /** true quando as colunas vêm de avaliações dos últimos 7 dias; false = as mais recentes que houver. */
+  daSemana: boolean;
   alunos: { id: number; nome: string; valores: (number | null)[] }[];
 };
 
 export const MAXIMO_HABILIDADES_MAPA = 6;
+const SETE_DIAS_MS = 7 * 24 * 60 * 60 * 1000;
 
 export type DificuldadesTurma = {
   causasRaiz: CausaRaizEstatistica[];
@@ -262,7 +265,8 @@ export function calcularEstatisticasAluno(
 export function calcularDificuldadesTurma(
   alunos: AlunoParaDesempenho[],
   avaliacoes: AvaliacaoParaDesempenho[],
-  respostas: RespostaParaDesempenho[]
+  respostas: RespostaParaDesempenho[],
+  agora: Date = new Date()
 ): DificuldadesTurma {
   const errosPorCausa = new Map<string, number>();
   const questoes = new Map<string, QuestaoCriticaTurma>();
@@ -270,6 +274,7 @@ export function calcularDificuldadesTurma(
   // chave `${alunoId}|${habilidade}` → [acertos, tentativas]
   const porAlunoHabilidade = new Map<string, [number, number]>();
   const tentativasPorHabilidade = new Map<string, number>();
+  const ultimaAvaliacaoPorHabilidade = new Map<string, number>();
 
   for (const resposta of respostas) {
     const avaliacao = avaliacoesPorId.get(resposta.avaliacaoId);
@@ -323,13 +328,28 @@ export function calcularDificuldadesTurma(
     .filter((item): item is PontoEvolucaoTurma => item.percentual !== null)
     .sort((a, b) => new Date(a.criadoEm).getTime() - new Date(b.criadoEm).getTime());
 
-  const habilidades = [...tentativasPorHabilidade]
+  // Data da avaliação mais recente que mapeia cada habilidade, respondida ou não.
+  for (const avaliacao of avaliacoes) {
+    const data = new Date(avaliacao.criadoEm).getTime();
+    for (const { questao, campo } of listarCampos(avaliacao.questoes)) {
+      const habilidade = obterCausaRaiz(questao, campo.id);
+      if (data > (ultimaAvaliacaoPorHabilidade.get(habilidade) ?? 0)) ultimaAvaliacaoPorHabilidade.set(habilidade, data);
+    }
+  }
+
+  // Colunas: habilidades mapeadas nos últimos 7 dias; sem nenhuma, as mais recentes que houver.
+  const candidatas = [...ultimaAvaliacaoPorHabilidade.keys()]
+    .map((habilidade) => [habilidade, tentativasPorHabilidade.get(habilidade) ?? 0] as const)
     .filter(([habilidade]) => habilidade !== CAUSA_GERAL) // rótulo de campo sem pré-requisito: não é habilidade
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"))
+    .map(([habilidade, tentativas]) => ({ habilidade, tentativas, ultima: ultimaAvaliacaoPorHabilidade.get(habilidade)! }))
+    .sort((a, b) => b.ultima - a.ultima || b.tentativas - a.tentativas || a.habilidade.localeCompare(b.habilidade, "pt-BR"));
+  const daSemana = candidatas.filter((item) => item.ultima >= agora.getTime() - SETE_DIAS_MS);
+  const habilidades = (daSemana.length > 0 ? daSemana : candidatas)
     .slice(0, MAXIMO_HABILIDADES_MAPA)
-    .map(([habilidade]) => habilidade);
+    .map((item) => item.habilidade);
   const mapaHabilidades: MapaHabilidades = {
     habilidades,
+    daSemana: daSemana.length > 0,
     alunos: alunos.map((aluno) => ({
       id: aluno.id,
       nome: aluno.nome,
@@ -347,5 +367,84 @@ export function calcularDificuldadesTurma(
       .filter((item) => item.totalErros > 0)
       .sort((a, b) => b.percentualErros - a.percentualErros || b.totalErros - a.totalErros),
     evolucao,
+  };
+}
+export type CampoDetalhado = {
+  id: string;
+  label: string;
+  tipo: CampoValidacao["tipo"];
+  respostaEsperada: string | number;
+  causaRaiz: string;
+  totalRespostas: number;
+  totalAcertos: number;
+  percentual: number | null;
+  /** Respostas erradas mais frequentes da turma ("" = em branco). */
+  errosFrequentes: { resposta: string; total: number }[];
+  respostaAluno?: string | number | null;
+  acertouAluno?: boolean;
+};
+
+export type QuestaoDetalhada = {
+  avaliacaoId: string;
+  criadoEm: string;
+  numeroQuestao: number;
+  totalQuestoes: number;
+  enunciado: string;
+  alunoRespondeu: boolean | null; // null quando não há aluno em foco
+  campos: CampoDetalhado[];
+};
+
+/** Uma questão inteira com o resultado da turma por campo e, opcionalmente, a resposta de um aluno. */
+export function detalharQuestao(
+  avaliacao: AvaliacaoParaDesempenho,
+  numeroQuestao: number,
+  respostas: RespostaParaDesempenho[],
+  alunoId: number | null = null
+): QuestaoDetalhada | null {
+  const questao = avaliacao.questoes[numeroQuestao - 1];
+  if (!questao) return null;
+
+  const respostasDaAvaliacao = respostas.filter((resposta) => resposta.avaliacaoId === avaliacao.id);
+  const doAluno = alunoId === null ? undefined : respostasDaAvaliacao.find((resposta) => resposta.alunoId === alunoId);
+
+  const campos = (Array.isArray(questao.camposValidacao) ? questao.camposValidacao : []).map((campo): CampoDetalhado => {
+    let totalAcertos = 0;
+    const erros = new Map<string, number>();
+    for (const resposta of respostasDaAvaliacao) {
+      const dada = resposta.respostas[campo.id] ?? null;
+      if (verificarAcerto(campo.respostaCorreta, dada)) {
+        totalAcertos++;
+      } else {
+        const texto = dada === null ? "" : String(dada).trim();
+        erros.set(texto, (erros.get(texto) ?? 0) + 1);
+      }
+    }
+    const total = respostasDaAvaliacao.length;
+    const respostaAluno = doAluno ? doAluno.respostas[campo.id] ?? null : undefined;
+    return {
+      id: campo.id,
+      label: campo.label.trim() || `Campo ${campo.id}`,
+      tipo: campo.tipo,
+      respostaEsperada: campo.respostaCorreta,
+      causaRaiz: obterCausaRaiz(questao, campo.id),
+      totalRespostas: total,
+      totalAcertos,
+      percentual: total > 0 ? Math.round((totalAcertos / total) * 100) : null,
+      errosFrequentes: [...erros]
+        .map(([resposta, totalErros]) => ({ resposta, total: totalErros }))
+        .sort((a, b) => b.total - a.total || a.resposta.localeCompare(b.resposta))
+        .slice(0, 3),
+      ...(doAluno ? { respostaAluno, acertouAluno: verificarAcerto(campo.respostaCorreta, respostaAluno ?? null) } : {}),
+    };
+  });
+
+  return {
+    avaliacaoId: avaliacao.id,
+    criadoEm: avaliacao.criadoEm,
+    numeroQuestao,
+    totalQuestoes: avaliacao.questoes.length,
+    enunciado: questao.enunciado,
+    alunoRespondeu: alunoId === null ? null : Boolean(doAluno),
+    campos,
   };
 }

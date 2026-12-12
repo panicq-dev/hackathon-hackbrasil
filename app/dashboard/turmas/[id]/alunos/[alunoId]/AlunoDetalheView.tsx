@@ -16,6 +16,7 @@ import {
 import { gerarInsightsAluno, obterEstatisticasDoAluno } from "@/app/actions/alunos";
 import type { InsightsAluno } from "@/src/lib/insightsPedagogicos";
 import DashboardChrome from "@/src/componentes/DashboardChrome";
+import CartaoQuestaoRevisar from "@/src/componentes/CartaoQuestaoRevisar";
 import type { UsuarioSessao } from "@/src/lib/session";
 import type { EstatisticasAluno } from "@/src/lib/estatisticasAluno";
 
@@ -26,6 +27,8 @@ type Props = {
   anoInicial: number;
   bimestreInicial: number | null;
 };
+
+const QUESTOES_NA_PREVIA = 4;
 
 const BIMESTRES = [
   { valor: 1, nome: "1º bimestre (jan–mar)" },
@@ -516,27 +519,23 @@ export default function AlunoDetalheView({
               {!estatisticas.questoesCriticas.length ? (
                 <p className="rounded-2xl bg-[#D1F2D9]/60 p-5 text-sm font-semibold">Não há respostas incorretas nas avaliações respondidas deste período.</p>
               ) : (
-                <ul className="grid gap-3 md:grid-cols-2">
-                  {estatisticas.questoesCriticas.map((questao, indice) => (
-                    <li key={`${questao.avaliacaoId}-${questao.campoId}-${indice}`} className="rounded-[20px] border-2 border-[#0A2E4A]/20 bg-[#FFF9ED] p-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold"><span>Avaliação {formatarData(questao.criadoEm)} · Questão {questao.numeroQuestao}</span><span className="rounded-full bg-[#FFE3E3] px-2 py-1">{questao.causaRaiz}</span></div>
-                      <p className="mt-2 text-sm font-bold">{questao.enunciado}</p>
-                      <p className="mt-1 text-xs font-semibold text-[#4A6B85]">{questao.campoLabel}</p>
-                      <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                        <p className="min-w-0 overflow-hidden rounded-xl bg-white p-2 text-xs">
-                          <span className="block font-extrabold text-[#4A6B85]">Resposta dada</span>
-                          <span className="block break-all font-bold">
-                            {questao.respostaDada === null || String(questao.respostaDada).trim() === "" ? "Em branco" : String(questao.respostaDada)}
-                          </span>
-                        </p>
-                        <p className="min-w-0 overflow-hidden rounded-xl bg-[#D1F2D9]/70 p-2 text-xs">
-                          <span className="block font-extrabold text-[#4A6B85]">Resposta esperada</span>
-                          <span className="block break-all font-bold">{questao.respostaEsperada}</span>
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                <>
+                  <ul className="grid gap-3 md:grid-cols-2">
+                    {estatisticas.questoesCriticas.slice(0, QUESTOES_NA_PREVIA).map((questao, indice) => (
+                      <li key={`${questao.avaliacaoId}-${questao.campoId}-${indice}`}>
+                        <CartaoQuestaoRevisar questao={questao} turmaId={turmaId} alunoId={Number(alunoId)} />
+                      </li>
+                    ))}
+                  </ul>
+                  {estatisticas.questoesCriticas.length > QUESTOES_NA_PREVIA && (
+                    <Link
+                      href={`/dashboard/turmas/${encodeURIComponent(turmaId)}/alunos/${alunoId}/questoes?ano=${ano}&bimestre=${bimestre ?? "ano"}`}
+                      className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-[14px] border-2 border-[#0A2E4A] bg-[#FFC53D] px-5 py-2.5 font-sans text-sm font-extrabold shadow-[0_3px_0_0_#0A2E4A] transition hover:brightness-105 active:translate-y-0.5"
+                    >
+                      Ver todas as {estatisticas.questoesCriticas.length} questões
+                    </Link>
+                  )}
+                </>
               )}
             </section>
 

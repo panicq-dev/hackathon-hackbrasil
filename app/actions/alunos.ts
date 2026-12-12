@@ -7,8 +7,10 @@ import { periodoLetivoValido } from "@/src/lib/desempenho";
 import {
   calcularDificuldadesTurma,
   calcularEstatisticasAluno,
+  detalharQuestao,
   DificuldadesTurma,
   EstatisticasAluno,
+  QuestaoDetalhada,
 } from "@/src/lib/estatisticasAluno";
 import { avisoDeFalha, FalhaJson, obterJsonCompleto } from "@/src/lib/groqJson";
 import { criarPromptInsightsAluno } from "@/src/lib/insightsPedagogicos";
@@ -97,6 +99,50 @@ export async function obterDificuldadesDaTurma(
   } catch (erro) {
     console.error("Erro ao obter dificuldades da turma:", erro);
     return { erro: "Não foi possível carregar as dificuldades da turma." };
+  }
+}
+
+export type ResultadoQuestaoDetalhada = {
+  ok?: boolean;
+  erro?: string;
+  turma?: { id: string; nome: string };
+  aluno?: { id: number; nome: string };
+  questao?: QuestaoDetalhada;
+};
+
+/** Questão inteira de uma avaliação da turma; com alunoId, inclui a resposta desse aluno. */
+export async function obterQuestaoDetalhada(
+  turmaId: string,
+  avaliacaoId: string,
+  numeroQuestao: number,
+  alunoId: number | null
+): Promise<ResultadoQuestaoDetalhada> {
+  try {
+    const sessao = await exigirSessao("professor");
+    if (!turmaId.trim() || !avaliacaoId.trim() || !Number.isInteger(numeroQuestao) || numeroQuestao < 1) {
+      return { erro: "Questão inválida." };
+    }
+    if (alunoId !== null && (!Number.isInteger(alunoId) || alunoId < 1)) return { erro: "Aluno inválido." };
+
+    const dados = await carregarDadosTurma(Number(sessao.id), turmaId, null, null);
+    if (!dados) return { erro: "Turma não encontrada ou acesso não autorizado." };
+    const avaliacao = dados.avaliacoes.find((item) => item.id === avaliacaoId);
+    if (!avaliacao) return { erro: "Avaliação não encontrada nesta turma." };
+    const aluno = alunoId === null ? undefined : dados.alunos.find((item) => item.id === alunoId);
+    if (alunoId !== null && !aluno) return { erro: "Aluno não encontrado nesta turma." };
+
+    const questao = detalharQuestao(avaliacao, numeroQuestao, dados.respostas, alunoId);
+    if (!questao) return { erro: "Questão não encontrada nesta avaliação." };
+
+    return {
+      ok: true,
+      turma: dados.turma,
+      aluno: aluno ? { id: aluno.id, nome: aluno.nome } : undefined,
+      questao,
+    };
+  } catch (erro) {
+    console.error("Erro ao carregar a questão:", erro);
+    return { erro: "Não foi possível carregar a questão." };
   }
 }
 
