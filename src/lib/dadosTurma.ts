@@ -25,11 +25,11 @@ function normalizarQuestoes(conteudo: { questoes?: EstruturaQuestao[] } | string
 export async function carregarDadosTurma(
   professorId: number,
   turmaId: string,
-  ano: number,
+  ano: number | null, // null = todos os anos (histórico)
   bimestre: number | null
 ): Promise<DadosTurma | null> {
   if (!Number.isInteger(professorId) || !turmaId.trim()) return null;
-  if (!Number.isInteger(ano) || ano < 2000 || ano > 9999) {
+  if (ano !== null && (!Number.isInteger(ano) || ano < 2000 || ano > 9999)) {
     throw new Error("Ano letivo inválido.");
   }
   if (bimestre !== null && ![1, 2, 3, 4].includes(bimestre)) {
@@ -68,11 +68,11 @@ export async function carregarDadosTurma(
   const anosDisponiveis = Array.from(new Set(
     todasAvaliacoes.map((avaliacao) => obterPeriodoLetivo(avaliacao.criadoEm).ano)
   )).sort((a, b) => b - a);
-  if (!anosDisponiveis.includes(ano)) anosDisponiveis.unshift(ano);
+  if (ano !== null && !anosDisponiveis.includes(ano)) anosDisponiveis.unshift(ano);
 
   const avaliacoes = todasAvaliacoes.filter((avaliacao) => {
     const periodo = obterPeriodoLetivo(avaliacao.criadoEm);
-    return periodo.ano === ano && (bimestre === null || periodo.bimestre === bimestre);
+    return (ano === null || periodo.ano === ano) && (bimestre === null || periodo.bimestre === bimestre);
   });
   const idsAvaliacoes = avaliacoes.map((avaliacao) => avaliacao.id);
   const idsAlunos = alunosRes.rows.map((aluno) => aluno.id);

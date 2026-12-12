@@ -231,3 +231,23 @@ export function calcularDesempenhoTurma<A extends AlunoParaDesempenho>(
     precisamDeApoio: alunosCalculados.filter((aluno) => aluno.faixa === "apoio").length,
   };
 }
+
+/** Chave ordenável de um período letivo, ex.: "2026-3". */
+export const chavePeriodo = (periodo: PeriodoLetivo) => `${periodo.ano}-${periodo.bimestre}`;
+
+/** Aproveitamento por período letivo, ponderado pelos campos. Períodos sem campos ficam de fora. */
+export function aproveitamentoPorPeriodo(
+  resultados: Pick<ResultadoAvaliacaoAluno, "criadoEm" | "totalAcertos" | "totalCampos">[]
+): Map<string, number> {
+  const somas = new Map<string, [number, number]>();
+  for (const resultado of resultados) {
+    const chave = chavePeriodo(obterPeriodoLetivo(resultado.criadoEm));
+    const [acertos, campos] = somas.get(chave) ?? [0, 0];
+    somas.set(chave, [acertos + resultado.totalAcertos, campos + resultado.totalCampos]);
+  }
+  const resultado = new Map<string, number>();
+  for (const [chave, [acertos, campos]] of [...somas].sort(([a], [b]) => a.localeCompare(b))) {
+    if (campos > 0) resultado.set(chave, Math.round((acertos / campos) * 100));
+  }
+  return resultado;
+}

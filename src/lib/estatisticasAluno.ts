@@ -13,7 +13,7 @@ import {
   MINIMO_ERROS_CAUSA_RAIZ,
 } from "./causasRaiz";
 
-const CAUSA_GERAL = "Conceito geral do conteúdo";
+export const CAUSA_GERAL = "Conceito geral do conteúdo";
 
 export type CausaRaizEstatistica = {
   causaRaiz: string;
@@ -84,8 +84,17 @@ export type PontoEvolucaoTurma = {
   percentual: number;
 };
 
+/** Aluno × habilidade (causa raiz testada pelo campo): % de acertos, null sem tentativas. */
+export type MapaHabilidades = {
+  habilidades: string[];
+  alunos: { id: number; nome: string; valores: (number | null)[] }[];
+};
+
+export const MAXIMO_HABILIDADES_MAPA = 6;
+
 export type DificuldadesTurma = {
   causasRaiz: CausaRaizEstatistica[];
+  mapaHabilidades: MapaHabilidades;
   questoesCriticas: QuestaoCriticaTurma[];
   evolucao: PontoEvolucaoTurma[];
 };
@@ -258,6 +267,9 @@ export function calcularDificuldadesTurma(
   const errosPorCausa = new Map<string, number>();
   const questoes = new Map<string, QuestaoCriticaTurma>();
   const avaliacoesPorId = new Map(avaliacoes.map((avaliacao) => [avaliacao.id, avaliacao]));
+  // chave `${alunoId}|${habilidade}` → [acertos, tentativas]
+  const porAlunoHabilidade = new Map<string, [number, number]>();
+  const tentativasPorHabilidade = new Map<string, number>();
 
   for (const resposta of respostas) {
     const avaliacao = avaliacoesPorId.get(resposta.avaliacaoId);
@@ -265,6 +277,12 @@ export function calcularDificuldadesTurma(
 
     for (const { questao, numeroQuestao, campo } of listarCampos(avaliacao.questoes)) {
       const respostaDada = resposta.respostas[campo.id] ?? null;
+      const habilidade = obterCausaRaiz(questao, campo.id);
+      const celula = porAlunoHabilidade.get(`${resposta.alunoId}|${habilidade}`) ?? [0, 0];
+      celula[1]++;
+      if (verificarAcerto(campo.respostaCorreta, respostaDada)) celula[0]++;
+      porAlunoHabilidade.set(`${resposta.alunoId}|${habilidade}`, celula);
+      tentativasPorHabilidade.set(habilidade, (tentativasPorHabilidade.get(habilidade) ?? 0) + 1);
       const chaveQuestao = `${avaliacao.id}:${numeroQuestao}`;
       const item = questoes.get(chaveQuestao) ?? {
         avaliacaoId: avaliacao.id,
@@ -305,8 +323,26 @@ export function calcularDificuldadesTurma(
     .filter((item): item is PontoEvolucaoTurma => item.percentual !== null)
     .sort((a, b) => new Date(a.criadoEm).getTime() - new Date(b.criadoEm).getTime());
 
+  const habilidades = [...tentativasPorHabilidade]
+    .filter(([habilidade]) => habilidade !== CAUSA_GERAL) // rótulo de campo sem pré-requisito: não é habilidade
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"))
+    .slice(0, MAXIMO_HABILIDADES_MAPA)
+    .map(([habilidade]) => habilidade);
+  const mapaHabilidades: MapaHabilidades = {
+    habilidades,
+    alunos: alunos.map((aluno) => ({
+      id: aluno.id,
+      nome: aluno.nome,
+      valores: habilidades.map((habilidade) => {
+        const celula = porAlunoHabilidade.get(`${aluno.id}|${habilidade}`);
+        return celula ? Math.round((celula[0] / celula[1]) * 100) : null;
+      }),
+    })),
+  };
+
   return {
     causasRaiz: calcularRankingCausas(errosPorCausa),
+    mapaHabilidades,
     questoesCriticas: Array.from(questoes.values())
       .filter((item) => item.totalErros > 0)
       .sort((a, b) => b.percentualErros - a.percentualErros || b.totalErros - a.totalErros),

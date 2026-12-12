@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "stryker run",
-    "db:migrate": "node scripts/apply-lixeira-migration.mjs"
+    "db:migrate": "node scripts/apply-lixeira-migration.mjs",
+    "db:historico": "node scripts/gerar-historico-turmas.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

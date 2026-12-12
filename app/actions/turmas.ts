@@ -58,6 +58,32 @@ export async function obterDesempenhoDaTurma(
   }
 }
 
+export type HistoricoTurma = {
+  alunos: { id: number; nome: string; avaliacoes: AlunoComDesempenho["avaliacoes"] }[];
+};
+
+/** Resultados de todas as avaliações da turma, de todos os anos, para o gráfico por período. */
+export async function obterHistoricoDaTurma(
+  turmaId: string
+): Promise<{ ok?: boolean; erro?: string; historico?: HistoricoTurma }> {
+  try {
+    const sessao = await exigirSessao("professor");
+    if (!turmaId.trim()) return { erro: "Turma inválida." };
+
+    const dados = await carregarDadosTurma(Number(sessao.id), turmaId, null, null);
+    if (!dados) return { erro: "Turma não encontrada ou acesso não autorizado." };
+
+    const { alunos } = calcularDesempenhoTurma(dados.alunos, dados.avaliacoes, dados.respostas);
+    return {
+      ok: true,
+      historico: { alunos: alunos.map(({ id, nome, avaliacoes }) => ({ id, nome, avaliacoes })) },
+    };
+  } catch (e: unknown) {
+    console.error("Erro ao carregar histórico da turma:", e);
+    return { erro: "Não foi possível carregar o histórico da turma." };
+  }
+}
+
 export async function criarTurma(nome: string): Promise<{
   ok?: boolean;
   erro?: string;

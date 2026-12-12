@@ -1,11 +1,25 @@
 import { describe, it, expect } from "vitest";
 import {
+  aproveitamentoPorPeriodo,
   calcularDesempenhoTurma,
   obterPeriodoLetivo,
   verificarAcerto,
 } from "./desempenho";
 
 describe("desempenho", () => {
+  describe("aproveitamentoPorPeriodo", () => {
+    it("agrupa por ano e bimestre, ponderando pelos campos, em ordem cronológica", () => {
+      expect([
+        ...aproveitamentoPorPeriodo([
+          { criadoEm: "2026-02-10T12:00:00.000Z", totalAcertos: 1, totalCampos: 4 },
+          { criadoEm: "2025-08-10T12:00:00.000Z", totalAcertos: 3, totalCampos: 4 },
+          { criadoEm: "2026-03-10T12:00:00.000Z", totalAcertos: 4, totalCampos: 4 },
+          { criadoEm: "2026-11-10T12:00:00.000Z", totalAcertos: 0, totalCampos: 0 },
+        ]),
+      ]).toEqual([["2025-3", 75], ["2026-1", 63]]);
+    });
+  });
+
   describe("obterPeriodoLetivo", () => {
     it("divide o ano em quatro bimestres no fuso letivo brasileiro", () => {
       expect(obterPeriodoLetivo("2026-03-01T03:00:00.000Z")).toEqual({
