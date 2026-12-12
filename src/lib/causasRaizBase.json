@@ -117,6 +117,118 @@
    "EF08MA03"
   ]
  },
+ "conteudos": {
+  "OPER_BASICAS": [
+   "N09",
+   "N10",
+   "N11",
+   "N14",
+   "N15",
+   "N16",
+   "N19"
+  ],
+  "REGRA_SINAIS": [
+   "N44",
+   "N45"
+  ],
+  "FRAC_SOMA": [
+   "N31"
+  ],
+  "FRAC_MULT": [
+   "N30",
+   "N32"
+  ],
+  "FRAC_DIV": [
+   "N32"
+  ],
+  "DECIMAIS": [
+   "N28",
+   "N29"
+  ],
+  "RAZAO_PROP": [
+   "A09",
+   "N33"
+  ],
+  "REGRA_TRES": [
+   "A14",
+   "A26"
+  ],
+  "PORCENTAGEM": [
+   "N34",
+   "N35",
+   "N36"
+  ],
+  "JUROS_COMPOSTOS": [
+   "N37"
+  ],
+  "EQ_1GRAU": [
+   "A15"
+  ],
+  "EQ_2GRAU": [
+   "A20",
+   "A22"
+  ],
+  "SISTEMAS": [
+   "A19"
+  ],
+  "FUNC_AFIM": [
+   "A24"
+  ],
+  "GRAFICO": [
+   "E08",
+   "E09",
+   "E11",
+   "E12",
+   "E17",
+   "E24"
+  ],
+  "POTENCIACAO": [
+   "N41",
+   "N47"
+  ],
+  "RADICIACAO": [
+   "N49"
+  ],
+  "FATORACAO": [
+   "A21"
+  ],
+  "PITAGORAS": [
+   "G33"
+  ],
+  "SEMELHANCA": [
+   "G31"
+  ],
+  "AREA": [
+   "M16",
+   "M17"
+  ],
+  "PERIMETRO": [
+   "M13"
+  ],
+  "VOLUME": [
+   "M19",
+   "M20",
+   "M22"
+  ],
+  "UNIDADES": [
+   "M06",
+   "M21",
+   "M26"
+  ],
+  "ESTATISTICA": [
+   "E18",
+   "E19"
+  ],
+  "PROBABILIDADE": [
+   "E03",
+   "E04",
+   "E05",
+   "E06"
+  ],
+  "COMBINATORIA": [
+   "N20"
+  ]
+ },
  "saeb": {
   "OPER_BASICAS": [
    "5N1.5",
@@ -286,6 +398,9 @@
   ]
  },
  "prerequisitos": {
+  "REGRA_SINAIS": [
+   "OPER_BASICAS"
+  ],
   "FRAC_MULT": [
    "DECIMAIS",
    "FRAC_SOMA",
@@ -313,7 +428,7 @@
    "REGRA_SINAIS"
   ],
   "EQ_2GRAU": [
-   "EQ_1GRAU",
+   "FATORACAO",
    "RADICIACAO"
   ],
   "SISTEMAS": [
@@ -333,7 +448,7 @@
    "POTENCIACAO"
   ],
   "FATORACAO": [
-   "EQ_2GRAU"
+   "EQ_1GRAU"
   ],
   "PITAGORAS": [
    "RADICIACAO",
@@ -344,7 +459,7 @@
    "RAZAO_PROP"
   ],
   "AREA": [
-   "DECIMAIS"
+   "POTENCIACAO"
   ],
   "PERIMETRO": [
    "OPER_BASICAS"
@@ -355,7 +470,6 @@
   "UNIDADES": [
    "FRAC_DIV",
    "PERIMETRO",
-   "POTENCIACAO",
    "VOLUME"
   ],
   "ESTATISTICA": [
@@ -388,5 +502,1445 @@
   "DISCRIMINANTE",
   "FUNC_QUAD",
   "JUROS_SIMPLES"
- ]
+ ],
+ "evidencias": {
+  "REGRA_SINAIS": {
+   "OPER_BASICAS": {
+    "habilidades": [],
+    "conteudos": [
+     [
+      "N11",
+      "N45",
+      "Os cálculos dos módulos são de naturais."
+     ]
+    ]
+   }
+  },
+  "FRAC_MULT": {
+   "DECIMAIS": {
+    "habilidades": [
+     [
+      "EF06MA11",
+      "EF07MA11",
+      "Operações com decimais."
+     ]
+    ],
+    "conteudos": []
+   },
+   "FRAC_SOMA": {
+    "habilidades": [
+     [
+      "EF06MA10",
+      "EF07MA11",
+      "Adição e subtração de frações."
+     ]
+    ],
+    "conteudos": []
+   },
+   "REGRA_SINAIS": {
+    "habilidades": [
+     [
+      "EF07MA04",
+      "EF07MA11",
+      "Regras de sinais vêm dos inteiros."
+     ]
+    ],
+    "conteudos": []
+   }
+  },
+  "FRAC_DIV": {
+   "FRAC_MULT": {
+    "habilidades": [
+     [
+      "EF06MA09",
+      "EF07MA11",
+      "Fração de fração estende fração de uma quantidade."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N30",
+      "N32",
+      "Fração de fração estende fração de uma quantidade."
+     ]
+    ]
+   }
+  },
+  "DECIMAIS": {
+   "OPER_BASICAS": {
+    "habilidades": [
+     [
+      "EF04MA03",
+      "EF05MA07",
+      "O algoritmo é o mesmo dos naturais."
+     ],
+     [
+      "EF04MA03",
+      "EF05MA08",
+      "Os algoritmos envolvem subtrações e adições intermediárias."
+     ],
+     [
+      "EF04MA03",
+      "EF06MA11",
+      "O algoritmo é o mesmo dos naturais."
+     ],
+     [
+      "EF04MA06",
+      "EF05MA08",
+      "Progressão de 'Algoritmos da multiplicação e da divisão': o que é trabalhado no 4º ano é retomado e ampliado no 5º ano. Os algoritmos são os dos naturais."
+     ],
+     [
+      "EF04MA06",
+      "EF06MA11",
+      "Os algoritmos são os dos naturais."
+     ],
+     [
+      "EF04MA07",
+      "EF05MA08",
+      "Progressão de 'Algoritmos da multiplicação e da divisão': o que é trabalhado no 4º ano é retomado e ampliado no 5º ano. Os algoritmos são os dos naturais."
+     ],
+     [
+      "EF04MA07",
+      "EF06MA11",
+      "Os algoritmos são os dos naturais."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N11",
+      "N28",
+      "O algoritmo é o mesmo dos naturais."
+     ],
+     [
+      "N19",
+      "N29",
+      "Os algoritmos são os dos naturais."
+     ]
+    ]
+   }
+  },
+  "RAZAO_PROP": {
+   "FRAC_MULT": {
+    "habilidades": [
+     [
+      "EF06MA09",
+      "EF07MA09",
+      "Operador generaliza 'fração de uma quantidade'."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N30",
+      "N33",
+      "Operador generaliza 'fração de uma quantidade'."
+     ]
+    ]
+   }
+  },
+  "REGRA_TRES": {
+   "RAZAO_PROP": {
+    "habilidades": [
+     [
+      "EF05MA12",
+      "EF08MA13",
+      "Proporcionalidade direta é o ponto de partida."
+     ],
+     [
+      "EF05MA12",
+      "EF09MA08",
+      "Proporcionalidade direta é o ponto de partida."
+     ],
+     [
+      "EF07MA09",
+      "EF08MA13",
+      "A constante é uma razão."
+     ],
+     [
+      "EF07MA09",
+      "EF09MA08",
+      "A constante é uma razão."
+     ],
+     [
+      "EF07MA17",
+      "EF08MA13",
+      "Progressão de 'Grandezas diretamente e inversamente proporcionais': o que é trabalhado no 7º ano é retomado e ampliado no 8º ano."
+     ],
+     [
+      "EF08MA12",
+      "EF09MA08",
+      "Progressão de 'Grandezas diretamente e inversamente proporcionais': o que é trabalhado no 8º ano é retomado e ampliado no 9º ano. Generaliza direta e inversa."
+     ]
+    ],
+    "conteudos": [
+     [
+      "A09",
+      "A14",
+      "Proporcionalidade direta é o ponto de partida."
+     ],
+     [
+      "N33",
+      "A14",
+      "A constante é uma razão."
+     ]
+    ]
+   }
+  },
+  "PORCENTAGEM": {
+   "RAZAO_PROP": {
+    "habilidades": [
+     [
+      "EF05MA12",
+      "EF06MA13",
+      "A estratégia se apoia na proporcionalidade direta."
+     ]
+    ],
+    "conteudos": [
+     [
+      "A09",
+      "N35",
+      "A estratégia se apoia na proporcionalidade direta."
+     ]
+    ]
+   }
+  },
+  "JUROS_COMPOSTOS": {
+   "PORCENTAGEM": {
+    "habilidades": [
+     [
+      "EF08MA04",
+      "EF09MA05",
+      "Percentuais sucessivos são acréscimos/decréscimos aplicados em sequência."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N36",
+      "N37",
+      "Percentuais sucessivos são acréscimos/decréscimos aplicados em sequência."
+     ]
+    ]
+   }
+  },
+  "EQ_1GRAU": {
+   "REGRA_SINAIS": {
+    "habilidades": [
+     [
+      "EF07MA04",
+      "EF07MA18",
+      "Coeficientes e soluções podem ser negativos."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N45",
+      "A15",
+      "Coeficientes e soluções podem ser negativos."
+     ]
+    ]
+   }
+  },
+  "EQ_2GRAU": {
+   "FATORACAO": {
+    "habilidades": [],
+    "conteudos": [
+     [
+      "A21",
+      "A22",
+      "A resolução depende de fatorar."
+     ]
+    ]
+   },
+   "RADICIACAO": {
+    "habilidades": [
+     [
+      "EF08MA02",
+      "EF08MA09",
+      "Requer raiz quadrada."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N49",
+      "A20",
+      "Requer raiz quadrada."
+     ]
+    ]
+   }
+  },
+  "SISTEMAS": {
+   "EQ_1GRAU": {
+    "habilidades": [
+     [
+      "EF07MA18",
+      "EF08MA08",
+      "Os métodos recaem em equações de 1º grau."
+     ]
+    ],
+    "conteudos": [
+     [
+      "A15",
+      "A19",
+      "Os métodos recaem em equações de 1º grau."
+     ]
+    ]
+   }
+  },
+  "FUNC_AFIM": {
+   "REGRA_TRES": {
+    "habilidades": [
+     [
+      "EF08MA13",
+      "EF09MA06",
+      "Relações de proporcionalidade são exemplos de funções."
+     ]
+    ],
+    "conteudos": [
+     [
+      "A14",
+      "A24",
+      "Relações de proporcionalidade são exemplos de funções."
+     ]
+    ]
+   }
+  },
+  "GRAFICO": {
+   "PORCENTAGEM": {
+    "habilidades": [
+     [
+      "EF06MA13",
+      "EF07MA37",
+      "Os setores representam porcentagens."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N35",
+      "E12",
+      "Os setores representam porcentagens."
+     ]
+    ]
+   }
+  },
+  "POTENCIACAO": {
+   "DECIMAIS": {
+    "habilidades": [
+     [
+      "EF06MA11",
+      "EF08MA01",
+      "Generaliza a potência de expoente natural. Multiplicar/dividir por potências de 10 desloca a vírgula."
+     ]
+    ],
+    "conteudos": []
+   },
+   "REGRA_SINAIS": {
+    "habilidades": [
+     [
+      "EF07MA04",
+      "EF08MA01",
+      "Bases e expoentes negativos usam regras de sinais."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N45",
+      "N47",
+      "Bases e expoentes negativos usam regras de sinais."
+     ]
+    ]
+   }
+  },
+  "RADICIACAO": {
+   "POTENCIACAO": {
+    "habilidades": [
+     [
+      "EF08MA01",
+      "EF08MA02",
+      "Expoentes fracionários exigem as propriedades das potências."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N41",
+      "N49",
+      "A raiz desfaz a potência."
+     ],
+     [
+      "N47",
+      "N49",
+      "Expoentes fracionários exigem as propriedades das potências."
+     ]
+    ]
+   }
+  },
+  "FATORACAO": {
+   "EQ_1GRAU": {
+    "habilidades": [
+     [
+      "EF07MA18",
+      "EF09MA09",
+      "Cada fator gera equação do 1º grau."
+     ]
+    ],
+    "conteudos": []
+   }
+  },
+  "PITAGORAS": {
+   "RADICIACAO": {
+    "habilidades": [
+     [
+      "EF08MA02",
+      "EF09MA13",
+      "Calcular um lado exige raiz quadrada."
+     ],
+     [
+      "EF08MA02",
+      "EF09MA14",
+      "Calcular um lado exige raiz quadrada."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N49",
+      "G33",
+      "Calcular um lado exige raiz quadrada."
+     ]
+    ]
+   },
+   "REGRA_TRES": {
+    "habilidades": [
+     [
+      "EF08MA13",
+      "EF09MA14",
+      "Proporcionalidade direta."
+     ]
+    ],
+    "conteudos": []
+   },
+   "SEMELHANCA": {
+    "habilidades": [
+     [
+      "EF09MA12",
+      "EF09MA13",
+      "As relações métricas são demonstradas por semelhança."
+     ],
+     [
+      "EF09MA12",
+      "EF09MA14",
+      "Semelhança justifica o teorema. As relações métricas são demonstradas por semelhança."
+     ]
+    ],
+    "conteudos": [
+     [
+      "G31",
+      "G33",
+      "As relações métricas são demonstradas por semelhança."
+     ]
+    ]
+   }
+  },
+  "SEMELHANCA": {
+   "RAZAO_PROP": {
+    "habilidades": [
+     [
+      "EF07MA09",
+      "EF09MA12",
+      "Razão de semelhança."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N33",
+      "G31",
+      "Razão de semelhança."
+     ]
+    ]
+   }
+  },
+  "AREA": {
+   "POTENCIACAO": {
+    "habilidades": [],
+    "conteudos": [
+     [
+      "N41",
+      "M17",
+      "Elevar o raio ao quadrado."
+     ]
+    ]
+   }
+  },
+  "PERIMETRO": {
+   "OPER_BASICAS": {
+    "habilidades": [
+     [
+      "EF03MA05",
+      "EF04MA20",
+      "Somar medidas."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N11",
+      "M13",
+      "Somar medidas."
+     ]
+    ]
+   }
+  },
+  "VOLUME": {
+   "AREA": {
+    "habilidades": [
+     [
+      "EF08MA19",
+      "EF09MA19",
+      "Área da base poligonal. Área da base circular."
+     ]
+    ],
+    "conteudos": [
+     [
+      "M16",
+      "M22",
+      "Área da base poligonal."
+     ],
+     [
+      "M17",
+      "M22",
+      "Área da base circular."
+     ]
+    ]
+   }
+  },
+  "UNIDADES": {
+   "FRAC_DIV": {
+    "habilidades": [
+     [
+      "EF07MA11",
+      "EF07MA29",
+      "Cálculos com racionais."
+     ]
+    ],
+    "conteudos": []
+   },
+   "PERIMETRO": {
+    "habilidades": [
+     [
+      "EF04MA20",
+      "EF05MA19",
+      "Unidades padronizadas de comprimento. Unidades de massa e capacidade."
+     ],
+     [
+      "EF04MA20",
+      "EF07MA29",
+      "Unidades padronizadas de comprimento. Unidades de massa e capacidade."
+     ],
+     [
+      "EF04MA20",
+      "EF08MA20",
+      "Litro como unidade de capacidade."
+     ]
+    ],
+    "conteudos": []
+   },
+   "VOLUME": {
+    "habilidades": [
+     [
+      "EF07MA30",
+      "EF08MA20",
+      "Unidades cúbicas."
+     ]
+    ],
+    "conteudos": [
+     [
+      "M20",
+      "M21",
+      "Unidades cúbicas."
+     ]
+    ]
+   }
+  },
+  "ESTATISTICA": {
+   "FRAC_DIV": {
+    "habilidades": [
+     [
+      "EF07MA11",
+      "EF07MA35",
+      "Médias podem ser decimais."
+     ]
+    ],
+    "conteudos": []
+   }
+  },
+  "PROBABILIDADE": {
+   "COMBINATORIA": {
+    "habilidades": [
+     [
+      "EF05MA09",
+      "EF08MA22",
+      "Princípio multiplicativo."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N20",
+      "E05",
+      "Princípio multiplicativo."
+     ]
+    ]
+   },
+   "FRAC_DIV": {
+    "habilidades": [
+     [
+      "EF07MA11",
+      "EF09MA20",
+      "Multiplicação de frações."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N32",
+      "E06",
+      "Multiplicação de frações."
+     ]
+    ]
+   }
+  },
+  "COMBINATORIA": {
+   "OPER_BASICAS": {
+    "habilidades": [
+     [
+      "EF04MA06",
+      "EF05MA09",
+      "O princípio multiplicativo é o significado combinatório da multiplicação."
+     ],
+     [
+      "EF04MA06",
+      "EF08MA03",
+      "O princípio multiplicativo é o significado combinatório da multiplicação."
+     ]
+    ],
+    "conteudos": [
+     [
+      "N15",
+      "N20",
+      "O princípio multiplicativo é o significado combinatório da multiplicação."
+     ]
+    ]
+   }
+  }
+ },
+ "bncc": {
+  "EF03MA05": {
+   "ano": 3,
+   "descricao": "Utilizar diferentes procedimentos de cálculo mental e escrito, inclusive os convencionais, para resolver problemas significativos envolvendo adição e subtração com números naturais."
+  },
+  "EF04MA03": {
+   "ano": 4,
+   "descricao": "Resolver e elaborar problemas com números naturais envolvendo adição e subtração, utilizando estratégias diversas, como cálculo, cálculo mental e algoritmos, além de fazer estimativas do resultado."
+  },
+  "EF04MA06": {
+   "ano": 4,
+   "descricao": "Resolver e elaborar problemas envolvendo diferentes significados da multiplicação (adição de parcelas iguais, organização retangular e proporcionalidade), utilizando estratégias diversas, como cálculo por estimativa, cálculo mental e algoritmos."
+  },
+  "EF04MA07": {
+   "ano": 4,
+   "descricao": "Resolver e elaborar problemas de divisão cujo divisor tenha no máximo dois algarismos, envolvendo os significados de repartição equitativa e de medida, utilizando estratégias diversas, como cálculo por estimativa, cálculo mental e algoritmos."
+  },
+  "EF04MA08": {
+   "ano": 4,
+   "descricao": "Resolver, com o suporte de imagem e/ou material manipulável, problemas simples de contagem, como a determinação do número de agrupamentos possíveis ao se combinar cada elemento de uma coleção com todos os elementos de outra, utilizando estratégias e formas de registro pessoais."
+  },
+  "EF04MA20": {
+   "ano": 4,
+   "descricao": "Medir e estimar comprimentos (incluindo perímetros), massas e capacidades, utilizando unidades de medida padronizadas mais usuais, valorizando e respeitando a cultura local."
+  },
+  "EF04MA27": {
+   "ano": 4,
+   "descricao": "Analisar dados apresentados em tabelas simples ou de dupla entrada e em gráficos de colunas ou pictóricos, com base em informações das diferentes áreas do conhecimento, e produzir texto com a síntese de sua análise."
+  },
+  "EF05MA06": {
+   "ano": 5,
+   "descricao": "Associar as representações 10%, 25%, 50%, 75% e 100% respectivamente à décima parte, quarta parte, metade, três quartos e um inteiro, para calcular porcentagens, utilizando estratégias pessoais, cálculo mental e calculadora, em contextos de educação financeira, entre outros."
+  },
+  "EF05MA07": {
+   "ano": 5,
+   "descricao": "Resolver e elaborar problemas de adição e subtração com números naturais e com números racionais, cuja representação decimal seja finita, utilizando estratégias diversas, como cálculo por estimativa, cálculo mental e algoritmos."
+  },
+  "EF05MA08": {
+   "ano": 5,
+   "descricao": "Resolver e elaborar problemas de multiplicação e divisão com números naturais e com números racionais cuja representação decimal é finita (com multiplicador natural e divisor natural e diferente de zero), utilizando estratégias diversas, como cálculo por estimativa, cálculo mental e algoritmos."
+  },
+  "EF05MA09": {
+   "ano": 5,
+   "descricao": "Resolver e elaborar problemas simples de contagem envolvendo o princípio multiplicativo, como a determinação do número de agrupamentos possíveis ao se combinar cada elemento de uma coleção com todos os elementos de outra coleção, por meio de diagramas de árvore ou por tabelas."
+  },
+  "EF05MA12": {
+   "ano": 5,
+   "descricao": "Resolver problemas que envolvam variação de proporcionalidade direta entre duas grandezas, para associar a quantidade de um produto ao valor a pagar, alterar as quantidades de ingredientes de receitas, ampliar ou reduzir escala em mapas, entre outros."
+  },
+  "EF05MA19": {
+   "ano": 5,
+   "descricao": "Resolver e elaborar problemas envolvendo medidas das grandezas comprimento, área, massa, tempo, temperatura e capacidade, recorrendo a transformações entre as unidades mais usuais em contextos socioculturais."
+  },
+  "EF05MA21": {
+   "ano": 5,
+   "descricao": "Reconhecer volume como grandeza associada a sólidos geométricos e medir volumes por meio de empilhamento de cubos, utilizando, preferencialmente, objetos concretos."
+  },
+  "EF05MA23": {
+   "ano": 5,
+   "descricao": "Determinar a probabilidade de ocorrência de um resultado em eventos aleatórios, quando todos os resultados possíveis têm a mesma chance de ocorrer (equiprováveis)."
+  },
+  "EF05MA24": {
+   "ano": 5,
+   "descricao": "Interpretar dados estatísticos apresentados em textos, tabelas e gráficos (colunas ou linhas), referentes a outras áreas do conhecimento ou a outros contextos, como saúde e trânsito, e produzir textos com o objetivo de sintetizar conclusões."
+  },
+  "EF06MA09": {
+   "ano": 6,
+   "descricao": "Resolver e elaborar problemas que envolvam o cálculo da fração de uma quantidade e cujo resultado seja um número natural, com e sem uso de calculadora."
+  },
+  "EF06MA10": {
+   "ano": 6,
+   "descricao": "Resolver e elaborar problemas que envolvam adição ou subtração com números racionais positivos na representação fracionária."
+  },
+  "EF06MA11": {
+   "ano": 6,
+   "descricao": "Resolver e elaborar problemas com números racionais positivos na representação decimal, envolvendo as quatro operações fundamentais e a potenciação, por meio de estratégias diversas, utilizando estimativas e arredondamentos para verificar a razoabilidade de respostas, com e sem uso de calculadora."
+  },
+  "EF06MA13": {
+   "ano": 6,
+   "descricao": "Resolver e elaborar problemas que envolvam porcentagens, com base na ideia de proporcionalidade, sem fazer uso da “regra de três”, utilizando estratégias pessoais, cálculo mental e calculadora, em contextos de educação financeira, entre outros."
+  },
+  "EF06MA30": {
+   "ano": 6,
+   "descricao": "Calcular a probabilidade de um evento aleatório, expressando-a por número racional (forma fracionária, decimal e percentual) e comparar esse número com a probabilidade obtida por meio de experimentos sucessivos."
+  },
+  "EF06MA32": {
+   "ano": 6,
+   "descricao": "Interpretar e resolver situações que envolvam dados de pesquisas sobre contextos ambientais, sustentabilidade, trânsito, consumo responsável, entre outros, apresentadas pela mídia em tabelas e em diferentes tipos de gráficos e redigir textos escritos com o objetivo de sintetizar conclusões."
+  },
+  "EF07MA02": {
+   "ano": 7,
+   "descricao": "Resolver e elaborar problemas que envolvam porcentagens, como os que lidam com acréscimos e decréscimos simples, utilizando estratégias pessoais, cálculo mental e calculadora, no contexto de educação financeira, entre outros."
+  },
+  "EF07MA03": {
+   "ano": 7,
+   "descricao": "Comparar e ordenar números inteiros em diferentes contextos, incluindo o histórico, associá-los a pontos da reta numérica e utilizá-los em situações que envolvam adição e subtração."
+  },
+  "EF07MA04": {
+   "ano": 7,
+   "descricao": "Resolver e elaborar problemas que envolvam operações com números inteiros."
+  },
+  "EF07MA09": {
+   "ano": 7,
+   "descricao": "Utilizar, na resolução de problemas, a associação entre razão e fração, como a fração 2/3 para expressar a razão de duas partes de uma grandeza para três partes da mesma ou três partes de outra grandeza."
+  },
+  "EF07MA11": {
+   "ano": 7,
+   "descricao": "Compreender e utilizar a multiplicação e a divisão de números racionais, a relação entre elas e suas propriedades operatórias."
+  },
+  "EF07MA17": {
+   "ano": 7,
+   "descricao": "Resolver e elaborar problemas que envolvam variação de proporcionalidade direta e de proporcionalidade inversa entre duas grandezas, utilizando sentença algébrica para expressar a relação entre elas."
+  },
+  "EF07MA18": {
+   "ano": 7,
+   "descricao": "Resolver e elaborar problemas que possam ser representados por equações polinomiais de 1º grau, redutíveis à forma ax + b = c, fazendo uso das propriedades da igualdade."
+  },
+  "EF07MA29": {
+   "ano": 7,
+   "descricao": "Resolver e elaborar problemas que envolvam medidas de grandezas inseridos em contextos oriundos de situações cotidianas ou de outras áreas do conhecimento, reconhecendo que toda medida empírica é aproximada."
+  },
+  "EF07MA30": {
+   "ano": 7,
+   "descricao": "Resolver e elaborar problemas de cálculo de medida do volume de blocos retangulares, envolvendo as unidades usuais (metro cúbico, decímetro cúbico e centímetro cúbico)."
+  },
+  "EF07MA31": {
+   "ano": 7,
+   "descricao": "Estabelecer expressões de cálculo de área de triângulos e de quadriláteros."
+  },
+  "EF07MA32": {
+   "ano": 7,
+   "descricao": "Resolver e elaborar problemas de cálculo de medida de área de figuras planas que podem ser decompostas por quadrados, retângulos e/ou triângulos, utilizando a equivalência entre áreas."
+  },
+  "EF07MA35": {
+   "ano": 7,
+   "descricao": "Compreender, em contextos significativos, o significado de média estatística como indicador da tendência de uma pesquisa, calcular seu valor e relacioná-lo, intuitivamente, com a amplitude do conjunto de dados."
+  },
+  "EF07MA37": {
+   "ano": 7,
+   "descricao": "Interpretar e analisar dados apresentados em gráfico de setores divulgados pela mídia e compreender quando é possível ou conveniente sua utilização."
+  },
+  "EF08MA01": {
+   "ano": 8,
+   "descricao": "Efetuar cálculos com potências de expoentes inteiros e aplicar esse conhecimento na representação de números em notação científica."
+  },
+  "EF08MA02": {
+   "ano": 8,
+   "descricao": "Resolver e elaborar problemas usando a relação entre potenciação e radiciação, para representar uma raiz como potência de expoente fracionário."
+  },
+  "EF08MA03": {
+   "ano": 8,
+   "descricao": "Resolver e elaborar problemas de contagem cuja resolução envolva a aplicação do princípio multiplicativo."
+  },
+  "EF08MA04": {
+   "ano": 8,
+   "descricao": "Resolver e elaborar problemas, envolvendo cálculo de porcentagens, incluindo o uso de tecnologias digitais."
+  },
+  "EF08MA08": {
+   "ano": 8,
+   "descricao": "Resolver e elaborar problemas relacionados ao seu contexto próximo, que possam ser representados por sistemas de equações de 1º grau com duas incógnitas e interpretá-los, utilizando, inclusive, o plano cartesiano como recurso."
+  },
+  "EF08MA09": {
+   "ano": 8,
+   "descricao": "Resolver e elaborar, com e sem uso de tecnologias, problemas que possam ser representados por equações polinomiais de 2º grau do tipo ax2 = b."
+  },
+  "EF08MA12": {
+   "ano": 8,
+   "descricao": "Identificar a natureza da variação de duas grandezas, diretamente, inversamente proporcionais ou não proporcionais, expressando a relação existente por meio de sentença algébrica e representá-la no plano cartesiano."
+  },
+  "EF08MA13": {
+   "ano": 8,
+   "descricao": "Resolver e elaborar problemas que envolvam grandezas diretamente ou inversamente proporcionais, por meio de estratégias variadas."
+  },
+  "EF08MA19": {
+   "ano": 8,
+   "descricao": "Resolver e elaborar problemas que envolvam medidas de área de figuras geométricas, utilizando expressões de cálculo de área (quadriláteros, triângulos e círculos), em situações como determinar medida de terrenos."
+  },
+  "EF08MA20": {
+   "ano": 8,
+   "descricao": "Reconhecer a relação entre um litro e um decímetro cúbico e a relação entre litro e metro cúbico, para resolver problemas de cálculo de capacidade de recipientes."
+  },
+  "EF08MA21": {
+   "ano": 8,
+   "descricao": "Resolver e elaborar problemas que envolvam o cálculo do volume de recipiente cujo formato é o de um bloco retangular."
+  },
+  "EF08MA22": {
+   "ano": 8,
+   "descricao": "Calcular a probabilidade de eventos, com base na construção do espaço amostral, utilizando o princípio multiplicativo, e reconhecer que a soma das probabilidades de todos os elementos do espaço amostral é igual a 1."
+  },
+  "EF08MA25": {
+   "ano": 8,
+   "descricao": "Obter os valores de medidas de tendência central de uma pesquisa estatística (média, moda e mediana) com a compreensão de seus significados e relacioná-los com a dispersão de dados, indicada pela amplitude."
+  },
+  "EF09MA05": {
+   "ano": 9,
+   "descricao": "Resolver e elaborar problemas que envolvam porcentagens, com a ideia de aplicação de percentuais sucessivos e a determinação das taxas percentuais, preferencialmente com o uso de tecnologias digitais, no contexto da educação financeira."
+  },
+  "EF09MA06": {
+   "ano": 9,
+   "descricao": "Compreender as funções como relações de dependência unívoca entre duas variáveis e suas representações numérica, algébrica e gráfica e utilizar esse conceito para analisar situações que envolvam relações funcionais entre duas variáveis."
+  },
+  "EF09MA08": {
+   "ano": 9,
+   "descricao": "Resolver e elaborar problemas que envolvam relações de proporcionalidade direta e inversa entre duas ou mais grandezas, inclusive escalas, divisão em partes proporcionais e taxa de variação, em contextos socioculturais, ambientais e de outras áreas."
+  },
+  "EF09MA09": {
+   "ano": 9,
+   "descricao": "Compreender os processos de fatoração de expressões algébricas, com base em suas relações com os produtos notáveis, para resolver e elaborar problemas que possam ser representados por equações polinomiais do 2º grau."
+  },
+  "EF09MA12": {
+   "ano": 9,
+   "descricao": "Reconhecer as condições necessárias e suficientes para que dois triângulos sejam semelhantes."
+  },
+  "EF09MA13": {
+   "ano": 9,
+   "descricao": "Demonstrar relações métricas do triângulo retângulo, entre elas o teorema de Pitágoras, utilizando, inclusive, a semelhança de triângulos."
+  },
+  "EF09MA14": {
+   "ano": 9,
+   "descricao": "Resolver e elaborar problemas de aplicação do teorema de Pitágoras ou das relações de proporcionalidade envolvendo retas paralelas cortadas por secantes."
+  },
+  "EF09MA18": {
+   "ano": 9,
+   "descricao": "Reconhecer e empregar unidades usadas para expressar medidas muito grandes ou muito pequenas, tais como distância entre planetas e sistemas solares, tamanho de vírus ou de células, capacidade de armazenamento de computadores, entre outros."
+  },
+  "EF09MA19": {
+   "ano": 9,
+   "descricao": "Resolver e elaborar problemas que envolvam medidas de volumes de prismas e de cilindros retos, inclusive com uso de expressões de cálculo, em situações cotidianas."
+  },
+  "EF09MA20": {
+   "ano": 9,
+   "descricao": "Reconhecer, em experimentos aleatórios, eventos independentes e dependentes e calcular a probabilidade de sua ocorrência, nos dois casos."
+  },
+  "EF09MA21": {
+   "ano": 9,
+   "descricao": "Analisar e identificar, em gráficos divulgados pela mídia, os elementos que podem induzir, às vezes propositadamente, erros de leitura, como escalas inapropriadas, legendas não explicitadas corretamente, omissão de informações importantes (fontes e datas), entre outros."
+  }
+ },
+ "conteudosIteach": {
+  "A09": {
+   "nome": "Proporcionalidade direta (noção)",
+   "anos": [
+    5
+   ],
+   "habilidades": [
+    "EF05MA12"
+   ]
+  },
+  "A14": {
+   "nome": "Grandezas diretamente e inversamente proporcionais",
+   "anos": [
+    7,
+    8,
+    9
+   ],
+   "habilidades": [
+    "EF07MA17",
+    "EF08MA12",
+    "EF08MA13",
+    "EF09MA08"
+   ]
+  },
+  "A15": {
+   "nome": "Equações polinomiais do 1º grau",
+   "anos": [
+    7
+   ],
+   "habilidades": [
+    "EF07MA18"
+   ]
+  },
+  "A19": {
+   "nome": "Sistemas de equações do 1º grau com duas incógnitas",
+   "anos": [
+    8
+   ],
+   "habilidades": [
+    "EF08MA08"
+   ]
+  },
+  "A20": {
+   "nome": "Equação do 2º grau do tipo ax² = b",
+   "anos": [
+    8
+   ],
+   "habilidades": [
+    "EF08MA09"
+   ]
+  },
+  "A21": {
+   "nome": "Produtos notáveis e fatoração",
+   "anos": [
+    9
+   ],
+   "habilidades": [
+    "EF09MA09"
+   ]
+  },
+  "A22": {
+   "nome": "Equações do 2º grau por fatoração",
+   "anos": [
+    9
+   ],
+   "habilidades": [
+    "EF09MA09"
+   ]
+  },
+  "A24": {
+   "nome": "Funções: dependência unívoca e representações",
+   "anos": [
+    9
+   ],
+   "habilidades": [
+    "EF09MA06"
+   ]
+  },
+  "A26": {
+   "nome": "Proporcionalidade com várias grandezas: escalas, divisão proporcional e taxa de variação",
+   "anos": [
+    9
+   ],
+   "habilidades": [
+    "EF09MA08"
+   ]
+  },
+  "E03": {
+   "nome": "Probabilidade clássica (resultados equiprováveis)",
+   "anos": [
+    5,
+    6
+   ],
+   "habilidades": [
+    "EF05MA23",
+    "EF06MA30"
+   ]
+  },
+  "E04": {
+   "nome": "Probabilidade frequentista: experimentos e simulações",
+   "anos": [
+    6,
+    7
+   ],
+   "habilidades": [
+    "EF06MA30",
+    "EF07MA34"
+   ]
+  },
+  "E05": {
+   "nome": "Espaço amostral pelo princípio multiplicativo e soma das probabilidades",
+   "anos": [
+    8
+   ],
+   "habilidades": [
+    "EF08MA22"
+   ]
+  },
+  "E06": {
+   "nome": "Eventos dependentes e independentes",
+   "anos": [
+    9
+   ],
+   "habilidades": [
+    "EF09MA20"
+   ]
+  },
+  "E08": {
+   "nome": "Tabelas de dupla entrada",
+   "anos": [
+    2,
+    3,
+    4
+   ],
+   "habilidades": [
+    "EF02MA22",
+    "EF03MA26",
+    "EF03MA27",
+    "EF04MA27"
+   ]
+  },
+  "E09": {
+   "nome": "Gráficos de colunas, barras e pictóricos",
+   "anos": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "habilidades": [
+    "EF01MA21",
+    "EF02MA22",
+    "EF03MA26",
+    "EF03MA27",
+    "EF04MA27"
+   ]
+  },
+  "E11": {
+   "nome": "Gráficos de linhas",
+   "anos": [
+    5
+   ],
+   "habilidades": [
+    "EF05MA24",
+    "EF05MA25"
+   ]
+  },
+  "E12": {
+   "nome": "Gráficos de setores",
+   "anos": [
+    7
+   ],
+   "habilidades": [
+    "EF07MA37"
+   ]
+  },
+  "E17": {
+   "nome": "Interpretação de dados em textos, tabelas e gráficos de outras áreas",
+   "anos": [
+    5,
+    6
+   ],
+   "habilidades": [
+    "EF05MA24",
+    "EF06MA32"
+   ]
+  },
+  "E18": {
+   "nome": "Média aritmética e amplitude",
+   "anos": [
+    7
+   ],
+   "habilidades": [
+    "EF07MA35"
+   ]
+  },
+  "E19": {
+   "nome": "Medidas de tendência central (média, moda, mediana)",
+   "anos": [
+    8
+   ],
+   "habilidades": [
+    "EF08MA25"
+   ]
+  },
+  "E24": {
+   "nome": "Leitura crítica de gráficos divulgados pela mídia",
+   "anos": [
+    9
+   ],
+   "habilidades": [
+    "EF09MA21"
+   ]
+  },
+  "G31": {
+   "nome": "Semelhança de triângulos",
+   "anos": [
+    9
+   ],
+   "habilidades": [
+    "EF09MA12"
+   ]
+  },
+  "G33": {
+   "nome": "Relações métricas no triângulo retângulo e teorema de Pitágoras",
+   "anos": [
+    9
+   ],
+   "habilidades": [
+    "EF09MA13",
+    "EF09MA14"
+   ]
+  },
+  "M06": {
+   "nome": "Transformações entre unidades de medida",
+   "anos": [
+    5,
+    6,
+    7
+   ],
+   "habilidades": [
+    "EF05MA19",
+    "EF06MA24",
+    "EF07MA29"
+   ]
+  },
+  "M13": {
+   "nome": "Perímetro",
+   "anos": [
+    4,
+    5,
+    6
+   ],
+   "habilidades": [
+    "EF04MA20",
+    "EF06MA24"
+   ]
+  },
+  "M16": {
+   "nome": "Área de figuras planas por expressões de cálculo",
+   "anos": [
+    6,
+    7,
+    8
+   ],
+   "habilidades": [
+    "EF06MA24",
+    "EF07MA31",
+    "EF07MA32",
+    "EF08MA19"
+   ]
+  },
+  "M17": {
+   "nome": "Área do círculo",
+   "anos": [
+    8
+   ],
+   "habilidades": [
+    "EF08MA19"
+   ]
+  },
+  "M19": {
+   "nome": "Volume: noção e medida por empilhamento",
+   "anos": [
+    5
+   ],
+   "habilidades": [
+    "EF05MA21"
+   ]
+  },
+  "M20": {
+   "nome": "Volume do bloco retangular e unidades cúbicas",
+   "anos": [
+    6,
+    7,
+    8
+   ],
+   "habilidades": [
+    "EF06MA24",
+    "EF07MA30",
+    "EF08MA21"
+   ]
+  },
+  "M21": {
+   "nome": "Relação entre litro e decímetro cúbico",
+   "anos": [
+    8
+   ],
+   "habilidades": [
+    "EF08MA20"
+   ]
+  },
+  "M22": {
+   "nome": "Volume de prismas e cilindros retos",
+   "anos": [
+    9
+   ],
+   "habilidades": [
+    "EF09MA19"
+   ]
+  },
+  "M26": {
+   "nome": "Unidades para medidas muito grandes ou muito pequenas",
+   "anos": [
+    9
+   ],
+   "habilidades": [
+    "EF09MA18"
+   ]
+  },
+  "N09": {
+   "nome": "Fatos básicos de adição e subtração",
+   "anos": [
+    1,
+    2,
+    3
+   ],
+   "habilidades": [
+    "EF01MA06",
+    "EF02MA05",
+    "EF03MA03"
+   ]
+  },
+  "N10": {
+   "nome": "Significados da adição e da subtração",
+   "anos": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "habilidades": [
+    "EF01MA08",
+    "EF02MA06",
+    "EF03MA06",
+    "EF04MA03"
+   ]
+  },
+  "N11": {
+   "nome": "Cálculo de adição e subtração com naturais (mental e escrito)",
+   "anos": [
+    3,
+    4,
+    6
+   ],
+   "habilidades": [
+    "EF03MA05",
+    "EF04MA03",
+    "EF06MA03"
+   ]
+  },
+  "N14": {
+   "nome": "Fatos básicos da multiplicação (tabuadas)",
+   "anos": [
+    3,
+    4
+   ],
+   "habilidades": [
+    "EF03MA03",
+    "EF04MA05"
+   ]
+  },
+  "N15": {
+   "nome": "Significados da multiplicação (configuração retangular, proporcionalidade, combinatória)",
+   "anos": [
+    3,
+    4
+   ],
+   "habilidades": [
+    "EF03MA07",
+    "EF04MA06"
+   ]
+  },
+  "N16": {
+   "nome": "Divisão: repartição equitativa, medida e resto",
+   "anos": [
+    3,
+    4
+   ],
+   "habilidades": [
+    "EF03MA08",
+    "EF04MA07"
+   ]
+  },
+  "N19": {
+   "nome": "Algoritmos da multiplicação e da divisão",
+   "anos": [
+    4,
+    5,
+    6
+   ],
+   "habilidades": [
+    "EF04MA06",
+    "EF04MA07",
+    "EF05MA08",
+    "EF06MA03"
+   ]
+  },
+  "N20": {
+   "nome": "Problemas de contagem e princípio multiplicativo",
+   "anos": [
+    4,
+    5,
+    8
+   ],
+   "habilidades": [
+    "EF04MA08",
+    "EF05MA09",
+    "EF08MA03"
+   ]
+  },
+  "N28": {
+   "nome": "Adição e subtração com números decimais",
+   "anos": [
+    5,
+    6
+   ],
+   "habilidades": [
+    "EF05MA07",
+    "EF06MA11"
+   ]
+  },
+  "N29": {
+   "nome": "Multiplicação e divisão com números decimais",
+   "anos": [
+    5,
+    6
+   ],
+   "habilidades": [
+    "EF05MA08",
+    "EF06MA11"
+   ]
+  },
+  "N30": {
+   "nome": "Fração de uma quantidade",
+   "anos": [
+    6
+   ],
+   "habilidades": [
+    "EF06MA09"
+   ]
+  },
+  "N31": {
+   "nome": "Adição e subtração de frações",
+   "anos": [
+    6
+   ],
+   "habilidades": [
+    "EF06MA10"
+   ]
+  },
+  "N32": {
+   "nome": "Multiplicação e divisão de frações",
+   "anos": [
+    7
+   ],
+   "habilidades": [
+    "EF07MA11",
+    "EF07MA12"
+   ]
+  },
+  "N33": {
+   "nome": "Fração como razão e como operador",
+   "anos": [
+    7
+   ],
+   "habilidades": [
+    "EF07MA08",
+    "EF07MA09"
+   ]
+  },
+  "N34": {
+   "nome": "Porcentagem: noções e representações (10%, 25%, 50%, 75%, 100%)",
+   "anos": [
+    5
+   ],
+   "habilidades": [
+    "EF05MA06"
+   ]
+  },
+  "N35": {
+   "nome": "Porcentagem por proporcionalidade (sem regra de três)",
+   "anos": [
+    6
+   ],
+   "habilidades": [
+    "EF06MA13"
+   ]
+  },
+  "N36": {
+   "nome": "Acréscimos e decréscimos percentuais simples",
+   "anos": [
+    7,
+    8
+   ],
+   "habilidades": [
+    "EF07MA02",
+    "EF08MA04"
+   ]
+  },
+  "N37": {
+   "nome": "Percentuais sucessivos e taxas percentuais",
+   "anos": [
+    9
+   ],
+   "habilidades": [
+    "EF09MA05"
+   ]
+  },
+  "N41": {
+   "nome": "Potenciação com números naturais e racionais",
+   "anos": [
+    6
+   ],
+   "habilidades": [
+    "EF06MA03",
+    "EF06MA11"
+   ]
+  },
+  "N44": {
+   "nome": "Números inteiros: significado, ordenação e reta numérica",
+   "anos": [
+    7
+   ],
+   "habilidades": [
+    "EF07MA03"
+   ]
+  },
+  "N45": {
+   "nome": "Operações com números inteiros",
+   "anos": [
+    7
+   ],
+   "habilidades": [
+    "EF07MA04"
+   ]
+  },
+  "N47": {
+   "nome": "Potências de expoente inteiro e propriedades",
+   "anos": [
+    8
+   ],
+   "habilidades": [
+    "EF08MA01"
+   ]
+  },
+  "N49": {
+   "nome": "Radiciação e relação com potenciação; expoente fracionário",
+   "anos": [
+    8,
+    9
+   ],
+   "habilidades": [
+    "EF08MA02",
+    "EF09MA03"
+   ]
+  }
+ }
 }

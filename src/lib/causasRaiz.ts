@@ -185,3 +185,110 @@ export function prerequisitosDe(causa: string): string[] {
   const codigo = POR_NOME.get(canonicalizarCausaRaiz(causa))?.codigo;
   return (codigo ? PREREQUISITOS[codigo] ?? [] : []).map((c) => NOME_POR_CODIGO.get(c) as string);
 }
+
+// ---------- BNCC: habilidades, conteúdos e relações que sustentam cada pré-requisito
+
+export interface HabilidadeBncc {
+  codigo: string;
+  ano: number;
+  descricao: string;
+}
+
+export interface ConteudoIteach {
+  id: string;
+  nome: string;
+  anos: number[];
+  /** Códigos BNCC que o conteúdo decompõe. */
+  habilidades: string[];
+}
+
+/** "O CONTEÚDO/HABILIDADE de é necessário para o para", com a justificativa pedagógica. */
+export interface Relacao<T> {
+  de: T;
+  para: T;
+  justificativa: string;
+}
+
+export interface RelacaoPrerequisito {
+  /** Nome canônico do pré-requisito. */
+  prerequisito: string;
+  conteudos: Relacao<ConteudoIteach>[];
+  habilidades: Relacao<HabilidadeBncc>[];
+}
+
+type Tripla = readonly [string, string, string];
+type Evidencia = { habilidades: readonly Tripla[]; conteudos: readonly Tripla[] };
+
+const BNCC = baseCurricular.bncc as Readonly<Record<string, { ano: number; descricao: string }>>;
+const CONTEUDOS_ITEACH = baseCurricular.conteudosIteach as Readonly<
+  Record<string, { nome: string; anos: number[]; habilidades: string[] }>
+>;
+const HABILIDADES_POR_CODIGO = baseCurricular.habilidades as Readonly<Record<string, readonly string[]>>;
+const CONTEUDOS_POR_CODIGO = baseCurricular.conteudos as Readonly<Record<string, readonly string[]>>;
+const EVIDENCIAS = baseCurricular.evidencias as unknown as Readonly<Record<string, Readonly<Record<string, Evidencia>>>>;
+
+const codigoDe = (causa: string) => POR_NOME.get(canonicalizarCausaRaiz(causa))?.codigo;
+
+export function habilidadeBncc(codigo: string): HabilidadeBncc | null {
+  const h = BNCC[codigo];
+  return h ? { codigo, ano: h.ano, descricao: h.descricao } : null;
+}
+
+export function conteudoIteach(id: string): ConteudoIteach | null {
+  const c = CONTEUDOS_ITEACH[id];
+  return c ? { id, nome: c.nome, anos: c.anos, habilidades: c.habilidades } : null;
+}
+
+/** Habilidades BNCC (EF) da dificuldade, aceitando sinônimos. Fora do catálogo ou fora da BNCC EF: nenhuma. */
+export function habilidadesBnccDe(causa: string): HabilidadeBncc[] {
+  const codigo = codigoDe(causa);
+  return (codigo ? HABILIDADES_POR_CODIGO[codigo] ?? [] : []).flatMap((h) => habilidadeBncc(h) ?? []);
+}
+
+/** Conteúdos iTeach (decomposição das habilidades BNCC) que formam a dificuldade. */
+export function conteudosIteachDe(causa: string): ConteudoIteach[] {
+  const codigo = codigoDe(causa);
+  return (codigo ? CONTEUDOS_POR_CODIGO[codigo] ?? [] : []).flatMap((c) => conteudoIteach(c) ?? []);
+}
+
+/**
+ * Por que cada pré-requisito direto vem antes da dificuldade: as relações BNCC (habilidade → habilidade) e
+ * entre conteúdos (conteúdo → conteúdo) que o sustentam. Pré-requisitos escritos à mão (fora da BNCC EF)
+ * aparecem sem relações.
+ */
+export function relacoesDePrerequisito(causa: string): RelacaoPrerequisito[] {
+  const codigo = codigoDe(causa);
+  if (!codigo) return [];
+  const porPre = EVIDENCIAS[codigo] ?? {};
+  const montar = <T>(triplas: readonly Tripla[], achar: (x: string) => T | null): Relacao<T>[] =>
+    triplas.flatMap(([de, para, justificativa]) => {
+      const a = achar(de);
+      const b = achar(para);
+      return a && b ? [{ de: a, para: b, justificativa }] : [];
+    });
+  return (PREREQUISITOS[codigo] ?? []).map((pre) => ({
+    prerequisito: NOME_POR_CODIGO.get(pre) as string,
+    conteudos: montar(porPre[pre]?.conteudos ?? [], conteudoIteach),
+    habilidades: montar(porPre[pre]?.habilidades ?? [], habilidadeBncc),
+  }));
+}
+
+const listaBncc = (codigos: readonly string[]) => (codigos.length ? ` (${codigos.join(", ")})` : "");
+
+/**
+ * Uma frase por relação: "CONTEÚDO X (códigos) é necessário para CONTEÚDO Y (códigos): justificativa".
+ * Prefere as relações entre conteúdos, que têm nome; sem elas, usa as relações entre habilidades.
+ */
+export function explicarPrerequisitos(causa: string, maximoPorPrerequisito = 1): string[] {
+  return relacoesDePrerequisito(causa).flatMap((r) => {
+    const frases = r.conteudos.length
+      ? r.conteudos.map(
+          (c) =>
+            `${c.de.nome}${listaBncc(c.de.habilidades)} é necessário para ${c.para.nome}${listaBncc(c.para.habilidades)}: ${c.justificativa}`
+        )
+      : r.habilidades.map((h) => `${h.de.codigo} é necessária para ${h.para.codigo}: ${h.justificativa}`);
+    return (frases.length ? frases : [`${r.prerequisito} vem antes de ${canonicalizarCausaRaiz(causa)}.`])
+      .slice(0, maximoPorPrerequisito)
+      .map((f) => `[${r.prerequisito} → ${canonicalizarCausaRaiz(causa)}] ${f}`);
+  });
+}

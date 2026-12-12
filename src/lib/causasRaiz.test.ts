@@ -5,7 +5,11 @@ import {
   normalizarChaveCausaRaiz,
   CATALOGO_DIFICULDADES,
   PREREQUISITOS,
+  conteudosIteachDe,
+  explicarPrerequisitos,
+  habilidadesBnccDe,
   prerequisitosDe,
+  relacoesDePrerequisito,
 } from "./causasRaiz";
 
 describe("causasRaiz", () => {
@@ -128,5 +132,47 @@ describe("pré-requisitos", () => {
     expect(prerequisitosDe("Potência")).toEqual(["Operações com Decimais", "Regra de Sinais"]);
     expect(prerequisitosDe("Equação do 1º grau")).toEqual(["Regra de Sinais"]);
     expect(prerequisitosDe("Inventada")).toEqual([]);
+  });
+});
+
+describe("BNCC nos pré-requisitos", () => {
+  it("liga cada dificuldade às habilidades BNCC e aos conteúdos iTeach", () => {
+    expect(habilidadesBnccDe("Soma de Frações").map((h) => h.codigo)).toEqual(["EF06MA10"]);
+    expect(habilidadesBnccDe("MMC")[0]).toMatchObject({ codigo: "EF06MA10", ano: 6 });
+    expect(conteudosIteachDe("Soma de Frações")).toEqual([
+      expect.objectContaining({ id: "N31", nome: "Adição e subtração de frações", habilidades: ["EF06MA10"] }),
+    ]);
+    expect(habilidadesBnccDe("Fórmula de Bhaskara")).toEqual([]);
+    expect(habilidadesBnccDe("Inventada")).toEqual([]);
+  });
+
+  it("todo pré-requisito derivado da BNCC tem ao menos uma relação que o sustenta", () => {
+    for (const d of CATALOGO_DIFICULDADES) {
+      if (["JUROS_SIMPLES", "BHASKARA", "DISCRIMINANTE", "FUNC_QUAD"].includes(d.codigo)) continue;
+      const relacoes = relacoesDePrerequisito(d.nome);
+      expect(relacoes.map((r) => r.prerequisito)).toEqual(prerequisitosDe(d.nome));
+      for (const r of relacoes) expect(r.conteudos.length + r.habilidades.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("as relações vão de um conteúdo do pré-requisito para um conteúdo da dificuldade", () => {
+    const [r] = relacoesDePrerequisito("Regra de Sinais");
+    expect(r.prerequisito).toBe("Operações Básicas");
+    expect(r.conteudos[0]).toMatchObject({ de: { id: "N11" }, para: { id: "N45" } });
+    expect(r.conteudos[0].para.habilidades).toContain("EF07MA04");
+  });
+
+  it("no conflito entre habilidades e conteúdos, vale o sentido dos conteúdos", () => {
+    expect(prerequisitosDe("Equação de 2º Grau")).toContain("Produtos Notáveis e Fatoração");
+    expect(prerequisitosDe("Fatoração")).not.toContain("Equação de 2º Grau");
+  });
+
+  it("explica o pré-requisito com os códigos BNCC", () => {
+    expect(explicarPrerequisitos("Equação de 2º Grau")).toContain(
+      "[Produtos Notáveis e Fatoração → Equação de 2º Grau] Produtos notáveis e fatoração (EF09MA09) é necessário para " +
+        "Equações do 2º grau por fatoração (EF09MA09): A resolução depende de fatorar."
+    );
+    expect(explicarPrerequisitos("Juros Simples")).toEqual(["[Porcentagem → Juros Simples] Porcentagem vem antes de Juros Simples."]);
+    expect(explicarPrerequisitos("Inventada")).toEqual([]);
   });
 });
