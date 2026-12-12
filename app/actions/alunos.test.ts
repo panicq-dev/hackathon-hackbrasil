@@ -113,4 +113,13 @@ describe("gerarInsightsAluno", () => {
       max_completion_tokens: 1800,
     });
   });
+
+  it("usa o modelo reserva se o 120b estiver fora do ar", async () => {
+    mockGroqCreate.mockRejectedValueOnce(Object.assign(new Error("timeout"), { status: 503 }));
+
+    const resultado = await gerarInsightsAluno("turma-1", 20, 2026, 1);
+
+    expect(resultado.ok).toBe(true);
+    expect(mockGroqCreate.mock.calls.map((c) => c[0].model)).toEqual(["openai/gpt-oss-120b", "openai/gpt-oss-20b"]);
+  });
 });

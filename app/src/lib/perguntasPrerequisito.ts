@@ -1,8 +1,9 @@
-import Groq from "groq-sdk";
+import { pool } from "@/app/src/db";
 import { EstruturaQuestao, MapeamentoErro, NoDiagnostico } from "@/app/src/types";
 import { prerequisitosDe } from "./causasRaiz";
 import { sanitizarNoDiagnostico } from "./diagnosticoAdaptativo";
 import { avisoDeFalha, obterJsonCompleto } from "./groqJson";
+import { obterGroq } from "./groqCliente";
 
 function hipotesesDaArvore(no: NoDiagnostico | undefined): string[] {
   return no ? [no.hipotese, ...hipotesesDaArvore(no.seErrar), ...hipotesesDaArvore(no.seAcertar)] : [];
@@ -34,24 +35,31 @@ export function anexarPerguntasPrerequisito(questoes: EstruturaQuestao[], pergun
   }));
 }
 
-/** Validação do JSON da IA (fronteira de confiança): só nós completos e de pré-requisitos pedidos. */
+/** Validação do JSON da IA (fronteira de confiança): só nós completos, de pré-requisitos pedidos e sem pergunta repetida. */
 export function validarPerguntasPrerequisito(dados: unknown, pedidos: string[]): NoDiagnostico[] | null {
   const lista = (dados as { perguntas?: unknown })?.perguntas;
   if (!Array.isArray(lista)) return null;
   const vistas = new Set<string>();
   const nos = lista
     .map((v) => sanitizarNoDiagnostico(v))
-    .filter((n): n is NoDiagnostico => Boolean(n) && pedidos.includes(n!.hipotese) && !vistas.has(n!.hipotese) && Boolean(vistas.add(n!.hipotese)))
+    .filter((n): n is NoDiagnostico => {
+      if (!n || !pedidos.includes(n.hipotese)) return false;
+      const chave = `${n.hipotese}|${n.pergunta.toLowerCase().replace(/\s+/g, "")}`;
+      return !vistas.has(chave) && Boolean(vistas.add(chave));
+    })
     .map(({ hipotese, pergunta, respostaCorreta, confirmacao }) => ({ hipotese, pergunta, respostaCorreta, ...(confirmacao ? { confirmacao } : {}) }));
   return nos.length ? nos : null;
 }
 
+/** Quantas perguntas diferentes guardar por pré-requisito: cada prova sorteia uma, para o aluno não decorar. */
+export const PERGUNTAS_POR_PREREQUISITO = 5;
+
 export function promptPerguntasPrerequisito(pedidos: string[]): string {
-  return `Crie UMA pergunta curta de Matemática para cada dificuldade abaixo, para testar se o aluno domina esse pré-requisito.
+  return `Crie ${PERGUNTAS_POR_PREREQUISITO} perguntas curtas e DIFERENTES ENTRE SI de Matemática para cada dificuldade abaixo, para testar se o aluno domina esse pré-requisito.
 Dificuldades: ${pedidos.join(" | ")}
 Regras:
 - "hipotese": exatamente o nome da dificuldade, como escrito acima.
-- "pergunta": curta, direta, SEM contexto, testando SÓ essa dificuldade (ex.: "Operações Básicas" → "Quanto é 7 × 8?").
+- "pergunta": curta, direta, SEM contexto, testando SÓ essa dificuldade (ex.: "Operações Básicas" → "Quanto é 7 × 8?"). Varie os números e, quando couber, a operação entre as perguntas da mesma dificuldade.
 - "respostaCorreta": um único número ou palavra, fácil de conferir.
 - "confirmacao": {"pergunta", "respostaCorreta"} testando a MESMA dificuldade com outros números.
 Responda SOMENTE com JSON: {"perguntas": [{"hipotese": "string", "pergunta": "string", "respostaCorreta": "string", "confirmacao": {"pergunta": "string", "respostaCorreta": "string"}}]}`;
@@ -59,39 +67,92 @@ Responda SOMENTE com JSON: {"perguntas": [{"hipotese": "string", "pergunta": "st
 
 type CriarChat = Parameters<typeof obterJsonCompleto>[0];
 
-let groq: Groq | null = null;
 function chamarGroq(prompt: string) {
-  groq ??= new Groq({ apiKey: process.env.GROQ_API_KEY });
-  return groq.chat.completions.create({
+  return obterGroq().chat.completions.create({
     model: "openai/gpt-oss-120b",
     messages: [{ role: "user", content: prompt }],
     response_format: { type: "json_object" },
     reasoning_effort: "low",
     reasoning_format: "hidden",
     temperature: 0.2,
-    max_completion_tokens: 4096,
+    max_completion_tokens: 8192,
   });
 }
 
+/** Onde ficam as perguntas já geradas, reaproveitadas entre provas. */
+export type BancoPerguntasPrerequisito = {
+  ler: (hipoteses: string[]) => Promise<NoDiagnostico[]>;
+  salvar: (nos: NoDiagnostico[]) => Promise<void>;
+};
+
+let tabelaCriada = false;
+const bancoPostgres: BancoPerguntasPrerequisito = {
+  async ler(hipoteses) {
+    if (!tabelaCriada) {
+      await pool.query(`CREATE TABLE IF NOT EXISTS perguntas_prerequisito (
+        id SERIAL PRIMARY KEY,
+        hipotese TEXT NOT NULL,
+        pergunta TEXT NOT NULL,
+        no JSONB NOT NULL,
+        criado_em TIMESTAMP WITH TIME ZONE DEFAULT NOW() NOT NULL,
+        UNIQUE (hipotese, pergunta)
+      )`);
+      tabelaCriada = true;
+    }
+    const { rows } = await pool.query(`SELECT no FROM perguntas_prerequisito WHERE hipotese = ANY($1)`, [hipoteses]);
+    // o que vem do banco passa pela mesma validação do que vem da IA
+    return validarPerguntasPrerequisito({ perguntas: rows.map((r) => r.no) }, hipoteses) ?? [];
+  },
+  async salvar(nos) {
+    for (const no of nos) {
+      await pool.query(
+        `INSERT INTO perguntas_prerequisito (hipotese, pergunta, no) VALUES ($1, $2, $3::jsonb) ON CONFLICT DO NOTHING`,
+        [no.hipotese, no.pergunta, JSON.stringify(no)]
+      );
+    }
+  },
+};
+
 /**
- * Pede à IA, numa chamada só, perguntas para os pré-requisitos que nenhuma árvore da prova testa.
- * Se a IA falhar, a prova segue como antes: sem essas perguntas, o motor só não chega à origem.
+ * Completa os pré-requisitos que nenhuma árvore da prova testa, com UMA pergunta por pré-requisito (como antes).
+ * A pergunta é sorteada de um banco de perguntas já geradas; a IA só é chamada para pré-requisitos com menos de
+ * PERGUNTAS_POR_PREREQUISITO guardadas. Se a IA ou o banco falharem, a prova segue com o que houver.
  */
 export async function completarPrerequisitos(
   questoes: EstruturaQuestao[],
-  chamar: (prompt: string) => ReturnType<CriarChat> = chamarGroq
+  chamar: (prompt: string) => ReturnType<CriarChat> = chamarGroq,
+  banco: BancoPerguntasPrerequisito = bancoPostgres,
+  sortear: (n: number) => number = (n) => Math.floor(Math.random() * n)
 ): Promise<EstruturaQuestao[]> {
   const pedidos = prerequisitosSemPergunta(questoes);
   if (pedidos.length === 0) return questoes;
-  try {
-    const prompt = promptPerguntasPrerequisito(pedidos);
-    const perguntas = await obterJsonCompleto(
-      (falha) => chamar(falha ? `${prompt}\n\n${avisoDeFalha(falha)}` : prompt),
-      (dados) => validarPerguntasPrerequisito(dados, pedidos)
-    );
-    return anexarPerguntasPrerequisito(questoes, perguntas);
-  } catch (erro) {
-    console.warn("Não foi possível gerar perguntas de pré-requisito:", erro);
-    return questoes;
+
+  const guardadas = await banco.ler(pedidos).catch((erro) => {
+    console.warn("Não foi possível ler o banco de perguntas de pré-requisito:", erro);
+    return [] as NoDiagnostico[];
+  });
+  const contar = (h: string) => guardadas.filter((n) => n.hipotese === h).length;
+  const faltam = pedidos.filter((h) => contar(h) < PERGUNTAS_POR_PREREQUISITO);
+
+  if (faltam.length > 0) {
+    try {
+      const prompt = promptPerguntasPrerequisito(faltam);
+      const novas = await obterJsonCompleto(
+        (falha) => chamar(falha ? `${prompt}
+
+${avisoDeFalha(falha)}` : prompt),
+        (dados) => validarPerguntasPrerequisito(dados, faltam)
+      );
+      guardadas.push(...novas);
+      await banco.salvar(novas).catch((erro) => console.warn("Não foi possível guardar perguntas de pré-requisito:", erro));
+    } catch (erro) {
+      console.warn("Não foi possível gerar perguntas de pré-requisito:", erro);
+    }
   }
+
+  const escolhidas = pedidos.flatMap((h) => {
+    const opcoes = guardadas.filter((n) => n.hipotese === h);
+    return opcoes.length ? [opcoes[sortear(opcoes.length)]] : [];
+  });
+  return escolhidas.length ? anexarPerguntasPrerequisito(questoes, escolhidas) : questoes;
 }

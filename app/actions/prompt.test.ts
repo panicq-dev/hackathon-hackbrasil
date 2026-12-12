@@ -155,4 +155,17 @@ describe("gerarAvaliacao", () => {
     const ids = res!.questoes.flatMap((q) => q.camposValidacao.map((c) => c.id));
     expect(new Set(ids).size).toBe(ids.length); // ids únicos mesmo vindo de lotes diferentes
   });
+
+  it("lotes paralelos: prefixo fixo igual e um contexto diferente para cada questão", async () => {
+    mockGroqCreate.mockResolvedValue(respostaGroqValida());
+
+    await gerarAvaliacao("Frações", "", 20, "T1", { usarBancoComunidade: false });
+
+    const chamadas = mockGroqCreate.mock.calls.map((c) => c[0].messages);
+    expect(chamadas).toHaveLength(7); // 20 questões em lotes de 3
+    expect(new Set(chamadas.map((m) => m[0].content)).size).toBe(1); // system idêntico → cache de prefixo
+    const contextos = chamadas.flatMap((m) => [...m[1].content.matchAll(/Questão \d+: (.+)/g)].map((r) => r[1]));
+    expect(contextos).toHaveLength(20);
+    expect(new Set(contextos).size).toBe(20); // nenhuma questão repete situação-problema
+  });
 });
