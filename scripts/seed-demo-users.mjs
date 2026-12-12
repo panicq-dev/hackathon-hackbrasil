@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import dotenv from 'dotenv';
 import pg from 'pg';
@@ -8,17 +9,18 @@ const { Pool } = pg;
 
 // Dono da "Turma de demonstração": professor.teste2. Os botões de demo da landing (app/actions/demo.ts)
 // entram como professor.teste2 e aluno.teste2, então o aluno precisa estar na turma desse professor.
+// Senhas aleatórias a cada execução: nenhuma senha fica no código, e as contas só abrem pelos botões de demo.
 const INDICE_PROFESSOR_DA_TURMA = 1;
 const CONTAS_DE_TESTE = {
   professores: [
-    { nome: 'Professor teste 1', email: 'professor.teste1@example.test', senha: 'ProfTeste1!' },
-    { nome: 'Professor teste 2', email: 'professor.teste2@example.test', senha: 'ProfTeste2!' },
-    { nome: 'Professor teste 3', email: 'professor.teste3@example.test', senha: 'ProfTeste3!' },
+    { nome: 'Professor teste 1', email: 'professor.teste1@example.test' },
+    { nome: 'Professor teste 2', email: 'professor.teste2@example.test' },
+    { nome: 'Professor teste 3', email: 'professor.teste3@example.test' },
   ],
   alunos: [
-    { nome: 'Aluno teste 1', email: 'aluno.teste1@example.test', senha: 'AlunoTeste1!', matricula: 'DEMO-ALUNO-01', avatarId: 'avatar-01' },
-    { nome: 'Aluno teste 2', email: 'aluno.teste2@example.test', senha: 'AlunoTeste2!', matricula: 'DEMO-ALUNO-02', avatarId: 'avatar-02' },
-    { nome: 'Aluno teste 3', email: 'aluno.teste3@example.test', senha: 'AlunoTeste3!', matricula: 'DEMO-ALUNO-03', avatarId: 'avatar-03' },
+    { nome: 'Aluno teste 1', email: 'aluno.teste1@example.test', matricula: 'DEMO-ALUNO-01', avatarId: 'avatar-01' },
+    { nome: 'Aluno teste 2', email: 'aluno.teste2@example.test', matricula: 'DEMO-ALUNO-02', avatarId: 'avatar-02' },
+    { nome: 'Aluno teste 3', email: 'aluno.teste3@example.test', matricula: 'DEMO-ALUNO-03', avatarId: 'avatar-03' },
   ],
 };
 
@@ -133,7 +135,7 @@ async function main() {
 
     const hashes = await Promise.all(
       [...CONTAS_DE_TESTE.professores, ...CONTAS_DE_TESTE.alunos]
-        .map((conta) => bcrypt.hash(conta.senha, 10))
+        .map(() => bcrypt.hash(crypto.randomBytes(24).toString('base64url'), 10))
     );
     const professores = await Promise.all(
       CONTAS_DE_TESTE.professores.map((conta, index) =>

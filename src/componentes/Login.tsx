@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Perfil } from '@/src/types';
 import { loginUsuario } from '@/app/actions/login';
+import BotaoDemo from '@/src/componentes/landing/BotaoDemo';
 
 const INK = '#0A2E4A';
 
@@ -49,18 +50,6 @@ type LoginProps = {
   onLoginSucesso?: () => void;
 };
 
-const CONTAS_DE_TESTE: Record<Perfil, { nome: string; email: string; senha: string }[]> = {
-  professor: [
-    { nome: 'Professor teste 1', email: 'professor.teste1@example.test', senha: 'ProfTeste1!' },
-    { nome: 'Professor teste 2', email: 'professor.teste2@example.test', senha: 'ProfTeste2!' },
-    { nome: 'Professor teste 3', email: 'professor.teste3@example.test', senha: 'ProfTeste3!' },
-  ],
-  aluno: [
-    { nome: 'Aluno teste 1', email: 'aluno.teste1@example.test', senha: 'AlunoTeste1!' },
-    { nome: 'Aluno teste 2', email: 'aluno.teste2@example.test', senha: 'AlunoTeste2!' },
-    { nome: 'Aluno teste 3', email: 'aluno.teste3@example.test', senha: 'AlunoTeste3!' },
-  ],
-};
 
 export default function Login({ onLoginSucesso }: LoginProps) {
   const router = useRouter();
@@ -70,16 +59,6 @@ export default function Login({ onLoginSucesso }: LoginProps) {
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
-  const [mostrarModoTeste, setMostrarModoTeste] = useState(false);
-  const mostrarContasDeTeste = true; // exibido também em produção (demo do hackathon)
-
-  function preencherContaDeTeste(conta: (typeof CONTAS_DE_TESTE)[Perfil][number], perfilConta: Perfil) {
-    setPerfil(perfilConta);
-    setEmail(conta.email);
-    setSenha(conta.senha);
-    setErro('');
-    setMostrarModoTeste(false);
-  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -160,8 +139,7 @@ export default function Login({ onLoginSucesso }: LoginProps) {
               aria-selected={perfil === 'professor'}
               onClick={() => {
                 setPerfil('professor');
-                setMostrarModoTeste(false);
-                setEmail('');
+                            setEmail('');
                 setSenha('');
                 setErro('');
               }}
@@ -176,8 +154,7 @@ export default function Login({ onLoginSucesso }: LoginProps) {
               aria-selected={perfil === 'aluno'}
               onClick={() => {
                 setPerfil('aluno');
-                setMostrarModoTeste(false);
-                setEmail('');
+                            setEmail('');
                 setSenha('');
                 setErro('');
               }}
@@ -275,44 +252,6 @@ export default function Login({ onLoginSucesso }: LoginProps) {
             </button>
           </div>
 
-          {mostrarContasDeTeste && (
-            <div className="space-y-3">
-              <button
-                type="button"
-                aria-expanded={mostrarModoTeste}
-                aria-controls="contas-modo-teste"
-                onClick={() => setMostrarModoTeste((aberto) => !aberto)}
-                className="w-full rounded-[18px] border-2 border-dashed border-[#0A2E4A]/40 px-4 py-2.5 text-sm font-extrabold text-[#14507F] transition hover:border-[#0A2E4A] hover:bg-[#EBF5FF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2496ED]/30"
-              >
-                {mostrarModoTeste ? 'Fechar modo teste' : 'Modo teste'}
-              </button>
-
-              {mostrarModoTeste && (
-                <section
-                  id="contas-modo-teste"
-                  aria-label={`Escolha uma conta de teste de ${perfil === 'professor' ? 'professor' : 'aluno'}`}
-                  className="space-y-3 rounded-[18px] border-2 border-[#0A2E4A]/20 bg-[#F6FBFF] p-3"
-                >
-                  <h2 className="text-xs font-extrabold uppercase tracking-wide text-[#4A6B85]">
-                    {perfil === 'professor' ? 'Professores' : 'Alunos'}
-                  </h2>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                    {CONTAS_DE_TESTE[perfil].map((conta) => (
-                      <button
-                        key={conta.email}
-                        type="button"
-                        onClick={() => preencherContaDeTeste(conta, perfil)}
-                        className="rounded-xl border border-[#0A2E4A]/20 bg-white px-3 py-2 text-left text-xs font-bold text-[#14507F] transition hover:border-[#0A2E4A] hover:bg-[#EBF5FF] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2496ED]/30"
-                      >
-                        {conta.nome}
-                      </button>
-                    ))}
-                  </div>
-                </section>
-              )}
-            </div>
-          )}
-
           {/* Cadastro */}
           <p className="flex items-center justify-center gap-1.5 pt-1 text-center text-xs font-extrabold text-[#4A6B85]">
             <Star className="h-3.5 w-3.5 fill-[#FFC53D] text-[#FFC53D]" />
@@ -326,6 +265,14 @@ export default function Login({ onLoginSucesso }: LoginProps) {
           </p>
         </div>
       </form>
+          {/* Demo sem cadastro: o servidor entra numa conta fictícia, sem expor senha no navegador */}
+          <div className="relative z-20 mx-auto mt-4 w-full max-w-xl space-y-2 rounded-[18px] bg-white/90 border-2 border-dashed border-[#0A2E4A]/30 p-3">
+            <p className="text-center text-xs font-extrabold uppercase tracking-wide text-[#4A6B85]">Testar sem cadastro</p>
+            <div className="flex flex-wrap justify-center gap-2">
+              <BotaoDemo perfil="professor" texto="Demo do professor" tamanho="compacto" />
+              <BotaoDemo perfil="aluno" texto="Demo do aluno" tamanho="compacto" />
+            </div>
+          </div>
     </main>
   );
 }

@@ -190,7 +190,7 @@ Arquivos centrais, para quem está começando:
 | `src/lib/diagnosticoAdaptativo.ts` | A investigação das causas de cada erro |
 | `src/lib/relatorioAvaliacao.ts` | A correção e o relatório consolidado que o professor vê |
 | `src/lib/causasRaiz.ts` | O catálogo de dificuldades e a padronização dos nomes |
-| `src/lib/session.ts` | Login: cookie assinado com HMAC-SHA256 (chave do `SESSION_SECRET` ou derivada do `DATABASE_URL`), validade de 7 dias. Após 5 senhas erradas, o e-mail fica bloqueado por 15 minutos (`limiteTentativas.ts`) |
+| `src/lib/session.ts` | Login: cookie assinado com HMAC-SHA256 (chave do `SESSION_SECRET` ou derivada do `DATABASE_URL`), validade de 7 dias. Após 5 senhas erradas, o e-mail fica bloqueado por 15 minutos (`limiteTentativas.ts`, guardado na tabela `tentativas_login` do Postgres, então vale para todas as instâncias) |
 
 **Regra de segurança importante:** tudo que é exportado de um arquivo `"use server"` vira um endpoint que qualquer pessoa
 pode chamar. Por isso toda action checa a sessão logo no início, e funções que não checam (como
@@ -239,7 +239,7 @@ GROQ_API_KEY=gsk_...
 npm run db:migrate
 ```
 
-Esse comando aplica as migrações de `drizzle/0001` a `drizzle/0006` (lixeira, avatares de perfil, matrícula única por turma e rascunho de avaliações) dentro de uma transação.
+Esse comando aplica as migrações de `drizzle/0001` a `drizzle/0007` (lixeira, avatares de perfil, matrícula única por turma, rascunho de avaliações e limite de tentativas de login) dentro de uma transação.
 As migrações são idempotentes: pode rodar de novo sem problema.
 
 A tabela `respostas_avaliacoes` é criada sozinha na primeira vez que alguém abre as avaliações.
@@ -336,7 +336,7 @@ Se alterar o banco, rode `npm run db:migrate` apontando o `.env` para o banco de
 
 **URL:** [iteach-hackbrasil.vercel.app](https://iteach-hackbrasil.vercel.app)
 
-| Perfil | E-mail | Senha |
-|---|---|---|
-| Professor | `m@m.com` | `Maria1010` |
+Sem cadastro e sem senha: na página inicial ou em `/login`, clique em **Demo do professor** ou **Demo do aluno**
+(ou abra [`/demo`](https://iteach-hackbrasil.vercel.app/demo)). O servidor entra em contas fictícias criadas por
+`npm run db:seed:demo`, que grava senhas aleatórias: nenhuma senha de demonstração fica no código.
 

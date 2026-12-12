@@ -1,7 +1,7 @@
 "use server";
 
 import bcrypt from "bcryptjs";
-import { pool } from "@/src/db";
+import { buscarUsuario, paraSessao } from "@/src/lib/contaUsuario";
 import {
   criarSessao,
   destruirSessao,
@@ -53,50 +53,20 @@ export async function loginUsuario(d: DadosLogin): Promise<ResultadoLogin> {
     }
 
     const chaveLimite = `${d.perfil}:${email}`;
-    if (estaBloqueado(chaveLimite)) {
+    if (await estaBloqueado(chaveLimite)) {
       return { erro: "Muitas tentativas. Aguarde 15 minutos e tente de novo." };
     }
 
-    // aluno só entra se a conta e a turma estiverem ativas
-    const consulta = d.perfil === "professor"
-      ? `SELECT id, nome, email, senha_hash, avatar_id, NULL AS matricula, NULL AS turma_id
-           FROM professores
-          WHERE lower(email) = $1
-          LIMIT 1`
-      : `SELECT a.id, a.nome, a.email, a.senha_hash, a.avatar_id, a.matricula, a.turma_id
-           FROM alunos a
-           JOIN turmas t ON t.id = a.turma_id
-          WHERE lower(a.email) = $1
-            AND a.ativo = true
-            AND t.arquivada_em IS NULL
-          LIMIT 1`;
-    const { rows } = await pool.query<{
-      id: number;
-      nome: string;
-      email: string;
-      senha_hash: string;
-      avatar_id: string;
-      matricula: string | null;
-      turma_id: string | null;
-    }>(consulta, [email]);
-
-    const row = rows[0];
+    const row = await buscarUsuario(d.perfil, email);
     // compara mesmo sem usuário (hash falso) para o tempo de resposta não revelar quais e-mails existem
     const senhaConfere = await bcrypt.compare(senha, row?.senha_hash ?? HASH_FALSO);
     if (!row || !senhaConfere) {
-      registrarFalha(chaveLimite);
+      await registrarFalha(chaveLimite);
       return { erro: MSG_CREDENCIAIS };
     }
-    limparFalhas(chaveLimite);
+    await limparFalhas(chaveLimite);
 
-    const usuario: Omit<UsuarioSessao, "exp"> = {
-      id: row.id,
-      nome: row.nome,
-      email: row.email,
-      perfil: d.perfil,
-      avatarId: row.avatar_id,
-      ...(d.perfil === "aluno" && { turmaId: row.turma_id ?? undefined, matricula: row.matricula ?? undefined }),
-    };
+    const usuario = paraSessao(d.perfil, row);
 
     await criarSessao(usuario);
     return { ok: true, usuario };

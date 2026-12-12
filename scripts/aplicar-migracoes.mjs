@@ -28,6 +28,7 @@ if (!process.env.DATABASE_URL) {
         '0004_expandir_catalogo_avatares.sql',
         '0005_matricula_unica_por_turma.sql',
         '0006_avaliacao_rascunho.sql',
+        '0007_tentativas_login.sql',
       ]) {
         const sql = fs.readFileSync(path.join(scriptDir, '..', 'drizzle', migration), 'utf8');
         await client.query(sql);
