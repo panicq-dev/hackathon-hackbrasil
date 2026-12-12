@@ -1,0 +1,392 @@
+{
+ "fonte": "gerado por DADOS - iTeach/base_matematica/scripts/gerar_causas_raiz.py a partir de entregaveis/",
+ "habilidades": {
+  "OPER_BASICAS": [
+   "EF03MA05",
+   "EF04MA03",
+   "EF04MA06",
+   "EF04MA07"
+  ],
+  "REGRA_SINAIS": [
+   "EF07MA03",
+   "EF07MA04"
+  ],
+  "FRAC_SOMA": [
+   "EF06MA10"
+  ],
+  "FRAC_MULT": [
+   "EF06MA09",
+   "EF07MA11"
+  ],
+  "FRAC_DIV": [
+   "EF07MA11"
+  ],
+  "DECIMAIS": [
+   "EF05MA07",
+   "EF05MA08",
+   "EF06MA11"
+  ],
+  "RAZAO_PROP": [
+   "EF05MA12",
+   "EF07MA09",
+   "EF07MA17",
+   "EF08MA12"
+  ],
+  "REGRA_TRES": [
+   "EF08MA13",
+   "EF09MA08"
+  ],
+  "PORCENTAGEM": [
+   "EF05MA06",
+   "EF06MA13",
+   "EF07MA02",
+   "EF08MA04"
+  ],
+  "JUROS_COMPOSTOS": [
+   "EF09MA05"
+  ],
+  "EQ_1GRAU": [
+   "EF07MA18"
+  ],
+  "EQ_2GRAU": [
+   "EF08MA09",
+   "EF09MA09"
+  ],
+  "SISTEMAS": [
+   "EF08MA08"
+  ],
+  "FUNC_AFIM": [
+   "EF09MA06"
+  ],
+  "GRAFICO": [
+   "EF04MA27",
+   "EF05MA24",
+   "EF06MA32",
+   "EF07MA37",
+   "EF09MA21"
+  ],
+  "POTENCIACAO": [
+   "EF08MA01"
+  ],
+  "RADICIACAO": [
+   "EF08MA02"
+  ],
+  "FATORACAO": [
+   "EF09MA09"
+  ],
+  "PITAGORAS": [
+   "EF09MA13",
+   "EF09MA14"
+  ],
+  "SEMELHANCA": [
+   "EF09MA12"
+  ],
+  "AREA": [
+   "EF07MA31",
+   "EF07MA32",
+   "EF08MA19"
+  ],
+  "PERIMETRO": [
+   "EF04MA20"
+  ],
+  "VOLUME": [
+   "EF05MA21",
+   "EF07MA30",
+   "EF08MA21",
+   "EF09MA19"
+  ],
+  "UNIDADES": [
+   "EF05MA19",
+   "EF07MA29",
+   "EF08MA20",
+   "EF09MA18"
+  ],
+  "ESTATISTICA": [
+   "EF07MA35",
+   "EF08MA25"
+  ],
+  "PROBABILIDADE": [
+   "EF05MA23",
+   "EF06MA30",
+   "EF08MA22",
+   "EF09MA20"
+  ],
+  "COMBINATORIA": [
+   "EF04MA08",
+   "EF05MA09",
+   "EF08MA03"
+  ]
+ },
+ "saeb": {
+  "OPER_BASICAS": [
+   "5N1.5",
+   "5N1.6",
+   "5N2.1",
+   "5N2.2",
+   "SAEB5_D17",
+   "SAEB5_D18",
+   "SAEB5_D19",
+   "SAEB5_D20"
+  ],
+  "REGRA_SINAIS": [
+   "9N1.5",
+   "SAEB9_D16",
+   "SAEB9_D18",
+   "SAEB9_D20"
+  ],
+  "FRAC_SOMA": [
+   "9N1.5",
+   "9N2.1",
+   "SAEB9_D25",
+   "SAEB9_D26"
+  ],
+  "FRAC_MULT": [
+   "9N1.5",
+   "9N2.1",
+   "SAEB9_D25",
+   "SAEB9_D26"
+  ],
+  "FRAC_DIV": [
+   "9N1.5",
+   "SAEB9_D25"
+  ],
+  "DECIMAIS": [
+   "5N1.5",
+   "5N1.6",
+   "5N2.1",
+   "5N2.2",
+   "5N2.3",
+   "5N2.4",
+   "9N2.1",
+   "SAEB5_D18",
+   "SAEB5_D20",
+   "SAEB5_D23",
+   "SAEB5_D25",
+   "SAEB9_D19",
+   "SAEB9_D25",
+   "SAEB9_D26"
+  ],
+  "RAZAO_PROP": [
+   "5A2.1",
+   "9A2.1",
+   "SAEB9_D22",
+   "SAEB9_D29"
+  ],
+  "REGRA_TRES": [
+   "9A2.1",
+   "SAEB9_D29"
+  ],
+  "PORCENTAGEM": [
+   "5N2.7",
+   "9N2.3",
+   "SAEB5_D26",
+   "SAEB9_D28"
+  ],
+  "JUROS_COMPOSTOS": [
+   "9N2.3",
+   "SAEB9_D28"
+  ],
+  "EQ_1GRAU": [
+   "9A1.1",
+   "9A1.2",
+   "SAEB9_D33"
+  ],
+  "EQ_2GRAU": [
+   "9A1.4",
+   "9A1.6",
+   "9A1.7",
+   "9A2.4",
+   "SAEB9_D31"
+  ],
+  "SISTEMAS": [
+   "9A1.2",
+   "9A2.3",
+   "SAEB9_D34",
+   "SAEB9_D35"
+  ],
+  "FUNC_AFIM": [
+   "9A1.8",
+   "9A2.5"
+  ],
+  "GRAFICO": [
+   "5E1.2",
+   "5E1.3",
+   "5E1.6",
+   "5E2.1",
+   "5E2.2",
+   "9E2.1",
+   "9E2.2",
+   "SAEB5_D27",
+   "SAEB5_D28",
+   "SAEB9_D36"
+  ],
+  "POTENCIACAO": [
+   "9N1.6",
+   "9N2.1",
+   "SAEB9_D18"
+  ],
+  "RADICIACAO": [
+   "9N1.6",
+   "SAEB9_D27"
+  ],
+  "FATORACAO": [
+   "9A1.4",
+   "9A1.6",
+   "9A1.7",
+   "9A2.4",
+   "SAEB9_D31"
+  ],
+  "PITAGORAS": [
+   "9G2.4",
+   "9G2.6",
+   "SAEB9_D10"
+  ],
+  "SEMELHANCA": [
+   "9G1.7",
+   "9G2.5",
+   "SAEB9_D7"
+  ],
+  "AREA": [
+   "9M2.3",
+   "SAEB9_D13"
+  ],
+  "PERIMETRO": [
+   "5M1.2",
+   "5M1.3",
+   "5M2.3",
+   "SAEB5_D11",
+   "SAEB5_D6",
+   "SAEB5_D7"
+  ],
+  "VOLUME": [
+   "5M1.4",
+   "9M2.4",
+   "SAEB9_D14"
+  ],
+  "UNIDADES": [
+   "5M2.2",
+   "5M2.3",
+   "5M2.4",
+   "9M2.1",
+   "SAEB5_D7",
+   "SAEB9_D14",
+   "SAEB9_D15"
+  ],
+  "ESTATISTICA": [
+   "9E1.4",
+   "9E1.5"
+  ],
+  "PROBABILIDADE": [
+   "5E2.3",
+   "9E2.4"
+  ],
+  "COMBINATORIA": [
+   "5N2.6",
+   "9N2.2"
+  ]
+ },
+ "prerequisitos": {
+  "FRAC_MULT": [
+   "DECIMAIS",
+   "FRAC_SOMA",
+   "REGRA_SINAIS"
+  ],
+  "FRAC_DIV": [
+   "FRAC_MULT"
+  ],
+  "DECIMAIS": [
+   "OPER_BASICAS"
+  ],
+  "RAZAO_PROP": [
+   "FRAC_MULT"
+  ],
+  "REGRA_TRES": [
+   "RAZAO_PROP"
+  ],
+  "PORCENTAGEM": [
+   "RAZAO_PROP"
+  ],
+  "JUROS_COMPOSTOS": [
+   "PORCENTAGEM"
+  ],
+  "EQ_1GRAU": [
+   "REGRA_SINAIS"
+  ],
+  "EQ_2GRAU": [
+   "EQ_1GRAU",
+   "RADICIACAO"
+  ],
+  "SISTEMAS": [
+   "EQ_1GRAU"
+  ],
+  "FUNC_AFIM": [
+   "REGRA_TRES"
+  ],
+  "GRAFICO": [
+   "PORCENTAGEM"
+  ],
+  "POTENCIACAO": [
+   "DECIMAIS",
+   "REGRA_SINAIS"
+  ],
+  "RADICIACAO": [
+   "POTENCIACAO"
+  ],
+  "FATORACAO": [
+   "EQ_2GRAU"
+  ],
+  "PITAGORAS": [
+   "RADICIACAO",
+   "REGRA_TRES",
+   "SEMELHANCA"
+  ],
+  "SEMELHANCA": [
+   "RAZAO_PROP"
+  ],
+  "AREA": [
+   "DECIMAIS"
+  ],
+  "PERIMETRO": [
+   "OPER_BASICAS"
+  ],
+  "VOLUME": [
+   "AREA"
+  ],
+  "UNIDADES": [
+   "FRAC_DIV",
+   "PERIMETRO",
+   "POTENCIACAO",
+   "VOLUME"
+  ],
+  "ESTATISTICA": [
+   "FRAC_DIV"
+  ],
+  "PROBABILIDADE": [
+   "COMBINATORIA",
+   "FRAC_DIV"
+  ],
+  "COMBINATORIA": [
+   "OPER_BASICAS"
+  ],
+  "JUROS_SIMPLES": [
+   "PORCENTAGEM"
+  ],
+  "BHASKARA": [
+   "DISCRIMINANTE",
+   "RADICIACAO"
+  ],
+  "DISCRIMINANTE": [
+   "POTENCIACAO",
+   "REGRA_SINAIS"
+  ],
+  "FUNC_QUAD": [
+   "EQ_2GRAU"
+  ]
+ },
+ "foraDaBnccEF": [
+  "BHASKARA",
+  "DISCRIMINANTE",
+  "FUNC_QUAD",
+  "JUROS_SIMPLES"
+ ]
+}

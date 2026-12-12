@@ -124,8 +124,9 @@ describe("pré-requisitos", () => {
   });
 
   it("devolve os pré-requisitos pelo nome, aceitando sinônimos", () => {
-    expect(prerequisitosDe("Juros Compostos")).toEqual(["Porcentagem", "Potenciação"]);
-    expect(prerequisitosDe("Potência")).toEqual(["Operações Básicas"]);
+    expect(prerequisitosDe("Juros Compostos")).toEqual(["Porcentagem"]);
+    expect(prerequisitosDe("Potência")).toEqual(["Operações com Decimais", "Regra de Sinais"]);
+    expect(prerequisitosDe("Equação do 1º grau")).toEqual(["Regra de Sinais"]);
     expect(prerequisitosDe("Inventada")).toEqual([]);
   });
 });
