@@ -71,7 +71,7 @@ export default function Login({ onLoginSucesso }: LoginProps) {
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(false);
   const [mostrarModoTeste, setMostrarModoTeste] = useState(false);
-  const mostrarContasDeTeste = process.env.NODE_ENV !== 'production';
+  const mostrarContasDeTeste = true; // exibido também em produção (demo do hackathon)
 
   function preencherContaDeTeste(conta: (typeof CONTAS_DE_TESTE)[Perfil][number], perfilConta: Perfil) {
     setPerfil(perfilConta);
