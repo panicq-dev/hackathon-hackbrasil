@@ -7,6 +7,7 @@ Professores sabem quem errou uma questão, mas raramente sabem por quê. "Quest�
 
 ## Como o iTeach resolve
 - O professor gera uma avaliação de Matemática com IA, alinhada à BNCC e ao Saeb, revisa o rascunho e publica para a turma.
+- Os pré-requisitos investigados vêm de 397 relações entre 163 conteúdos de Matemática ligados às 247 habilidades da BNCC do ensino fundamental (ex.: "adição e subtração com naturais", EF03MA05, é necessária para "operações com números inteiros", EF07MA04).
 - O aluno responde uma questão por vez. Quando erra uma etapa, o sistema faz perguntas diagnósticas curtas (ex.: "Quanto é 2³?") para testar hipóteses sobre a causa do erro.
 - O diagnóstico é adaptativo: várias causas raiz competem para explicar o erro e a mais provável é confirmada pelas respostas do aluno.
 - O professor recebe um mapa de lacunas de aprendizagem por turma, por aluno e por questão, com insights e recomendações de estudo gerados por IA.
@@ -17,7 +18,8 @@ Professores sabem quem errou uma questão, mas raramente sabem por quê. "Quest�
 - Alunos, que entram na turma com um código de 8 caracteres fornecido pelo professor.
 
 ## Páginas
-- [Início / login](https://iteach-hackbrasil.vercel.app/): acesso de professores e alunos, com modo de teste para demonstração.
+- [Início](https://iteach-hackbrasil.vercel.app/): apresentação do iTeach, como funciona e perguntas frequentes.
+- [Entrar](https://iteach-hackbrasil.vercel.app/login): acesso de professores e alunos, com modo de teste para demonstração.
 - [Cadastro](https://iteach-hackbrasil.vercel.app/register): criação de conta de professor ou aluno.
 
 ## Fatos rápidos
