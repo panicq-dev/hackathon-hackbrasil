@@ -5,6 +5,7 @@ import { Send, CheckCircle2, AlertCircle, Info, Sparkles, Share2, Check, Globe }
 import { Avaliacoes, EstruturaQuestao } from '@/app/src/types/index';
 import { salvarRespostaAluno } from '@/app/actions/avaliacoes';
 import { publicarQuestaoComunidade } from '@/app/actions/questoes';
+import InvestigacaoDiagnostica from './InvestigacaoDiagnostica';
 
 const LIMITE_CARACTERES_RESPOSTA = 100;
 
@@ -32,6 +33,7 @@ export default function Avaliacao({
     avaliacao?.respondidaPorMim ? 'Você já enviou suas respostas para esta avaliação.' : ''
   );
   const [erro, setErro] = useState('');
+  const [enviada, setEnviada] = useState(Boolean(avaliacao?.respondidaPorMim));
 
   useEffect(() => {
     if (!mensagemSucesso || mensagemSucesso === 'Você já enviou suas respostas para esta avaliação.') return;
@@ -113,6 +115,7 @@ export default function Avaliacao({
         setErro(res.erro);
       } else {
         setMensagemSucesso('Respostas salvas e enviadas com sucesso!');
+        setEnviada(true);
         if (onRespostasEnviadas) {
           await onRespostasEnviadas(avaliacao.id);
         }
@@ -128,6 +131,7 @@ export default function Avaliacao({
   const jaRespondida = !isProfessor && Boolean(avaliacao?.respondidaPorMim);
 
   return (
+    <div className="space-y-5">
     <form onSubmit={handleEnviar} className="space-y-5 font-sans text-[#0A2E4A]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#0A2E4A]/15 pb-4">
         <div>
@@ -276,7 +280,7 @@ export default function Avaliacao({
       })}
 
       {/* Apenas aluno pode enviar respostas */}
-      {!isProfessor && (
+      {!isProfessor && !enviada && (
         <div className="pt-2">
           <button
             type="submit"
@@ -293,5 +297,7 @@ export default function Avaliacao({
         </div>
       )}
     </form>
+    {!isProfessor && enviada && <InvestigacaoDiagnostica avaliacaoId={avaliacao.id} />}
+    </div>
   );
 }
