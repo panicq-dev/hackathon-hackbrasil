@@ -14,10 +14,22 @@ const nextConfig: NextConfig = {
   },
   // Páginas que exigem login não devem aparecer em buscadores nem em respostas de IA.
   async headers() {
-    return ROTAS_PRIVADAS.map((rota) => ({
+    return [
+      {
+        // Cabeçalhos de segurança em todas as respostas.
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+        ],
+      },
+      ...ROTAS_PRIVADAS.map((rota) => ({
       source: `${rota}/:path*`,
       headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-    }));
+      })),
+    ];
   },
   turbopack: {
     rules: {

@@ -214,7 +214,13 @@ npm install
 
 ### 2. Criar o arquivo `.env`
 
-Crie um arquivo `.env` na raiz do projeto (ele já está no `.gitignore` e não vai para o repositório):
+Copie o modelo `.env.example` para `.env` na raiz do projeto e preencha (o `.env` está no `.gitignore` e não vai para o repositório):
+
+```bash
+cp .env.example .env
+```
+
+O conteúdo mínimo é:
 
 ```env
 DATABASE_URL=postgresql://usuario:senha@host/banco?sslmode=require
