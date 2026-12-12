@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Baloo_2, Bricolage_Grotesque, Nunito } from 'next/font/google';
 import {
   BookOpenCheck,
@@ -260,9 +261,7 @@ export default function LandingPage() {
           className={`mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-[26px] ${BORDA} bg-white py-2.5 pl-4 pr-2.5 shadow-[0_5px_0_0_#0A2E4A]`}
         >
           <Link href="/" className={`flex items-center gap-2.5 ${F_TITULO} text-2xl font-extrabold no-underline`} aria-label="iTeach, início">
-            <Bolha cor="bg-[#FFC53D]" tamanho="h-9 w-9">
-              <GraduationCap className={ic} strokeWidth={2.4} aria-hidden />
-            </Bolha>
+            <Image src="/logo.png" alt="" width={40} height={40} priority className="h-10 w-10 rounded-full border-[3px] border-[#0A2E4A] object-cover" />
             iTeach
           </Link>
           <ul className="m-0 hidden list-none gap-1 p-0 lg:flex">
@@ -661,9 +660,7 @@ export default function LandingPage() {
       <footer className="bg-[#0A2E4A] px-5 py-9 text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
           <Link href="/" className={`flex items-center gap-2.5 ${F_TITULO} text-2xl font-extrabold text-white no-underline`}>
-            <Bolha cor="bg-[#FFC53D]" tamanho="h-9 w-9">
-              <GraduationCap className={ic} strokeWidth={2.4} aria-hidden />
-            </Bolha>
+            <Image src="/logo.png" alt="" width={40} height={40} priority className="h-10 w-10 rounded-full border-[3px] border-[#0A2E4A] object-cover" />
             iTeach
           </Link>
           <p className="text-[15px] text-[#C6EFE9]">Projeto finalista do HackBrasil 2026. Feito por estudantes, para professores.</p>
