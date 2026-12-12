@@ -78,7 +78,7 @@ export function jsonLdLanding() {
         description: DESCRICAO_CURTA,
         audience: { '@type': 'EducationalAudience', educationalRole: 'teacher' },
         award: 'Finalista do HackBrasil 2026',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL', description: 'Plano grátis' },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
         creator: EQUIPE.map((p) => ({ '@type': 'Person', name: p.nome, jobTitle: p.funcao, ...(p.perfil && { url: p.perfil }) })),
       },
       {
