@@ -10,7 +10,6 @@ import {
   Database,
   Eye,
   GraduationCap,
-  Layers,
   Library,
   Lock,
   Repeat,
@@ -36,7 +35,7 @@ const F_ACAO = 'font-[family-name:var(--font-acao)]';
 const BORDA = 'border-[3px] border-[#0A2E4A]';
 const TATIL =
   'cursor-pointer transition motion-safe:duration-150 hover:brightness-105 active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1D63ED]/40';
-const BTN_SECUNDARIO = `inline-flex min-h-12 items-center justify-center gap-2 rounded-full ${BORDA} bg-white px-6 ${F_ACAO} text-lg font-extrabold text-[#0A2E4A] no-underline shadow-[0_4px_0_0_#0A2E4A] ${TATIL}`;
+const LINK_CONTA = `${F_ACAO} text-base font-bold text-[#14507F] underline decoration-2 underline-offset-4 hover:text-[#0A2E4A] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1D63ED]/40 rounded-full`;
 const H2 = `${F_TITULO} text-[clamp(30px,4.4vw,46px)] font-extrabold leading-[1.05] tracking-tight`;
 const LEAD = 'mt-4 max-w-[62ch] text-[clamp(17px,1.6vw,19px)] text-[#4A6B85]';
 const SECAO = 'relative px-5 py-20 md:py-24';
@@ -174,8 +173,13 @@ const PASSOS = [
 ];
 
 const CAUSAS = [
-  { nome: 'Conteúdo', texto: 'Ainda não domina o assunto da questão.', exemplo: 'Não sabe calcular 2³.', cor: 'bg-[#FFC53D]', icone: BookOpenCheck },
-  { nome: 'Base mais antiga', texto: 'A dificuldade vem de um conteúdo anterior.', exemplo: 'Erra porcentagem porque erra divisão.', cor: 'bg-[#FFEFC2]', icone: Layers },
+  {
+    nome: 'Conteúdo',
+    texto: 'Não domina o assunto da questão ou um conteúdo anterior a ele. O iTeach aponta qual dos dois.',
+    exemplo: 'Erra juros porque não sabe potência.',
+    cor: 'bg-[#FFC53D]',
+    icone: BookOpenCheck,
+  },
   { nome: 'Interpretação', texto: 'Não entendeu o que o enunciado pedia.', exemplo: 'Copiou um número do enunciado.', cor: 'bg-[#BFE3F7]', icone: Eye },
   { nome: 'Procedimento', texto: 'Sabe o conteúdo, mas errou a execução.', exemplo: 'Errou uma conta no meio do caminho.', cor: 'bg-[#4ECDC4]', icone: ClipboardCheck },
   { nome: 'Chute', texto: 'Respondeu sem tentar resolver.', exemplo: 'Rápido demais para o próprio ritmo.', cor: 'bg-[#FFE3E3]', icone: Clock3 },
@@ -284,7 +288,7 @@ export default function LandingPage() {
             <Link href="/login" className={`hidden rounded-full px-3.5 py-2 ${F_ACAO} text-base font-bold no-underline hover:bg-[#C6EFE9] sm:block`}>
               Entrar
             </Link>
-            {/* <BotaoDemo tamanho="compacto" texto="Ver demo" /> */}
+            <BotaoDemo perfil="professor" tamanho="compacto" texto="Ver demo" />
           </div>
         </nav>
       </header>
@@ -307,15 +311,20 @@ export default function LandingPage() {
                 Seu aluno errou. O iTeach descobre por quê.
               </h1>
               <p className="mt-5 max-w-[60ch] text-[clamp(18px,1.8vw,21px)] text-[#4A6B85]">
-                Provas de Matemática geradas com IA que, a cada erro, fazem perguntas rápidas ao aluno para achar a causa real: falta de conteúdo,
-                uma base mais antiga, leitura errada do enunciado, deslize na conta ou chute. O professor recebe o que precisa revisar, aluno por aluno.
+                Provas de Matemática geradas com IA que, a cada erro, fazem perguntas rápidas ao aluno para achar a causa real: falta de conteúdo
+                (às vezes de um conteúdo anterior), leitura errada do enunciado, deslize na conta ou chute. O professor recebe o que precisa revisar,
+                aluno por aluno.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3.5">
-                {/* <BotaoDemo texto="Ver demo do professor" /> */}
-                <Link href="/register" className={BTN_SECUNDARIO}>
-                  Criar conta grátis
-                </Link>
+              <div className="mt-8 flex flex-wrap items-start gap-3.5">
+                <BotaoDemo perfil="professor" texto="Demo do professor" />
+                <BotaoDemo perfil="aluno" texto="Demo do aluno" />
               </div>
+              <p className="mt-4 text-base text-[#4A6B85]">
+                Prefere usar com a sua turma?{' '}
+                <Link href="/register" className={LINK_CONTA}>
+                  Crie uma conta grátis
+                </Link>
+              </p>
               <ul className="mt-7 flex list-none flex-wrap gap-x-6 gap-y-2.5 p-0 text-[15px] font-bold text-[#4A6B85]">
                 {['Demo sem cadastro', 'Funciona no navegador e no celular', 'Gabarito nunca exposto ao aluno'].map((t) => (
                   <li key={t} className="flex items-center gap-2">
@@ -457,7 +466,7 @@ export default function LandingPage() {
               Cada erro cai em uma causa que o professor consegue tratar
             </h2>
             <p className={`${LEAD} text-[#C6EFE9]`}>Cada causa pede uma ação diferente na sala de aula. Por isso o iTeach separa uma da outra.</p>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {CAUSAS.map(({ nome, texto, exemplo, cor, icone: Icone }) => (
                 <article key={nome} className="rounded-[26px] border-[3px] border-white bg-white p-5 text-[#0A2E4A] shadow-[0_6px_0_0_#FFC53D]">
                   <Bolha cor={cor}>
@@ -647,13 +656,18 @@ export default function LandingPage() {
             <h2 id="titulo-final" className={`${F_TITULO} mx-auto max-w-[16ch] text-[clamp(34px,5vw,56px)] font-extrabold leading-[1.05]`}>
               Ensine o que cada aluno realmente precisa
             </h2>
-            <p className={`${LEAD} mx-auto`}>Entre na demo e veja o painel de um professor com turmas e diagnósticos prontos, sem criar conta.</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3.5">
-              {/* <BotaoDemo texto="Ver demo do professor" /> */}
-              <Link href="/register" className={BTN_SECUNDARIO}>
-                Criar conta grátis
-              </Link>
+            <p className={`${LEAD} mx-auto`}>Entre como professor ou como aluno e veja o iTeach por dentro, sem criar conta.</p>
+            <div className="mt-8 flex flex-wrap items-start justify-center gap-3.5">
+              <BotaoDemo perfil="professor" texto="Demo do professor" />
+              <BotaoDemo perfil="aluno" texto="Demo do aluno" />
             </div>
+            <p className="mt-4 text-base text-[#4A6B85]">
+              Ou{' '}
+              <Link href="/register" className={LINK_CONTA}>
+                crie uma conta grátis
+              </Link>{' '}
+              para usar com a sua turma.
+            </p>
           </div>
         </section>
       </main>

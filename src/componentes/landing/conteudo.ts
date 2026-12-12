@@ -12,7 +12,7 @@ export const PERGUNTAS_FREQUENTES = [
   {
     pergunta: 'O que é o iTeach?',
     resposta:
-      'O iTeach é uma plataforma web para professores de Matemática. Ela gera provas com IA e, quando o aluno erra uma etapa, faz perguntas rápidas para descobrir se o erro vem do conteúdo, de um conteúdo mais antigo, da leitura do enunciado, de um deslize na conta ou de um chute.',
+      'O iTeach é uma plataforma web para professores de Matemática. Ela gera provas com IA e, quando o aluno erra uma etapa, faz perguntas rápidas para descobrir se o erro vem do conteúdo (ou de um conteúdo anterior a ele), da leitura do enunciado, de um deslize na conta ou de um chute.',
   },
   {
     pergunta: 'Para quem é o iTeach?',
@@ -33,6 +33,11 @@ export const PERGUNTAS_FREQUENTES = [
     pergunta: 'O aluno vê o gabarito durante a prova?',
     resposta:
       'Não. O navegador recebe só a próxima pergunta. O gabarito fica no servidor, que refaz toda a correção a cada resposta.',
+  },
+  {
+    pergunta: 'Como testar o iTeach sem criar conta?',
+    resposta:
+      'Na página inicial, clique em Demo do professor para ver o painel com turmas, provas e diagnósticos, ou em Demo do aluno para responder uma prova como estudante. As contas de demonstração usam apenas dados fictícios.',
   },
   {
     pergunta: 'Quanto custa o iTeach?',
