@@ -127,6 +127,37 @@ histórico de respostas; o servidor refaz o fluxo do zero a cada passo, então o
 
 O relatório de cada avaliação cruza as respostas com o diagnóstico salvo e mostra, por aluno e por turma:
 % de acerto, lacunas confirmadas, suspeitas e, campo a campo, a dificuldade observada e sua possível origem.
+Cada dificuldade aparece com seus códigos BNCC e com o que vem antes dela ("Depende de: ...").
+
+### Pré-requisitos ligados à BNCC
+
+Os pré-requisitos que o diagnóstico investiga saem de relações entre conteúdos da BNCC, não de uma lista escrita à mão:
+
+| Camada | Onde está | O que tem |
+|---|---|---|
+| Habilidades BNCC | `data/base_matematica/entregaveis/bncc_habilidades.json` | as 247 habilidades de Matemática do EF (código, ano, descrição) |
+| Conteúdos iTeach | `entregaveis/conteudos_matematica.json` | 163 conteúdos que decompõem as habilidades (ex.: `N31 Adição e subtração de frações`, EF06MA10) |
+| Relações entre conteúdos | `entregaveis/relacionamentos_conteudos.md` (e `.json`) | 397 relações "conteúdo X (códigos) → conteúdo Y (códigos)", necessárias ou facilitadoras, com justificativa |
+| Relações entre habilidades | `entregaveis/relacionamentos_curriculares.json` | 935 relações "habilidade → habilidade" derivadas das anteriores |
+| Catálogo do app | `src/lib/causasRaizBase.json` | as dificuldades do catálogo ligadas a habilidades e conteúdos, os pré-requisitos diretos e as relações que sustentam cada um |
+
+Exemplo: *Operações Básicas* é pré-requisito de *Regra de Sinais* porque `N11 Cálculo de adição e subtração com naturais`
+(EF03MA05, EF04MA03, EF06MA03) é necessário para `N45 Operações com números inteiros` (EF07MA04): "os cálculos dos módulos
+são de naturais".
+
+As relações entram em todo o fluxo: no diagnóstico (que hipóteses testar depois de um erro), na geração das perguntas de
+pré-requisito (a IA recebe a habilidade BNCC a testar), na geração das questões (códigos BNCC por dificuldade), nos insights
+do aluno e nas telas do professor. Em código: `habilidadesBnccDe`, `conteudosIteachDe`, `relacoesDePrerequisito` e
+`explicarPrerequisitos`, em `src/lib/causasRaiz.ts`.
+
+Para mudar uma relação, edite `data/base_matematica/modelo/*.py` (ou o mapeamento dificuldade → habilidades/conteúdos em
+`scripts/gerar_causas_raiz.py`) e gere de novo, a partir de `data/base_matematica`:
+
+```bash
+python -I -X utf8 scripts/montar_base.py .
+python -I -X utf8 scripts/gerar_relacionamentos_conteudos.py .
+python -I -X utf8 scripts/gerar_causas_raiz.py . ../../src/lib/causasRaizBase.json
+```
 
 ---
 
