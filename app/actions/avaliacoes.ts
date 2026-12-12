@@ -191,31 +191,20 @@ export async function obterProximoItem(
 
 export async function salvarRespostaAluno(
   avaliacaoId: string,
-  respostas: Record<string, string | number>,
-  historico?: EntradaHistorico[]
+  historico: EntradaHistorico[]
 ): Promise<{ ok?: boolean; erro?: string }> {
   try {
-    if (!historico && (!respostas || typeof respostas !== "object")) {
-      return { erro: "Respostas inválidas." };
-    }
-
     const ctx = await carregarAvaliacaoParaResponder(avaliacaoId);
     if ("erro" in ctx) return ctx;
 
-    let respostasFinais = respostas;
-    let diagnostico: EstadoDiagnostico | null = null;
-    if (historico) {
-      // o servidor refaz todo o fluxo: respostas e diagnóstico nunca vêm prontos do cliente
-      const sessao = reproduzirSessao(ctx.questoes, historico);
-      if (sessao.proximo.tipo !== "fim") return { erro: "Ainda há questões a responder." };
-      respostasFinais = sessao.respostas;
-      diagnostico = sessao.estado;
-    }
+    // o servidor refaz todo o fluxo: respostas e diagnóstico nunca vêm prontos do cliente
+    const { proximo, respostas, estado } = reproduzirSessao(ctx.questoes, historico);
+    if (proximo.tipo !== "fim") return { erro: "Ainda há questões a responder." };
 
     await pool.query(
       `INSERT INTO respostas_avaliacoes (avaliacao_id, aluno_id, respostas, diagnostico, criado_em)
        VALUES ($1, $2, $3::jsonb, $4::jsonb, NOW())`,
-      [avaliacaoId, ctx.alunoId, JSON.stringify(respostasFinais), diagnostico && JSON.stringify(diagnostico)]
+      [avaliacaoId, ctx.alunoId, JSON.stringify(respostas), JSON.stringify(estado)]
     );
 
     return { ok: true };

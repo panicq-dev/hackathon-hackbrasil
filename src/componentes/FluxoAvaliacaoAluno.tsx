@@ -43,7 +43,7 @@ export default function FluxoAvaliacaoAluno({ avaliacaoId, onConcluir }: Props) 
     }
 
     if (res.item.tipo === 'fim') {
-      const salvo = await salvarRespostaAluno(avaliacaoId, {}, novoHistorico);
+      const salvo = await salvarRespostaAluno(avaliacaoId, novoHistorico);
       setCarregando(false);
       if (salvo.erro) return setErro(salvo.erro);
       window.localStorage.removeItem(chaveRascunho);
