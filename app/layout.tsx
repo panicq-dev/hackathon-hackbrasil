@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://iteach-hackbrasil.vercel.app"),
   title: "iTeach | Seu sistema de ensino",
-  description: "Sistema de gerenciamento de alunos para professores",
+  description: "Provas de Matemática geradas com IA e diagnóstico da causa de cada erro do aluno.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

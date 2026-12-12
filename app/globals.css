@@ -24,3 +24,9 @@ body {
   font-size: 1rem;
   line-height: 1.5;
 }
+
+/* Landing page: barras da simulação de diagnóstico crescem do valor inicial (--de) até o final (--ate). */
+@keyframes iteach-barra {
+  from { width: var(--de); }
+  to { width: var(--ate); }
+}
