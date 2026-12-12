@@ -3,6 +3,9 @@ import {
   agruparCausasRaiz,
   canonicalizarCausaRaiz,
   normalizarChaveCausaRaiz,
+  CATALOGO_DIFICULDADES,
+  PREREQUISITOS,
+  prerequisitosDe,
 } from "./causasRaiz";
 
 describe("causasRaiz", () => {
@@ -76,7 +79,7 @@ describe("causasRaiz", () => {
   });
 });
 
-import { CATALOGO_DIFICULDADES, tipoDaCausa } from "./causasRaiz";
+import { tipoDaCausa } from "./causasRaiz";
 
 describe("catálogo de dificuldades", () => {
   it("cada código, nome e sinônimo aponta para uma única dificuldade", () => {
@@ -103,5 +106,26 @@ describe("catálogo de dificuldades", () => {
     expect(tipoDaCausa("Leitura do Enunciado")).toBe("interpretacao");
     expect(tipoDaCausa("Erro de Cálculo")).toBe("procedimental");
     expect(tipoDaCausa("Possível Chute")).toBe("chute");
+  });
+});
+
+describe("pré-requisitos", () => {
+  it("só usa códigos do catálogo e não tem ciclos", () => {
+    const codigos = new Set(CATALOGO_DIFICULDADES.map((d) => d.codigo));
+    const visitar = (c: string, caminho: string[]): void => {
+      expect(caminho).not.toContain(c);
+      for (const p of PREREQUISITOS[c] ?? []) visitar(p, [...caminho, c]);
+    };
+    for (const [codigo, pres] of Object.entries(PREREQUISITOS)) {
+      expect(codigos.has(codigo)).toBe(true);
+      pres.forEach((p) => expect(codigos.has(p)).toBe(true));
+      visitar(codigo, []);
+    }
+  });
+
+  it("devolve os pré-requisitos pelo nome, aceitando sinônimos", () => {
+    expect(prerequisitosDe("Juros Compostos")).toEqual(["Porcentagem", "Potenciação"]);
+    expect(prerequisitosDe("Potência")).toEqual(["Operações Básicas"]);
+    expect(prerequisitosDe("Inventada")).toEqual([]);
   });
 });

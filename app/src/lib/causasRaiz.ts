@@ -169,3 +169,47 @@ export function agruparCausasRaiz(
     .map(({ causaRaiz, totalErros }) => ({ causaRaiz, totalErros }))
     .sort((a, b) => b.totalErros - a.totalErros || a.causaRaiz.localeCompare(b.causaRaiz, "pt-BR"));
 }
+
+/**
+ * Pré-requisitos por código: a lacuna mais fundamental que pode estar por trás de cada dificuldade.
+ * Escrito à mão e revisável; o teste garante que os códigos existem e que não há ciclos.
+ */
+export const PREREQUISITOS: Readonly<Record<string, readonly string[]>> = {
+  REGRA_SINAIS: ["OPER_BASICAS"],
+  FRAC_SOMA: ["OPER_BASICAS"],
+  FRAC_MULT: ["OPER_BASICAS"],
+  FRAC_DIV: ["FRAC_MULT"],
+  DECIMAIS: ["OPER_BASICAS"],
+  RAZAO_PROP: ["OPER_BASICAS"],
+  REGRA_TRES: ["RAZAO_PROP"],
+  PORCENTAGEM: ["DECIMAIS", "RAZAO_PROP"],
+  JUROS_SIMPLES: ["PORCENTAGEM"],
+  JUROS_COMPOSTOS: ["PORCENTAGEM", "POTENCIACAO"],
+  EQ_1GRAU: ["OPER_BASICAS", "REGRA_SINAIS"],
+  EQ_2GRAU: ["BHASKARA", "FATORACAO"],
+  BHASKARA: ["DISCRIMINANTE", "RADICIACAO"],
+  DISCRIMINANTE: ["POTENCIACAO", "REGRA_SINAIS"],
+  SISTEMAS: ["EQ_1GRAU"],
+  FUNC_AFIM: ["EQ_1GRAU"],
+  FUNC_QUAD: ["EQ_2GRAU"],
+  POTENCIACAO: ["OPER_BASICAS"],
+  RADICIACAO: ["POTENCIACAO"],
+  FATORACAO: ["POTENCIACAO"],
+  PITAGORAS: ["POTENCIACAO", "RADICIACAO"],
+  SEMELHANCA: ["RAZAO_PROP"],
+  AREA: ["OPER_BASICAS"],
+  PERIMETRO: ["OPER_BASICAS"],
+  VOLUME: ["AREA"],
+  UNIDADES: ["DECIMAIS"],
+  ESTATISTICA: ["DECIMAIS"],
+  PROBABILIDADE: ["RAZAO_PROP"],
+  COMBINATORIA: ["OPER_BASICAS"],
+};
+
+const NOME_POR_CODIGO = new Map(CATALOGO_DIFICULDADES.map((d) => [d.codigo, d.nome]));
+
+/** Pré-requisitos diretos de uma dificuldade, pelo nome canônico. Fora do catálogo: nenhum. */
+export function prerequisitosDe(causa: string): string[] {
+  const codigo = POR_NOME.get(canonicalizarCausaRaiz(causa))?.codigo;
+  return (codigo ? PREREQUISITOS[codigo] ?? [] : []).map((c) => NOME_POR_CODIGO.get(c) as string);
+}
