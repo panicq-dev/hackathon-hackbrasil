@@ -179,4 +179,50 @@ describe("gerarAvaliacao", () => {
     expect(contextos).toHaveLength(20);
     expect(new Set(contextos).size).toBe(20); // nenhuma questão repete situação-problema
   });
+
+  it("a IA responde no formato compacto e a prova sai com a árvore completa", async () => {
+    const compacta = {
+      q: [{
+        enun: "Uma loja anuncia um produto por R$ 300,00 com 15% de desconto. Calcule o valor do desconto e o preço final.",
+        campos: [
+          {
+            rot: "Valor do desconto (R$)", resp: "45", conta: "300*15/100", erro: "Porcentagem",
+            comuns: [["15", "Interpretação de Enunciado"]],
+            diag: {
+              perg: "Quanto é 10% de 50?", resp: "5", conf: ["Quanto é 20% de 30?", "6"],
+              se: { hip: "Operações com Decimais", perg: "Escreva 5% na forma decimal.", resp: "0,05", conf: ["Escreva 12% na forma decimal.", "0,12"] },
+              sa: { hip: "Interpretação de Enunciado", perg: "Em 'desconto de 8%', qual é o percentual? Responda só o número.", resp: "8", conf: ["Em 'juros de 5%', qual é o percentual? Responda só o número.", "5"] },
+            },
+          },
+          { rot: "Preço final (R$)", resp: "250", conta: "300-45", erro: "Porcentagem" }, // a IA errou a conta
+          { rot: "Economia em relação ao preço cheio (%)", resp: "15", conta: "45/300*100", erro: "Razão e Proporção" },
+        ],
+      }],
+    };
+    mockGroqCreate.mockResolvedValue({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(compacta) } }] });
+
+    const res = await gerarAvaliacao("Porcentagem", "", 1, "T1", { usarBancoComunidade: false });
+
+    expect(res).not.toBeNull();
+    const [questao] = res!.questoes;
+    expect(questao.camposValidacao.map((c) => c.id)).toEqual(["q1_c1", "q1_c2", "q1_c3"]);
+    // o gabarito vem da conta, não do número que a IA escreveu; a conta não fica salva
+    expect(questao.camposValidacao.map((c) => c.respostaCorreta)).toEqual(["45", "255", "15"]);
+    expect(questao.camposValidacao.every((c) => !("conta" in c))).toBe(true);
+    expect(questao.mapeamentoDeErros.map((m) => m.id)).toEqual(["q1_c1", "q1_c2", "q1_c3"]);
+    expect(questao.mapeamentoDeErros[0]).toMatchObject({
+      erroProvavel: "Porcentagem",
+      errosComuns: [{ valor: "15", causa: "Interpretação de Enunciado" }],
+      diagnostico: {
+        hipotese: "Porcentagem",
+        pergunta: "Quanto é 10% de 50?",
+        respostaCorreta: "5",
+        confirmacao: { pergunta: "Quanto é 20% de 30?", respostaCorreta: "6" },
+        seErrar: { hipotese: "Operações com Decimais", respostaCorreta: "0,05", confirmacao: { respostaCorreta: "0,12" } },
+        seAcertar: { hipotese: "Interpretação de Enunciado", respostaCorreta: "8" },
+      },
+    });
+    // o prompt pede o formato compacto
+    expect(mockGroqCreate.mock.calls[0][0].messages[0].content).toContain('{"q":[{"enun"');
+  });
 });

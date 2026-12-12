@@ -2,6 +2,7 @@ import { pool } from "@/src/db";
 import { EstruturaQuestao, MapeamentoErro, NoDiagnostico } from "@/src/types";
 import { prerequisitosDe } from "./causasRaiz";
 import { sanitizarNoDiagnostico } from "./diagnosticoAdaptativo";
+import { expandirPerguntasPrerequisito } from "./formatoCompacto";
 import { avisoDeFalha, obterJsonCompleto } from "./groqJson";
 import { obterGroq } from "./groqCliente";
 
@@ -58,11 +59,10 @@ export function promptPerguntasPrerequisito(pedidos: string[]): string {
   return `Crie ${PERGUNTAS_POR_PREREQUISITO} perguntas curtas e DIFERENTES ENTRE SI de Matemática para cada dificuldade abaixo, para testar se o aluno domina esse pré-requisito.
 Dificuldades: ${pedidos.join(" | ")}
 Regras:
-- "hipotese": exatamente o nome da dificuldade, como escrito acima.
-- "pergunta": curta, direta, SEM contexto, testando SÓ essa dificuldade (ex.: "Operações Básicas" → "Quanto é 7 × 8?"). Varie os números e, quando couber, a operação entre as perguntas da mesma dificuldade.
-- "respostaCorreta": um único número ou palavra, fácil de conferir.
-- "confirmacao": {"pergunta", "respostaCorreta"} testando a MESMA dificuldade com outros números.
-Responda SOMENTE com JSON: {"perguntas": [{"hipotese": "string", "pergunta": "string", "respostaCorreta": "string", "confirmacao": {"pergunta": "string", "respostaCorreta": "string"}}]}`;
+- Pergunta curta, direta, SEM contexto, testando SÓ aquela dificuldade (ex.: "Operações Básicas" → "Quanto é 7 × 8?"). Varie os números e, quando couber, a operação entre as perguntas da mesma dificuldade.
+- Resposta: um único número ou palavra, fácil de conferir.
+- Cada item traz também uma segunda pergunta da MESMA dificuldade, com outros números, e a resposta dela.
+Responda SOMENTE com JSON minificado (uma linha), usando o nome exato de cada dificuldade como chave: {"Dificuldade": [["pergunta","resposta","pergunta 2","resposta 2"]]}`;
 }
 
 type CriarChat = Parameters<typeof obterJsonCompleto>[0];
@@ -141,7 +141,7 @@ export async function completarPrerequisitos(
         (falha) => chamar(falha ? `${prompt}
 
 ${avisoDeFalha(falha)}` : prompt),
-        (dados) => validarPerguntasPrerequisito(dados, faltam)
+        (dados) => validarPerguntasPrerequisito(expandirPerguntasPrerequisito(dados), faltam)
       );
       guardadas.push(...novas);
       await banco.salvar(novas).catch((erro) => console.warn("Não foi possível guardar perguntas de pré-requisito:", erro));

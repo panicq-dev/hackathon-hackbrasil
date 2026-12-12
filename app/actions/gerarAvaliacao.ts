@@ -12,6 +12,7 @@ import { completarPrerequisitos } from '@/src/lib/perguntasPrerequisito';
 import {
   montarPedidoLote,
   PROMPT_SISTEMA_QUESTOES,
+  sortearContextos,
   QUESTOES_POR_LOTE,
   validarLoteQuestoes,
 } from '@/src/lib/promptQuestoes';
@@ -38,11 +39,15 @@ async function gerarQuestoesComIa(principais: string, detalhados: string, quanti
     lotes.push({ inicio, qtd: Math.min(QUESTOES_POR_LOTE, quantidade - inicio) });
   }
 
+  // uma ordem de contextos por avaliação: provas do mesmo conteúdo não repetem as situações
+  const contextosDaProva = sortearContextos();
   const resultados = await Promise.all(lotes.map(async ({ inicio, qtd }) => {
     const mensagens = [
       { role: 'system' as const, content: PROMPT_SISTEMA_QUESTOES },
-      { role: 'user' as const, content: montarPedidoLote(principais, detalhados, qtd, inicio) },
+      { role: 'user' as const, content: montarPedidoLote(principais, detalhados, qtd, inicio, contextosDaProva) },
     ];
+    const numeroLote = inicio / QUESTOES_POR_LOTE + 1;
+    const inicioLote = Date.now();
     const lote = await obterJsonCompleto(
       (falha) => groq.chat.completions.create({
         model: 'openai/gpt-oss-120b',
@@ -53,8 +58,17 @@ async function gerarQuestoesComIa(principais: string, detalhados: string, quanti
         temperature: falha ? 0.1 : 0.2,
         // se a anterior foi cortada, dá o dobro de espaço
         max_completion_tokens: falha === 'cortado' ? 16384 : 8192,
+      }).then((resposta) => {
+        // separa o tempo gerando do tempo esperando (limite de uso do Groq, novas tentativas)
+        const uso = resposta.usage; 
+        console.info(
+          `[IA] lote ${numeroLote}: resposta em ${((Date.now() - inicioLote) / 1000).toFixed(1)}s desde o início do lote, ` +
+          `${uso?.total_time?.toFixed(1) ?? '?'}s gerando, ${uso?.prompt_tokens ?? '?'} tokens in / ${uso?.completion_tokens ?? '?'} out`
+        );
+        return resposta;
       }),
-      validarLoteQuestoes
+      // aceita o formato compacto e o completo (a expansão fica dentro da validação)
+      (dados) => validarLoteQuestoes(dados, inicio)
     );
     if (lote.length < qtd) console.warn('Groq devolveu menos questões que o pedido neste lote.');
     return lote.slice(0, qtd);
@@ -105,9 +119,13 @@ export async function gerarAvaliacao(
       ? await buscarQuestoesParaReaproveitar(conteudosPrincipais, quantidadeQuestoes)
       : [];
     const qtdParaGerar = Math.max(0, quantidadeQuestoes - questoesDoBanco.length);
+    const inicioIa = Date.now();
     const novasQuestoes = qtdParaGerar > 0
       ? await gerarQuestoesComIa(conteudosPrincipais, conteudosDetalhados, qtdParaGerar)
       : [];
+    if (qtdParaGerar > 0) {
+      console.info(`[IA] ${novasQuestoes.length} questões geradas em ${((Date.now() - inicioIa) / 1000).toFixed(1)}s (${questoesDoBanco.length} vieram do banco)`);
+    }
 
     if (opcoes?.publicarNovasQuestoes) {
       for (const questao of novasQuestoes) {
@@ -119,9 +137,11 @@ export async function gerarAvaliacao(
       }
     }
 
+    const inicioPre = Date.now();
     const questoesFinais = normalizarIds(
       await completarPrerequisitos([...questoesDoBanco, ...novasQuestoes].slice(0, quantidadeQuestoes))
     );
+    console.info(`[IA] pré-requisitos completados em ${((Date.now() - inicioPre) / 1000).toFixed(1)}s`);
     if (questoesFinais.length === 0) return null;
 
     const id = await inserirAvaliacao(questoesFinais, professorId, turmaFinal);

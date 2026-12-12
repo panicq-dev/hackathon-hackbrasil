@@ -46,13 +46,16 @@ export async function obterJsonCompleto<T>(
       continue;
     }
 
+    const conteudo = escolha?.message?.content ?? "";
     try {
-      const valido = validar(JSON.parse(escolha?.message?.content ?? ""));
+      const valido = validar(JSON.parse(conteudo));
       if (valido !== null) return valido;
       falha = "fora-do-formato";
     } catch {
       falha = "malformado";
     }
+    // sem isso não há como saber o que a IA devolveu quando a validação recusa
+    console.warn(`[IA] tentativa ${i + 1} recusada (${falha}). Início da resposta: ${conteudo.slice(0, 600)}`);
   }
   throw new Error(`A IA não devolveu um JSON completo após ${tentativas} tentativas (último problema: ${falha}).`);
 }
