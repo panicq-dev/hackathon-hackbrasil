@@ -72,6 +72,10 @@ export type DiagnosticoCampo = {
   erroProvavelSeIncorreto: string | null;
   /** Só existe quando o erro foi investigado no fluxo adaptativo. */
   confianca: Confianca | null;
+  /** A causa é uma lacuna mais fundamental: a dificuldade que apareceu no erro. */
+  observada?: string | null;
+  /** Origem mais básica, ainda sem evidência forte. */
+  origemSuspeita?: string | null;
 };
 
 export type DiagnosticoQuestao = {
@@ -539,6 +543,8 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
             const erroProvavel = mapaErros.get(campo.id) ?? "Conceito Geral do Conteúdo";
             const confianca = conclusoes.get(campo.id)?.confianca ?? null;
             errosDoAluno.push({ causa: erroProvavel, confianca });
+            const origem = conclusoes.get(campo.id)?.origem;
+            if (origem) errosDoAluno.push({ causa: origem.causa, confianca: origem.confianca });
             // só evidência forte entra na contagem da turma; média e baixa ficam no detalhe
             if (contaComoLacuna(confianca)) {
               lacunasGerais[erroProvavel] = (lacunasGerais[erroProvavel] || 0) + 1;
@@ -553,6 +559,8 @@ export async function obterDadosConsolidadosParaAnalise(avaliacaoId: string): Pr
             correto: acertou,
             erroProvavelSeIncorreto: acertou ? null : (mapaErros.get(campo.id) ?? "Conceito Geral"),
             confianca: acertou ? null : conclusoes.get(campo.id)?.confianca ?? null,
+            observada: acertou ? null : conclusoes.get(campo.id)?.observada ?? null,
+            origemSuspeita: acertou ? null : conclusoes.get(campo.id)?.origem?.causa ?? null,
           };
         });
 

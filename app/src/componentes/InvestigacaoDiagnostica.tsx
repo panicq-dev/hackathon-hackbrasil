@@ -37,6 +37,8 @@ export default function InvestigacaoDiagnostica({ avaliacaoId }: { avaliacaoId: 
           <li key={c.campoId} className="rounded-xl border border-[#0A2E4A]/15 bg-white/80 px-3 py-2">
             Suspeita inicial: <strong>{c.hipoteseInicial}</strong> → dificuldade real:{' '}
             <strong>{c.causaRaiz}</strong>
+            {c.observada && <> (apareceu como {c.observada})</>}
+            {c.origem && <> · pode vir de <strong>{c.origem.causa}</strong></>}
           </li>
         ))}
       </ul>
