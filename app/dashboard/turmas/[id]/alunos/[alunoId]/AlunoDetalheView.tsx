@@ -14,10 +14,10 @@ import {
   Target,
 } from "lucide-react";
 import { gerarInsightsAluno, obterEstatisticasDoAluno } from "@/app/actions/alunos";
-import type { InsightsAluno } from "@/app/src/lib/insightsPedagogicos";
-import { DashboardChrome } from "../../../../DashboardView";
-import type { UsuarioSessao } from "@/app/src/lib/session";
-import type { EstatisticasAluno } from "@/app/src/lib/estatisticasAluno";
+import type { InsightsAluno } from "@/src/lib/insightsPedagogicos";
+import DashboardChrome from "@/src/componentes/DashboardChrome";
+import type { UsuarioSessao } from "@/src/lib/session";
+import type { EstatisticasAluno } from "@/src/lib/estatisticasAluno";
 
 type Props = {
   turmaId: string;

@@ -21,10 +21,10 @@ import { enviarParaLixeira } from "@/app/actions/lixeira";
 import { obterDesempenhoDaTurma } from "@/app/actions/turmas";
 import type { DesempenhoTurma } from "@/app/actions/turmas";
 import { obterDificuldadesDaTurma } from "@/app/actions/alunos";
-import type { DificuldadesTurma } from "@/app/src/lib/estatisticasAluno";
-import { DashboardChrome } from "../../DashboardView";
-import AvatarPerfil from "@/app/src/componentes/AvatarPerfil";
-import type { UsuarioSessao } from "@/app/src/lib/session";
+import type { DificuldadesTurma } from "@/src/lib/estatisticasAluno";
+import DashboardChrome from "@/src/componentes/DashboardChrome";
+import AvatarPerfil from "@/src/componentes/AvatarPerfil";
+import type { UsuarioSessao } from "@/src/lib/session";
 
 type Props = {
   turmaId: string;

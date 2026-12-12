@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { obterUsuarioAtual } from "@/app/actions/login";
-import Login from "@/app/src/componentes/Login";
+import Login from "@/src/componentes/Login";
 
 async function ConteudoLogin() {
   await connection();

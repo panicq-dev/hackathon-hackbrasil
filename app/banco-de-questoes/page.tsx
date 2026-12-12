@@ -33,7 +33,6 @@ async function ConteudoBancoQuestoes({ searchParams }: { searchParams: Parametro
     <BancoQuestoesView
       usuario={usuario}
       questoesIniciais={[]}
-      tagsIniciais={[]}
       turmasIniciais={[]}
       filtrosIniciais={{ busca, tag, apenasMinhas, ordenacao }}
     />

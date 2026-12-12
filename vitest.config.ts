@@ -9,12 +9,12 @@ export default defineConfig({
   },
   test: {
     environment: "node",
-    include: ["app/**/*.test.ts"],
+    include: ["app/**/*.test.ts", "src/**/*.test.ts"],
     coverage: {
       provider: "v8",
       reporter: ["text", "html", "json-summary"],
-      include: ["app/src/lib/**/*.ts", "app/actions/**/*.ts", "app/actions/**/*.tsx"],
-      exclude: ["**/*.test.ts", "app/src/db/**"],
+      include: ["src/lib/**/*.ts", "app/actions/**/*.ts"],
+      exclude: ["**/*.test.ts", "src/db/**"],
     },
   },
 });

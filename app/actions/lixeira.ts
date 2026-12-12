@@ -2,8 +2,8 @@
 
 import { randomUUID } from "node:crypto";
 import type { PoolClient } from "pg";
-import { pool } from "@/app/src/db";
-import { exigirSessao } from "@/app/src/lib/session";
+import { pool } from "@/src/db";
+import { exigirSessao } from "@/src/lib/session";
 
 export type TipoItemLixeira = "turma" | "aluno" | "avaliacao";
 

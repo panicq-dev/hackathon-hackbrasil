@@ -1,14 +1,9 @@
 "use server";
 
-import { pool } from "@/app/src/db";
-import { exigirSessao, obterSessao } from "@/app/src/lib/session";
-import {
-  calcularDesempenhoTurma,
-  obterPeriodoLetivo,
-  AvaliacaoParaDesempenho,
-  RespostaParaDesempenho,
-} from "@/app/src/lib/desempenho";
-import { EstruturaQuestao } from "@/app/src/types";
+import { pool } from "@/src/db";
+import { exigirSessao, obterSessao } from "@/src/lib/session";
+import { carregarDadosTurma } from "@/src/lib/dadosTurma";
+import { AlunoComDesempenho, calcularDesempenhoTurma, periodoLetivoValido } from "@/src/lib/desempenho";
 
 export type TurmaItem = {
   id: string; // Código de 8 caracteres (ex: N9AD154Z)
@@ -17,11 +12,6 @@ export type TurmaItem = {
   criadoEm: string;
   totalAlunos: number;
   totalAvaliacoes: number;
-};
-
-export type AlunoTurma = {
-  id: number;
-  nome: string;
 };
 
 export type DesempenhoTurma = {
@@ -35,25 +25,7 @@ export type DesempenhoTurma = {
   consolidados: number;
   emDesenvolvimento: number;
   precisamDeApoio: number;
-  alunos: {
-    id: number;
-    nome: string;
-    avatarId: string;
-    matricula: string;
-    totalAvaliacoes: number;
-    totalRespondidas: number;
-    totalAcertos: number;
-    totalCampos: number;
-    percentual: number | null;
-    faixa: "consolidado" | "desenvolvimento" | "apoio" | "sem-avaliacao";
-    avaliacoes: {
-      id: string;
-      criadoEm: string;
-      totalAcertos: number;
-      totalCampos: number;
-      percentual: number | null;
-    }[];
-  }[];
+  alunos: (AlunoComDesempenho & { avatarId: string })[];
 };
 
 export async function obterDesempenhoDaTurma(
@@ -63,126 +35,26 @@ export async function obterDesempenhoDaTurma(
 ): Promise<{ ok?: boolean; erro?: string; desempenho?: DesempenhoTurma }> {
   try {
     const sessao = await exigirSessao("professor");
-    const professorId = Number(sessao.id);
-
     if (!turmaId.trim()) return { erro: "Turma inválida." };
-    if (!Number.isInteger(ano) || ano < 2000 || ano > 9999) {
-      return { erro: "Ano letivo inválido." };
-    }
-    if (bimestre !== null && ![1, 2, 3, 4].includes(bimestre)) {
-      return { erro: "Bimestre inválido." };
-    }
+    if (!periodoLetivoValido(ano, bimestre)) return { erro: "Período letivo inválido." };
 
-    const turmaRes = await pool.query<{ id: string; nome: string }>(
-      `SELECT id, nome
-         FROM turmas
-        WHERE id = $1 AND professor_id = $2 AND arquivada_em IS NULL
-        LIMIT 1`,
-      [turmaId, professorId]
-    );
-
-    if (turmaRes.rowCount === 0) {
-      return { erro: "Turma não encontrada ou acesso não autorizado." };
-    }
-
-    const alunosRes = await pool.query<{
-      id: number;
-      nome: string;
-      matricula: string;
-      avatar_id: string;
-    }>(
-      `SELECT id, nome, matricula, avatar_id
-         FROM alunos
-        WHERE turma_id = $1 AND ativo = true
-        ORDER BY nome ASC`,
-      [turmaId]
-    );
-
-    const avaliacoesRes = await pool.query<{
-      id: string;
-      criado_em: string;
-      conteudo: { questoes?: EstruturaQuestao[] } | null;
-    }>(
-      `SELECT id, criado_em, conteudo
-         FROM avaliacoes
-        WHERE turma_id = $1 AND ativo = true
-        ORDER BY criado_em DESC`,
-      [turmaId]
-    );
-
-    const todasAvaliacoes: AvaliacaoParaDesempenho[] = avaliacoesRes.rows.map((row) => ({
-      id: String(row.id),
-      criadoEm: new Date(row.criado_em).toISOString(),
-      questoes: row.conteudo?.questoes ?? [],
-    }));
-
-    const anosDisponiveis = Array.from(
-      new Set(todasAvaliacoes.map((avaliacao) => obterPeriodoLetivo(avaliacao.criadoEm).ano))
-    ).sort((a, b) => b - a);
-    if (!anosDisponiveis.includes(ano)) anosDisponiveis.unshift(ano);
-
-    const avaliacoesPeriodo = todasAvaliacoes.filter((avaliacao) => {
-      const periodo = obterPeriodoLetivo(avaliacao.criadoEm);
-      return periodo.ano === ano && (bimestre === null || periodo.bimestre === bimestre);
-    });
-
-    const idsAvaliacoes = avaliacoesPeriodo.map((avaliacao) => avaliacao.id);
-    const idsAlunos = alunosRes.rows.map((aluno) => aluno.id);
-    let respostas: RespostaParaDesempenho[] = [];
-
-    if (idsAvaliacoes.length > 0 && idsAlunos.length > 0) {
-      const respostasRes = await pool.query<{
-        avaliacao_id: string;
-        aluno_id: number;
-        respostas: Record<string, string | number>;
-      }>(
-        `SELECT avaliacao_id, aluno_id, respostas
-           FROM respostas_avaliacoes
-          WHERE avaliacao_id = ANY($1::uuid[])
-            AND aluno_id = ANY($2::integer[])`,
-        [idsAvaliacoes, idsAlunos]
-      );
-
-      respostas = respostasRes.rows.map((row) => ({
-        avaliacaoId: String(row.avaliacao_id),
-        alunoId: row.aluno_id,
-        respostas: row.respostas ?? {},
-      }));
-    }
-
-    const resultado = calcularDesempenhoTurma(
-      alunosRes.rows.map(({ id, nome, matricula }) => ({ id, nome, matricula })),
-      avaliacoesPeriodo,
-      respostas
-    );
-    const avatarIdPorAluno = new Map(
-      alunosRes.rows.map((aluno) => [aluno.id, aluno.avatar_id])
-    );
-    const alunosComAvatar = resultado.alunos.map((aluno) => {
-      const avatarId = avatarIdPorAluno.get(aluno.id);
-      if (!avatarId) {
-        throw new Error(`Avatar não encontrado para o aluno ${aluno.id}.`);
-      }
-      return { ...aluno, avatarId };
-    });
+    const dados = await carregarDadosTurma(Number(sessao.id), turmaId, ano, bimestre);
+    if (!dados) return { erro: "Turma não encontrada ou acesso não autorizado." };
 
     return {
       ok: true,
       desempenho: {
-        id: turmaRes.rows[0].id,
-        nome: turmaRes.rows[0].nome,
+        ...dados.turma,
         ano,
         bimestre,
-        anosDisponiveis,
-        totalAvaliacoes: avaliacoesPeriodo.length,
-        ...resultado,
-        alunos: alunosComAvatar,
+        anosDisponiveis: dados.anosDisponiveis,
+        totalAvaliacoes: dados.avaliacoes.length,
+        ...calcularDesempenhoTurma(dados.alunos, dados.avaliacoes, dados.respostas),
       },
     };
   } catch (e: unknown) {
-    const err = e as Error;
-    console.error("Erro ao calcular desempenho da turma:", err);
-    return { erro: err.message || "Não foi possível carregar o desempenho da turma." };
+    console.error("Erro ao calcular desempenho da turma:", e);
+    return { erro: "Não foi possível carregar o desempenho da turma." };
   }
 }
 
@@ -242,13 +114,12 @@ export async function criarTurma(nome: string): Promise<{
       },
     };
   } catch (e: unknown) {
-    const err = e as Error;
-    const erroBanco = e as Error & { code?: string; constraint?: string };
+    const erroBanco = e as { code?: string; constraint?: string };
     if (erroBanco.code === "23505" && erroBanco.constraint === "turmas_professor_nome_unico_idx") {
       return { erro: "Você já possui uma turma com esse nome, inclusive na lixeira." };
     }
-    console.error("Erro ao criar turma:", err);
-    return { erro: err.message || "Não foi possível criar a turma." };
+    console.error("Erro ao criar turma:", e);
+    return { erro: "Não foi possível criar a turma." };
   }
 }
 
@@ -295,57 +166,8 @@ export async function listarTurmasProfessor(): Promise<{
 
     return { ok: true, turmas };
   } catch (e: unknown) {
-    const err = e as Error;
-    console.error("Erro ao listar turmas do professor:", err);
-    return { erro: err.message || "Não foi possível buscar as turmas." };
-  }
-}
-
-export async function obterAlunosDaTurma(turmaId: string): Promise<{
-  ok?: boolean;
-  erro?: string;
-  turmaNome?: string;
-  alunos?: AlunoTurma[];
-}> {
-  try {
-    const sessao = await exigirSessao("professor");
-    const professorId = Number(sessao.id);
-
-    if (!turmaId) return { erro: "Turma inválida." };
-
-    // Valida que a turma pertence a esse professor
-    const turmaVal = await pool.query<{ id: string; nome: string }>(
-      `SELECT id, nome FROM turmas
-        WHERE id = $1 AND professor_id = $2 AND arquivada_em IS NULL
-        LIMIT 1`,
-      [turmaId, professorId]
-    );
-
-    if (turmaVal.rowCount === 0) {
-      return { erro: "Turma não encontrada ou acesso não autorizado." };
-    }
-
-    const res = await pool.query<{
-      id: number;
-      nome: string;
-    }>(
-      `SELECT id, nome
-         FROM alunos
-        WHERE turma_id = $1 AND ativo = true
-        ORDER BY nome ASC`,
-      [turmaId]
-    );
-
-    const alunos: AlunoTurma[] = res.rows.map((r) => ({
-      id: r.id,
-      nome: r.nome,
-    }));
-
-    return { ok: true, turmaNome: turmaVal.rows[0].nome, alunos };
-  } catch (e: unknown) {
-    const err = e as Error;
-    console.error("Erro ao obter alunos da turma:", err);
-    return { erro: err.message || "Não foi possível carregar os alunos da turma." };
+    console.error("Erro ao listar turmas do professor:", e);
+    return { erro: "Não foi possível buscar as turmas." };
   }
 }
 
@@ -375,8 +197,7 @@ export async function obterTurmaDoAluno(): Promise<{
 
     return { ok: true, turma: res.rows[0] };
   } catch (e: unknown) {
-    const err = e as Error;
-    console.error("Erro ao obter turma do aluno:", err);
-    return { erro: err.message || "Erro ao consultar turma." };
+    console.error("Erro ao obter turma do aluno:", e);
+    return { erro: "Erro ao consultar turma." };
   }
 }

@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Check, Pencil, Settings } from "lucide-react";
 import { obterConfiguracaoAvatar, salvarAvatarPerfil } from "@/app/actions/perfil";
-import AvatarPerfil from "@/app/src/componentes/AvatarPerfil";
-import { AVATARES_PERFIL } from "@/app/src/lib/avataresPerfil";
-import type { UsuarioSessao } from "@/app/src/lib/session";
-import { DashboardChrome } from "@/app/dashboard/DashboardView";
+import AvatarPerfil from "@/src/componentes/AvatarPerfil";
+import { AVATARES_PERFIL } from "@/src/lib/avataresPerfil";
+import type { UsuarioSessao } from "@/src/lib/session";
+import DashboardChrome from "@/src/componentes/DashboardChrome";
 
 export default function ConfiguracoesView({ usuario }: { usuario: UsuarioSessao }) {
   const router = useRouter();

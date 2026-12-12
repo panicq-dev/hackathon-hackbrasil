@@ -5,11 +5,11 @@ const { mockQuery, mockObterSessao } = vi.hoisted(() => ({
   mockObterSessao: vi.fn(),
 }));
 
-vi.mock("@/app/src/db", () => ({
+vi.mock("@/src/db", () => ({
   pool: { query: mockQuery },
 }));
 
-vi.mock("@/app/src/lib/session", () => ({
+vi.mock("@/src/lib/session", () => ({
   obterSessao: mockObterSessao,
 }));
 
@@ -19,7 +19,6 @@ vi.mock("next/cache", () => ({
 
 import {
   listarQuestoesComunidade,
-  listarTagsMaterias,
   publicarQuestaoComunidade,
 } from "./questoes";
 
@@ -41,8 +40,11 @@ describe("questoes actions", () => {
     });
   });
 
-  it("listarTagsMaterias retorna apenas Matemática", async () => {
-    expect(await listarTagsMaterias()).toEqual(["Matemática"]);
+  it("listarQuestoesComunidade não entrega questões (com gabarito) a quem não é professor", async () => {
+    mockObterSessao.mockResolvedValue({ id: 2, nome: "Aluno", email: "a@a.com", perfil: "aluno" });
+    const res = await listarQuestoesComunidade();
+    expect(res.sucesso).toBe(false);
+    expect(mockQuery).not.toHaveBeenCalled();
   });
 
   it("publicarQuestaoComunidade rejeita aluno e rejeita tags de outras matérias", async () => {

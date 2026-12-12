@@ -1,18 +1,19 @@
 "use server";
 
-import { obterGroq } from "@/app/src/lib/groqCliente";
-import { ehErroValidacaoJsonGroq } from "@/app/src/lib/groqErrors";
-import { carregarDadosTurma } from "@/app/src/lib/dadosTurma";
+import { obterGroq } from "@/src/lib/groqCliente";
+import { ehErroValidacaoJsonGroq } from "@/src/lib/groqErrors";
+import { carregarDadosTurma } from "@/src/lib/dadosTurma";
+import { periodoLetivoValido } from "@/src/lib/desempenho";
 import {
   calcularDificuldadesTurma,
   calcularEstatisticasAluno,
   DificuldadesTurma,
   EstatisticasAluno,
-} from "@/app/src/lib/estatisticasAluno";
-import { avisoDeFalha, FalhaJson, obterJsonCompleto } from "@/app/src/lib/groqJson";
-import { criarPromptInsightsAluno } from "@/app/src/lib/insightsPedagogicos";
-import type { InsightsAluno } from "@/app/src/lib/insightsPedagogicos";
-import { exigirSessao } from "@/app/src/lib/session";
+} from "@/src/lib/estatisticasAluno";
+import { avisoDeFalha, FalhaJson, obterJsonCompleto } from "@/src/lib/groqJson";
+import { criarPromptInsightsAluno } from "@/src/lib/insightsPedagogicos";
+import type { InsightsAluno } from "@/src/lib/insightsPedagogicos";
+import { exigirSessao } from "@/src/lib/session";
 
 export type ResultadoEstatisticasAluno = {
   ok?: boolean;
@@ -28,11 +29,6 @@ export type ResultadoDificuldadesTurma = {
   erro?: string;
   dificuldades?: DificuldadesTurma;
 };
-
-function validarPeriodo(ano: number, bimestre: number | null): boolean {
-  return Number.isInteger(ano) && ano >= 2000 && ano <= 9999 &&
-    (bimestre === null || [1, 2, 3, 4].includes(bimestre));
-}
 
 function validarInsights(dados: unknown): InsightsAluno | null {
   if (!dados || typeof dados !== "object") return null;
@@ -59,7 +55,7 @@ export async function obterEstatisticasDoAluno(
     if (!turmaId.trim() || !Number.isInteger(alunoId) || alunoId < 1) {
       return { erro: "Aluno ou turma inválidos." };
     }
-    if (!validarPeriodo(ano, bimestre)) return { erro: "Período letivo inválido." };
+    if (!periodoLetivoValido(ano, bimestre)) return { erro: "Período letivo inválido." };
 
     const dados = await carregarDadosTurma(Number(sessao.id), turmaId, ano, bimestre);
     if (!dados) return { erro: "Turma não encontrada ou acesso não autorizado." };
@@ -90,7 +86,7 @@ export async function obterDificuldadesDaTurma(
   try {
     const sessao = await exigirSessao("professor");
     if (!turmaId.trim()) return { erro: "Turma inválida." };
-    if (!validarPeriodo(ano, bimestre)) return { erro: "Período letivo inválido." };
+    if (!periodoLetivoValido(ano, bimestre)) return { erro: "Período letivo inválido." };
 
     const dados = await carregarDadosTurma(Number(sessao.id), turmaId, ano, bimestre);
     if (!dados) return { erro: "Turma não encontrada ou acesso não autorizado." };
@@ -115,7 +111,7 @@ export async function gerarInsightsAluno(
     if (!turmaId.trim() || !Number.isInteger(alunoId) || alunoId < 1) {
       return { erro: "Aluno ou turma inválidos." };
     }
-    if (!validarPeriodo(ano, bimestre)) return { erro: "Período letivo inválido." };
+    if (!periodoLetivoValido(ano, bimestre)) return { erro: "Período letivo inválido." };
 
     const dados = await carregarDadosTurma(Number(sessao.id), turmaId, ano, bimestre);
     if (!dados) return { erro: "Turma não encontrada ou acesso não autorizado." };
