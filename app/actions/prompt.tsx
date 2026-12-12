@@ -5,7 +5,7 @@ import { Avaliacoes, EstruturaQuestao } from '../src/types/index';
 import { pool } from '../src/db';
 import { obterSessao } from '../src/lib/session';
 import { buscarQuestoesParaReaproveitar, publicarQuestaoComunidade } from './questoes';
-import { CATALOGO_DIFICULDADES } from '../src/lib/causasRaiz';
+import { CATALOGO_DIFICULDADES, prerequisitosDe } from '../src/lib/causasRaiz';
 import { avisoDeFalha, obterJsonCompleto } from '../src/lib/groqJson';
 import {
   detectarMateriaProibida,
@@ -15,7 +15,10 @@ import {
 
 const QUESTOES_POR_LOTE = 3;
 const LISTA_CAUSAS = CATALOGO_DIFICULDADES.filter((d) => !d.somenteSistema)
-  .map((d) => `     • ${d.nome} — ${d.definicao}`)
+  .map((d) => {
+    const pre = prerequisitosDe(d.nome);
+    return `     • ${d.nome} — ${d.definicao}${pre.length ? ` (pré-requisitos: ${pre.join(', ')})` : ''}`;
+  })
   .join('\n');
 
 /** Aceita o lote só se vier um array de questões com a estrutura mínima completa. */
@@ -135,7 +138,7 @@ ${LISTA_CAUSAS}
    - "pergunta": curta, direta, SEM contexto, testando SÓ a hipótese (ex.: hipótese "Potenciação" → "Quanto é 2³?"; resposta "8").
    - "respostaCorreta": um único número ou palavra, fácil de conferir.
    - "confirmacao" (OBRIGATÓRIA em todo nó): {"pergunta", "respostaCorreta"} testando a MESMA hipótese com outros números (ex.: "Quanto é 3²?"; "9"). Um erro só não confirma uma lacuna.
-   - "seErrar" (opcional): nó do mesmo formato que aprofunda para uma lacuna MAIS BÁSICA (ex.: Potenciação → "Operações Básicas": "Quanto é 2 × 2 × 2?").
+   - "seErrar": nó do mesmo formato que aprofunda para uma lacuna MAIS BÁSICA. Se a hipótese do nó tiver pré-requisitos na lista canônica, o "seErrar" é OBRIGATÓRIO e testa um desses pré-requisitos (ex.: Potenciação → "Operações Básicas": "Quanto é 2 × 2 × 2?"). É assim que o sistema descobre se a dificuldade vem de uma lacuna anterior.
    - "seAcertar" (opcional): nó do mesmo formato que testa uma causa ALTERNATIVA para o erro (ex.: "Interpretação de Enunciado").
    - No máximo 2 níveis abaixo da raiz. A "hipotese" de cada nó deve vir da lista canônica.
 12. ERROS TÍPICOS: cada item de "mapeamentoDeErros" DEVE ter "errosComuns": de 1 a 3 respostas ERRADAS prováveis para aquele campo e a causa de cada uma (nome da lista canônica). Ex.: campo "2³" → [{"valor": "6", "causa": "Potenciação"}, {"valor": "5", "causa": "Operações Básicas"}]. O valor deve ser exatamente o número que o aluno digitaria.
