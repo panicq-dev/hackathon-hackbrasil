@@ -8,8 +8,23 @@ export interface CampoValidacao {
 }
 
 export interface MapeamentoErro {
-  id: string;               
-  erroProvavel: string;     
+  id: string;
+  erroProvavel: string;
+  /** Questão que investiga se o erroProvavel é mesmo a causa raiz (hipótese, não veredito). */
+  diagnostico?: NoDiagnostico;
+}
+
+/**
+ * Um nó da árvore de investigação: testa UMA hipótese com UMA pergunta curta.
+ * - errou  → hipótese confirmada; segue para `seErrar` (aprofundar numa lacuna mais básica)
+ * - acertou → hipótese descartada; segue para `seAcertar` (testar uma causa alternativa)
+ */
+export interface NoDiagnostico {
+  hipotese: string;
+  pergunta: string;
+  respostaCorreta: string | number;
+  seErrar?: NoDiagnostico;
+  seAcertar?: NoDiagnostico;
 }
 
 export interface Avaliacoes{
